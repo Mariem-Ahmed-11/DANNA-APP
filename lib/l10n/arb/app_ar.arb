@@ -1,0 +1,337 @@
+{
+  "@@locale": "ar",
+
+  "appName": "دانا",
+  "ok": "حسناً",
+  "cancel": "إلغاء",
+  "save": "حفظ",
+  "delete": "حذف",
+  "edit": "تعديل",
+  "retry": "إعادة المحاولة",
+  "loading": "جارٍ التحميل...",
+  "noData": "لا توجد بيانات",
+  "search": "بحث",
+  "filter": "تصفية",
+  "all": "الكل",
+  "back": "رجوع",
+  "next": "التالي",
+  "submit": "إرسال",
+  "signIn": "تسجيل الدخول",
+  "signUp": "إنشاء حساب",
+  "signOut": "تسجيل الخروج",
+  "language": "اللغة",
+  "english": "الإنجليزية",
+  "arabic": "العربية",
+  "settings": "الإعدادات",
+  "privacyPolicy": "سياسة الخصوصية",
+  "termsOfService": "شروط الخدمة",
+  "about": "حول",
+  "close": "إغلاق",
+  "confirm": "تأكيد",
+  "yes": "نعم",
+  "no": "لا",
+  "optional": "اختياري",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "confirmPassword": "تأكيد كلمة المرور",
+  "fullName": "الاسم الكامل",
+  "phone": "رقم الهاتف",
+  "address": "العنوان",
+  "city": "المدينة",
+  "governorate": "المحافظة",
+  "dateOfBirth": "تاريخ الميلاد",
+  "notes": "ملاحظات",
+  "send": "إرسال",
+  "today": "اليوم",
+  "justNow": "الآن",
+  "tryAgain": "حاول مرة أخرى",
+  "success": "تم بنجاح",
+  "unknownError": "حدث خطأ ما",
+  "offlineMessage": "يبدو أنك غير متصل بالإنترنت. تحقق من اتصالك وحاول مرة أخرى.",
+  "sessionExpired": "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.",
+
+  "onboardingTitle1": "رعاية في أهم الأوقات",
+  "onboardingBody1": "ابحث عن أسرّة العناية المركزة لحديثي الولادة واطلب حجزاً خلال دقائق.",
+  "onboardingTitle2": "قارن بثقة",
+  "onboardingBody2": "راجع السعة والخدمات والتكاليف التي تعلن عنها المستشفيات قبل تقديم الطلب.",
+  "onboardingTitle3": "ابقَ على اطلاع",
+  "onboardingBody3": "تابع طلباتك ورسائلك من مكان واحد.",
+  "getStarted": "البدء",
+  "skip": "تخطي",
+  "onboardingDisclaimer": "تُعلن المستشفيات عن التوافر، ولا يُعدّ حجزاً مؤكداً.",
+
+  "authWelcome": "مرحباً بعودتك",
+  "authSubtitle": "سجّل الدخول لإدارة طلبات الرعاية",
+  "loginTitle": "تسجيل الدخول",
+  "registerTitle": "أنشئ حسابك",
+  "haveAccount": "لديك حساب بالفعل؟",
+  "noAccount": "جديد على دانا؟",
+  "passwordMin": "استخدم 12 حرفاً على الأقل",
+  "agreePrivacy": "أوافق على سياسة الخصوصية والشروط",
+  "forgotPassword": "نسيت كلمة المرور؟",
+  "resetPassword": "إعادة تعيين كلمة المرور",
+  "resetSent": "إذا كان الحساب موجوداً، فقد أُرسل رابط إعادة التعيين.",
+  "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+  "accountInactive": "هذا الحساب غير نشط.",
+  "changePassword": "تغيير كلمة المرور",
+  "currentPassword": "كلمة المرور الحالية",
+  "newPassword": "كلمة المرور الجديدة",
+  "passwordChanged": "تم تغيير كلمة المرور بنجاح",
+  "logoutConfirm": "تسجيل الخروج؟",
+  "logoutConfirmBody": "ستحتاج إلى تسجيل الدخول مرة أخرى لإدارة الحجوزات.",
+  "emailHint": "name@example.com",
+
+  "navHome": "الرئيسية",
+  "navSearch": "البحث",
+  "navBookings": "الحجوزات",
+  "navMessages": "الرسائل",
+  "navProfile": "الملف الشخصي",
+  "navMap": "الخريطة",
+
+  "homeGreeting": "مرحباً، {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "homeSubtitle": "ابحث عن الرعاية المناسبة لطفلك حديث الولادة",
+  "homeSearchHint": "ابحث عن مستشفيات أو مدن",
+  "homeAvailableOnly": "المتاح الآن",
+  "homeViewAll": "عرض الكل",
+  "homeFeatured": "المستشفيات",
+  "homeNoHospitals": "لا توجد مستشفيات لعرضها حالياً",
+  "homeAvailabilityDisclaimer": "التوافر معلن من المستشفيات وليس مضموناً.",
+  "homeHospitalsCount": "{count} مستشفى",
+  "@homeHospitalsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "homeBedsCount": "{count} سرير متاح",
+  "@homeBedsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "homeQuickSearch": "استكشف المستشفيات",
+  "homeBrowseMap": "معاينة الخريطة",
+
+  "searchTitle": "البحث عن مستشفيات",
+  "searchHint": "اسم المستشفى أو المدينة",
+  "searchFilters": "التصفية",
+  "searchResults": "النتائج",
+  "searchNoResults": "لم يتم العثور على مستشفيات",
+  "searchNoResultsBody": "جرّب بحثاً آخر أو امسح الفلاتر.",
+  "searchClearFilters": "مسح الفلاتر",
+  "searchSort": "ترتيب حسب",
+  "searchSortName": "الاسم",
+  "searchSortAvailability": "التوافر",
+  "searchAvailableOnly": "ذات الأسرّة المتاحة فقط",
+  "searchCity": "المدينة",
+  "searchGovernorate": "المحافظة",
+  "searchResultCount": "{count} نتيجة",
+  "@searchResultCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchLoadingMore": "جارٍ تحميل المزيد...",
+  "searchAllLoaded": "لقد شاهدت جميع النتائج",
+  "searchLoadMore": "تحميل المزيد",
+  "searchSelectCity": "جميع المدن",
+  "searchSelectGovernorate": "جميع المحافظات",
+
+  "hospitalDetails": "تفاصيل المستشفى",
+  "hospitalOverview": "نظرة عامة",
+  "hospitalContact": "معلومات الاتصال",
+  "hospitalWorkingHours": "ساعات العمل",
+  "hospitalServices": "الخدمات",
+  "hospitalUnits": "وحدات الحضانة",
+  "hospitalAvailableBeds": "{count} متاح",
+  "@hospitalAvailableBeds": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "hospitalTotalBeds": "{count} إجمالاً",
+  "@hospitalTotalBeds": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "hospitalPrice": "السعر لكل يوم",
+  "hospitalPriceUnavailable": "السعر عند الطلب",
+  "hospitalNoUnits": "تفاصيل السعة غير متاحة",
+  "hospitalOpenMap": "فتح في الخرائط",
+  "hospitalCall": "اتصال",
+  "hospitalWebsite": "الموقع الإلكتروني",
+  "hospitalAvailabilityNote": "معلن من المستشفى؛ يُؤكد بعد مراجعة طلبك.",
+  "hospitalUpdated": "آخر تحديث {time}",
+  "@hospitalUpdated": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "hospitalGallery": "الصور",
+  "hospitalNoDescription": "لا يوجد وصف متاح.",
+  "hospitalCityGovernorate": "{city}، {governorate}",
+  "@hospitalCityGovernorate": {
+    "placeholders": {
+      "city": { "type": "String" },
+      "governorate": { "type": "String" }
+    }
+  },
+
+  "bookingNew": "طلب جديد",
+  "bookingMyBookings": "حجوزاتي",
+  "bookingNoBookings": "لا توجد حجوزات بعد",
+  "bookingNoBookingsBody": "عند طلب سرير، سيظهر هنا.",
+  "bookingReference": "رقم الطلب",
+  "bookingStatus": "الحالة",
+  "bookingHospital": "المستشفى",
+  "bookingUnit": "الوحدة",
+  "bookingQuantity": "عدد الحضانات",
+  "bookingStartDate": "تاريخ البدء المطلوب",
+  "bookingEndDate": "تاريخ الانتهاء المطلوب",
+  "bookingGuardianName": "الاسم الكامل لولي الأمر",
+  "bookingGuardianPhone": "هاتف ولي الأمر",
+  "bookingRelationship": "صلة القرابة بالطفل",
+  "bookingMedicalInfo": "المعلومات الطبية",
+  "bookingCareDetails": "تفاصيل الرعاية المطلوبة",
+  "bookingCurrentLocation": "الموقع الحالي",
+  "bookingEstimatedPrice": "السعر التقديري",
+  "bookingSubmit": "إرسال الطلب",
+  "bookingConfirmTitle": "راجع طلبك",
+  "bookingCancel": "إلغاء الحجز",
+  "bookingCancelConfirm": "إلغاء هذا الحجز؟",
+  "bookingCancelConfirmBody": "لا يمكن التراجع عن هذا الإجراء.",
+  "bookingTimeline": "سجل الحالات",
+  "bookingReason": "السبب",
+  "bookingNewborn": "الطفل",
+  "bookingSelectNewborn": "اختر طفلاً",
+  "bookingAddNewborn": "إضافة طفل",
+  "bookingNoNewborns": "أضف ملفاً للطفل أولاً",
+  "bookingNoCapacity": "لا توجد سعة متاحة",
+  "bookingCapacityError": "السعة المطلوبة لم تعد متاحة.",
+  "bookingCreated": "تم إرسال الطلب",
+  "bookingDetail": "تفاصيل الحجز",
+  "bookingDocuments": "المستندات",
+  "bookingUploadDocument": "رفع مستند",
+  "bookingDocumentType": "نوع المستند",
+  "bookingDownload": "تنزيل",
+  "bookingNoDocuments": "لم يتم رفع مستندات",
+  "bookingUploadHint": "PDF أو JPG أو PNG حتى 10 ميغابايت",
+  "bookingSelectHospital": "اختر المستشفى",
+  "bookingSelectUnit": "اختر الوحدة",
+  "bookingCancelled": "تم إلغاء الحجز",
+  "bookingValidUntil": "يُؤكد التوافر من المستشفى بعد المراجعة.",
+
+  "statusPendingReview": "قيد المراجعة",
+  "statusAdditionalInfo": "مطلوب مزيد من المعلومات",
+  "statusAccepted": "مقبول",
+  "statusRejected": "مرفوض",
+  "statusCancelled": "ملغي",
+  "statusConfirmed": "مؤكد",
+  "statusCompleted": "مكتمل",
+  "statusUnknown": "غير معروف",
+
+  "newbornTitle": "الأطفال",
+  "newbornAdd": "إضافة طفل",
+  "newbornEdit": "تعديل بيانات الطفل",
+  "newbornDelete": "حذف",
+  "newbornDeleteConfirm": "حذف هذا الملف؟",
+  "newbornDeleteConfirmBody": "لا يمكن حذف الملفات المرتبطة بحجوزات.",
+  "newbornNoNewborns": "لا توجد ملفات أطفال بعد",
+  "newbornNoNewbornsBody": "أضف ملفاً قبل طلب الحجز.",
+  "newbornFullName": "اسم الطفل",
+  "newbornGender": "النوع",
+  "male": "ذكر",
+  "female": "أنثى",
+  "medicalNotes": "ملاحظات طبية",
+  "requiredCareDetails": "الرعاية المطلوبة",
+  "currentLocation": "الموقع الحالي",
+  "newbornCreated": "تمت إضافة الملف",
+  "newbornUpdated": "تم تحديث الملف",
+  "newbornDeleted": "تم حذف الملف",
+  "newbornCannotDelete": "هذا الملف مرتبط بحجوزات ولا يمكن حذفه.",
+  "newbornAge": "العمر",
+
+  "profileTitle": "الملف الشخصي",
+  "profileAccount": "الحساب",
+  "profilePersonal": "البيانات الشخصية",
+  "profilePatient": "بيانات المريض",
+  "profileEdit": "تعديل الملف الشخصي",
+  "profileSaved": "تم حفظ الملف الشخصي",
+  "profileLanguage": "لغة التطبيق",
+  "profileEmergencyName": "جهة الاتصال في حالات الطوارئ",
+  "profileEmergencyPhone": "هاتف الطوارئ",
+  "profileAbout": "عن دانا",
+  "profileSignOut": "تسجيل الخروج",
+  "profileVersion": "الإصدار {version}",
+  "@profileVersion": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+
+  "messagesTitle": "الرسائل",
+  "messagesNoThreads": "لا توجد محادثات بعد",
+  "messagesNoThreadsBody": "ابدأ محادثة من أحد حجوزاتك.",
+  "messagesNewThread": "محادثة جديدة",
+  "messagesSelectBooking": "اختر حجزاً",
+  "messagesSubject": "الموضوع",
+  "messagesBody": "اكتب رسالة",
+  "messagesUnread": "{count} غير مقروء",
+  "@messagesUnread": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "messagesMarkRead": "تحديد كمقروء",
+  "messagesEmptyThread": "لا توجد رسائل في هذه المحادثة بعد.",
+  "messagesReplyFromHospital": "ستظهر ردود المستشفى هنا.",
+
+  "notificationsTitle": "الإشعارات",
+  "notificationsEmpty": "لا توجد إشعارات جديدة",
+  "notificationsMarkAllRead": "تحديد الكل كمقروء",
+  "notificationBookingStatus": "حجزك {reference} أصبح الآن {status}",
+  "@notificationBookingStatus": {
+    "placeholders": {
+      "reference": { "type": "String" },
+      "status": { "type": "String" }
+    }
+  },
+  "notificationNewMessage": "رسالة جديدة من {name}",
+  "@notificationNewMessage": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "notificationUnread": "{count} جديد",
+  "@notificationUnread": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "privacyTitle": "سياسة الخصوصية",
+  "termsTitle": "شروط الخدمة",
+  "privacyBody": "نستخدم بياناتك لإدارة طلبات الرعاية فقط. معلومات التوافر مقدمة من المستشفيات.",
+  "termsBody": "الطلبات ليست حجوزات مؤكدة. يؤكد المستشفى التوافر والأسعار النهائية.",
+  "legalAccept": "قرأت وأوافق على سياسة الخصوصية وشروط الخدمة.",
+
+  "mapTitle": "الخريطة",
+  "mapUiOnly": "هذه الخريطة للمعاينة فقط. استخدم الرئيسية أو البحث للعثور على الرعاية وحجزها.",
+  "mapUnavailable": "الخريطة غير متاحة حالياً.",
+  "mapRefresh": "تحديث الخريطة",
+
+  "errorValidation": "يرجى التحقق من الحقول المحددة.",
+  "errorUnauthorized": "يرجى تسجيل الدخول للمتابعة.",
+  "errorForbidden": "ليس لديك صلاحية الوصول إلى هذا.",
+  "errorNotFound": "لم نتمكّن من العثور على ما تبحث عنه.",
+  "errorConflict": "يتعارض هذا الطلب مع التوافر الحالي.",
+  "errorTooManyRequests": "محاولات كثيرة. يرجى المحاولة لاحقاً.",
+  "errorServer": "الخادم غير متاح مؤقتاً.",
+  "errorTimeout": "انتهت مهلة الطلب. حاول مرة أخرى.",
+  "errorGeneric": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+}
