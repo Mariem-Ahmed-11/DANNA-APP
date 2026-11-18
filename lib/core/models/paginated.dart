@@ -68,4 +68,14 @@ class Paginated<T> {
       lastPage: last,
     );
   }
+
+  /// Serializes this page for the local stale-while-revalidate cache.
+  Map<String, dynamic> toJson(Map<String, dynamic> Function(T item) writer) =>
+      <String, dynamic>{
+        'current_page': currentPage,
+        'per_page': perPage,
+        'total': total,
+        'last_page': lastPage,
+        'data': items.map(writer).toList(growable: false),
+      };
 }

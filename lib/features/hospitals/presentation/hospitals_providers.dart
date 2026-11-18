@@ -1,12 +1,22 @@
+import 'dart:async';
+
+import 'package:danna_app/core/constants/api_constants.dart';
 import 'package:danna_app/core/models/hospital.dart';
 import 'package:danna_app/core/models/paginated.dart';
 import 'package:danna_app/core/providers/core_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/hospital_cache.dart';
 import '../data/hospitals_repository.dart';
 
 final hospitalsRepositoryProvider = Provider<HospitalsRepository>(
   (ref) => HospitalsRepository(ref.watch(apiClientProvider)),
+);
+
+final hospitalCacheProvider = Provider<HospitalPageCache>(
+  (ref) => HospitalPageCache(
+    ref.watch(appPreferencesProvider).sharedPreferences,
+  ),
 );
 
 class HospitalFilters {
@@ -30,6 +40,13 @@ class HospitalFilters {
       governorate.isNotEmpty ||
       availableOnly ||
       sort != 'name';
+
+  /// Stable cache identity for one filtered first page.
+  String get cacheKey =>
+      'search:${search.toLowerCase().trim()}|'
+      '${city.toLowerCase().trim()}|'
+      '${governorate.toLowerCase().trim()}|'
+      '$availableOnly|$sort';
 
   HospitalFilters copyWith({
     String? search,
@@ -67,79 +84,259 @@ class HospitalFiltersNotifier extends Notifier<HospitalFilters> {
   void reset() => state = const HospitalFilters();
 }
 
-final hospitalSearchProvider =
-    AsyncNotifierProvider<HospitalSearchNotifier, Paginated<HospitalSummary>>(
-  HospitalSearchNotifier.new,
-);
+/// Search results are kept visible from a local cache while a refresh runs in
+/// the background. This avoids blank screens on cold starts and tab switches.
+final hospitalSearchProvider = NotifierProvider<
+  HospitalSearchNotifier,
+  AsyncValue<Paginated<HospitalSummary>>
+>(HospitalSearchNotifier.new);
 
 class HospitalSearchNotifier
-    extends AsyncNotifier<Paginated<HospitalSummary>> {
+    extends Notifier<AsyncValue<Paginated<HospitalSummary>>> {
+  Future<void>? _refreshFuture;
+  bool _loadingMore = false;
+  late HospitalFilters _filters;
+  late String _cacheKey;
+
   @override
-  Future<Paginated<HospitalSummary>> build() {
-    final filters = ref.watch(hospitalFiltersProvider);
-    return _fetch(filters, 1);
+  AsyncValue<Paginated<HospitalSummary>> build() {
+    _filters = ref.watch(hospitalFiltersProvider);
+    _cacheKey =
+        'search:${_filters.cacheKey}:1:${ApiConstants.defaultPageSize}';
+
+    final cached = ref.read(hospitalCacheProvider).read(_cacheKey);
+    ref.listen(isOnlineProvider, (previous, next) {
+      if (next.value == true && previous?.value != true) {
+        unawaited(refresh());
+      }
+    });
+
+    if (cached == null) {
+      scheduleMicrotask(() {
+        if (ref.mounted) unawaited(refresh());
+      });
+      return const AsyncValue.loading();
+    }
+
+    if (!cached.isFresh) {
+      scheduleMicrotask(() {
+        if (ref.mounted) unawaited(refresh());
+      });
+    }
+    return AsyncValue.data(cached.page);
   }
 
-  Future<Paginated<HospitalSummary>> _fetch(HospitalFilters filters, int page) {
-    return ref.read(hospitalsRepositoryProvider).search(
-          search: filters.search,
-          city: filters.city,
-          governorate: filters.governorate,
-          availableOnly: filters.availableOnly,
-          sort: filters.sort,
-          page: page,
-        );
-  }
+  Future<void> refresh() {
+    final inFlight = _refreshFuture;
+    if (inFlight != null) return inFlight;
 
-  Future<void> refresh() async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(
-      () => _fetch(ref.read(hospitalFiltersProvider), 1),
+    final future = _runRefresh();
+    _refreshFuture = future;
+    unawaited(
+      future.whenComplete(() {
+        if (identical(_refreshFuture, future)) _refreshFuture = null;
+      }),
     );
+    return future;
+  }
+
+  Future<void> _runRefresh() async {
+    final filters = _filters;
+    try {
+      final result = await ref.read(hospitalsRepositoryProvider).search(
+            search: filters.search,
+            city: filters.city,
+            governorate: filters.governorate,
+            availableOnly: filters.availableOnly,
+            sort: filters.sort,
+            page: 1,
+            perPage: ApiConstants.defaultPageSize,
+          );
+      state = AsyncValue.data(result);
+      unawaited(ref.read(hospitalCacheProvider).write(_cacheKey, result));
+    } catch (error, stack) {
+      // Never throw away already visible results when a refresh fails.
+      if (state.value == null) state = AsyncValue.error(error, stack);
+    }
   }
 
   Future<void> loadMore() async {
+    if (_loadingMore) return;
     final current = state.value;
     if (current == null || !current.hasMore || current.items.isEmpty) return;
 
-    final nextPage = current.currentPage + 1;
-    final result = await _fetch(ref.read(hospitalFiltersProvider), nextPage);
-    final updated = state.value;
-    // Ignore stale responses after the filters changed while loading.
-    if (updated == null || updated.currentPage != current.currentPage) return;
+    _loadingMore = true;
+    final filters = _filters;
+    final requestedPage = current.currentPage + 1;
+    try {
+      final result = await ref.read(hospitalsRepositoryProvider).search(
+            search: filters.search,
+            city: filters.city,
+            governorate: filters.governorate,
+            availableOnly: filters.availableOnly,
+            sort: filters.sort,
+            page: requestedPage,
+            perPage: ApiConstants.defaultPageSize,
+          );
 
-    state = AsyncValue.data(
-      Paginated<HospitalSummary>(
+      // A filter change rebuilds this notifier; ignore the stale response.
+      final updated = state.value;
+      if (updated == null || updated.currentPage != current.currentPage) return;
+
+      final merged = Paginated<HospitalSummary>(
         items: [...updated.items, ...result.items],
         currentPage: result.currentPage,
         perPage: result.perPage,
         total: result.total,
         lastPage: result.lastPage,
-      ),
-    );
+      );
+      state = AsyncValue.data(merged);
+      unawaited(ref.read(hospitalCacheProvider).write(_cacheKey, merged));
+    } catch (error, stack) {
+      if (state.value == null) state = AsyncValue.error(error, stack);
+    } finally {
+      _loadingMore = false;
+    }
   }
 }
 
 /// A stable, small "available now" selection for the home screen.
-final homeHospitalsProvider =
-    FutureProvider<Paginated<HospitalSummary>>((ref) async {
-  final result = await ref.read(hospitalsRepositoryProvider).search(
-        availableOnly: true,
-        page: 1,
-        perPage: 6,
-      );
-  final sorted = [...result.items]
-    ..sort((a, b) => b.availableCapacity.compareTo(a.availableCapacity));
-  return Paginated<HospitalSummary>(
-    items: sorted,
-    currentPage: result.currentPage,
-    perPage: result.perPage,
-    total: result.total,
-    lastPage: result.lastPage,
-  );
-});
+final homeHospitalsProvider = NotifierProvider<
+  HomeHospitalsNotifier,
+  AsyncValue<Paginated<HospitalSummary>>
+>(HomeHospitalsNotifier.new);
 
-final hospitalDetailProvider =
-    FutureProvider.family<HospitalSummary, int>((ref, id) {
-  return ref.read(hospitalsRepositoryProvider).detail(id);
-});
+class HomeHospitalsNotifier
+    extends Notifier<AsyncValue<Paginated<HospitalSummary>>> {
+  static const String _cacheKey = 'home:available:true:6';
+
+  Future<void>? _refreshFuture;
+
+  @override
+  AsyncValue<Paginated<HospitalSummary>> build() {
+    final cached = ref.read(hospitalCacheProvider).read(_cacheKey);
+    ref.listen(isOnlineProvider, (previous, next) {
+      if (next.value == true && previous?.value != true) {
+        unawaited(refresh());
+      }
+    });
+
+    if (cached == null) {
+      scheduleMicrotask(() {
+        if (ref.mounted) unawaited(refresh());
+      });
+      return const AsyncValue.loading();
+    }
+
+    if (!cached.isFresh) {
+      scheduleMicrotask(() {
+        if (ref.mounted) unawaited(refresh());
+      });
+    }
+    return AsyncValue.data(cached.page);
+  }
+
+  Future<void> refresh() {
+    final inFlight = _refreshFuture;
+    if (inFlight != null) return inFlight;
+
+    final future = _runRefresh();
+    _refreshFuture = future;
+    unawaited(
+      future.whenComplete(() {
+        if (identical(_refreshFuture, future)) _refreshFuture = null;
+      }),
+    );
+    return future;
+  }
+
+  Future<void> _runRefresh() async {
+    try {
+      final result = await ref.read(hospitalsRepositoryProvider).search(
+            availableOnly: true,
+            page: 1,
+            perPage: 6,
+          );
+      final sorted = [...result.items]
+        ..sort((a, b) => b.availableCapacity.compareTo(a.availableCapacity));
+      final page = Paginated<HospitalSummary>(
+        items: sorted,
+        currentPage: result.currentPage,
+        perPage: result.perPage,
+        total: result.total,
+        lastPage: result.lastPage,
+      );
+      state = AsyncValue.data(page);
+      unawaited(ref.read(hospitalCacheProvider).write(_cacheKey, page));
+    } catch (error, stack) {
+      if (state.value == null) state = AsyncValue.error(error, stack);
+    }
+  }
+}
+
+/// Detail pages use the same stale-while-revalidate behavior as the lists.
+final hospitalDetailProvider = NotifierProvider.family<
+  HospitalDetailNotifier,
+  AsyncValue<HospitalSummary>,
+  int
+>(HospitalDetailNotifier.new);
+
+class HospitalDetailNotifier
+    extends Notifier<AsyncValue<HospitalSummary>> {
+  HospitalDetailNotifier(this.hospitalId);
+
+  final int hospitalId;
+
+  Future<void>? _refreshFuture;
+
+  @override
+  AsyncValue<HospitalSummary> build() {
+    final cached = ref.read(hospitalCacheProvider).readDetail(hospitalId);
+    ref.listen(isOnlineProvider, (previous, next) {
+      if (next.value == true && previous?.value != true) {
+        unawaited(refresh());
+      }
+    });
+
+    if (cached == null) {
+      scheduleMicrotask(() {
+        if (ref.mounted) unawaited(refresh());
+      });
+      return const AsyncValue.loading();
+    }
+
+    if (!cached.isFresh) {
+      scheduleMicrotask(() {
+        if (ref.mounted) unawaited(refresh());
+      });
+    }
+    return AsyncValue.data(cached.hospital);
+  }
+
+  Future<void> refresh() {
+    final inFlight = _refreshFuture;
+    if (inFlight != null) return inFlight;
+
+    final future = _runRefresh();
+    _refreshFuture = future;
+    unawaited(
+      future.whenComplete(() {
+        if (identical(_refreshFuture, future)) _refreshFuture = null;
+      }),
+    );
+    return future;
+  }
+
+  Future<void> _runRefresh() async {
+    try {
+      final hospital =
+          await ref.read(hospitalsRepositoryProvider).detail(hospitalId);
+      state = AsyncValue.data(hospital);
+      unawaited(
+        ref.read(hospitalCacheProvider).writeDetail(hospitalId, hospital),
+      );
+    } catch (error, stack) {
+      if (state.value == null) state = AsyncValue.error(error, stack);
+    }
+  }
+}

@@ -23,6 +23,14 @@ class UnitImage {
         sortOrder: jsonInt(json['sort_order']),
         isPrimary: jsonBool(json['is_primary']),
       );
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'id': id,
+        'url': url,
+        'alt_text': altText,
+        'sort_order': sortOrder,
+        'is_primary': isPrimary,
+      };
 }
 
 /// An incubator unit offered by a hospital.
@@ -62,6 +70,16 @@ class IncubatorUnit {
           .toList(growable: false),
     );
   }
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'id': id,
+        'name': name,
+        'total_capacity': totalCapacity,
+        'available_capacity': availableCapacity,
+        'price': priceText.isNotEmpty ? priceText : price.toStringAsFixed(2),
+        'availability_updated_at': availabilityUpdatedAt?.toIso8601String(),
+        'images': images.map((image) => image.toJson()).toList(growable: false),
+      };
 }
 
 /// A non-incubator medical service offered by a hospital.
@@ -87,6 +105,14 @@ class MedicalService {
         shortDescription: jsonString(json['short_description']),
         operatingHours: jsonString(json['operating_hours']),
       );
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'id': id,
+        'name': name,
+        'category': category,
+        'short_description': shortDescription,
+        'operating_hours': operatingHours,
+      };
 }
 
 /// Lightweight hospital representation used by list and detail endpoints.
@@ -163,6 +189,34 @@ class HospitalSummary {
         latitude: jsonNullableDouble(json['latitude']),
         longitude: jsonNullableDouble(json['longitude']),
       );
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'id': id,
+        'name': name,
+        'city': city,
+        'governorate': governorate,
+        'address': address,
+        'short_description': shortDescription,
+        'overview': overview,
+        'phone': phone,
+        'contact_email': contactEmail,
+        'logo_url': logoUrl,
+        'website_url': websiteUrl,
+        'working_hours': workingHours,
+        'location_url': locationUrl,
+        'incubator_units': incubatorUnits
+            .map((unit) => unit.toJson())
+            .toList(growable: false),
+        'medical_services': medicalServices
+            .map((service) => service.toJson())
+            .toList(growable: false),
+        if (reportedTotalCapacity != null) 'total_capacity': reportedTotalCapacity,
+        if (reportedAvailableCapacity != null)
+          'available_capacity': reportedAvailableCapacity,
+        if (reportedLowestPrice != null) 'lowest_price': reportedLowestPrice,
+        if (latitude != null) 'latitude': latitude,
+        if (longitude != null) 'longitude': longitude,
+      };
 
   int get totalCapacity {
     final reported = reportedTotalCapacity;

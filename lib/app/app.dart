@@ -1,3 +1,5 @@
+import 'dart:async';
+
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/theme/app_theme.dart';
 import '../features/auth/presentation/auth_controller.dart';
 import '../features/auth/presentation/locale_controller.dart';
+import '../features/hospitals/presentation/hospitals_providers.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'router.dart';
 
@@ -23,6 +26,11 @@ class _DannaAppState extends ConsumerState<DannaApp> {
       ref.read(localeProvider.notifier).initialize();
       ref.read(onboardingCompleteProvider.notifier).initialize();
       ref.read(authProvider.notifier).initialize();
+
+      // Warm the public hospital cache while onboarding/auth resolves. The
+      // calls are background-only and never block the first frame.
+      unawaited(ref.read(homeHospitalsProvider.notifier).refresh());
+      unawaited(ref.read(hospitalSearchProvider.notifier).refresh());
     });
   }
 

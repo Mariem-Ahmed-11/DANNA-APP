@@ -147,14 +147,9 @@ class HomePage extends ConsumerWidget {
     );
   }
 
-  Future<void> _refresh(WidgetRef ref) async {
-    ref.invalidate(homeHospitalsProvider);
-    try {
-      await ref.read(homeHospitalsProvider.future);
-    } on Object {
-      // The provider's error builder renders the localized failure state.
-      return;
-    }
+  Future<void> _refresh(WidgetRef ref) {
+    // Keep cached cards on screen while the provider refreshes in background.
+    return ref.read(homeHospitalsProvider.notifier).refresh();
   }
 }
 

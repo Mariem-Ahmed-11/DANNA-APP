@@ -8,6 +8,9 @@ class AppPreferences {
 
   final SharedPreferences _prefs;
 
+  /// Shared cache storage for typed, non-secret UI data.
+  SharedPreferences get sharedPreferences => _prefs;
+
   String? get localeCode => _prefs.getString(ApiConstants.localeKey);
   Future<void> setLocaleCode(String code) =>
       _prefs.setString(ApiConstants.localeKey, code);

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
@@ -34,7 +36,9 @@ class HospitalDetailPage extends ConsumerWidget {
         error: (_, _) => ErrorView(
           message: l10n.errorGeneric,
           retryLabel: l10n.retry,
-          onRetry: () => ref.invalidate(hospitalDetailProvider(hospitalId)),
+          onRetry: () => unawaited(
+                ref.read(hospitalDetailProvider(hospitalId).notifier).refresh(),
+              ),
         ),
         data: (hospital) => _HospitalDetailBody(hospital: hospital),
       ),
