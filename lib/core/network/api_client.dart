@@ -91,12 +91,24 @@ class ApiClient {
     CancelToken? cancelToken,
   }) async {
     try {
+      final isRead = method == 'GET';
       final response = await _dio.request<dynamic>(
         path,
         queryParameters: query,
         data: body,
         cancelToken: cancelToken,
-        options: Options(method: method),
+        options: Options(
+          method: method,
+          connectTimeout: isRead
+              ? ApiConstants.connectTimeout
+              : ApiConstants.mutationConnectTimeout,
+          sendTimeout: isRead
+              ? ApiConstants.sendTimeout
+              : ApiConstants.mutationSendTimeout,
+          receiveTimeout: isRead
+              ? ApiConstants.receiveTimeout
+              : ApiConstants.mutationReceiveTimeout,
+        ),
       );
       return response.data;
     } on DioException catch (error) {

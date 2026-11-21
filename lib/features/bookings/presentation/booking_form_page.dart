@@ -82,6 +82,7 @@ class _BookingFormPageState extends ConsumerState<BookingFormPage> {
   }
 
   Future<void> _submit({
+    required int hospitalId,
     required int newbornId,
     required IncubatorUnit? unit,
     required AppLocalizations l10n,
@@ -96,6 +97,7 @@ class _BookingFormPageState extends ConsumerState<BookingFormPage> {
     try {
       final request = BookingCreateRequest(
         incubatorUnitId: unit.id,
+        hospitalId: hospitalId,
         newbornId: newbornId,
         requestedStartDate: _startDate,
         requestedEndDate: _endDate,
@@ -381,6 +383,7 @@ class _BookingFormPageState extends ConsumerState<BookingFormPage> {
             width: double.infinity,
             loading: _submitting,
             onPressed: () => _submit(
+              hospitalId: hospital.id,
               newbornId: selectedNewbornId ?? 0,
               unit: selectedUnit,
               l10n: l10n,

@@ -4,11 +4,16 @@ abstract final class ApiConstants {
   static const String baseUrl =
       'https://backend-production-e2af4133.up.railway.app';
 
-  // Shorter attempts plus retry make cold Railway starts recover quickly
-  // instead of blocking the UI for a full timeout per attempt.
+  // Discovery GETs stay fast and are retried when a cold Railway container
+  // wakes up. Mutations get a longer single attempt because they are not
+  // automatically retried (a timed-out POST may already have been committed).
   static const Duration connectTimeout = Duration(seconds: 8);
   static const Duration sendTimeout = Duration(seconds: 12);
   static const Duration receiveTimeout = Duration(seconds: 12);
+
+  static const Duration mutationConnectTimeout = Duration(seconds: 30);
+  static const Duration mutationSendTimeout = Duration(seconds: 30);
+  static const Duration mutationReceiveTimeout = Duration(seconds: 45);
 
   static const int defaultPageSize = 15;
   static const int mapPageSize = 50;
