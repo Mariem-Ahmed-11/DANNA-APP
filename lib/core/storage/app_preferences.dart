@@ -26,8 +26,10 @@ class AppPreferences {
     return DateTime.tryParse(raw);
   }
 
-  Future<void> setLastSeenBookingStatus(DateTime value) =>
-      _prefs.setString(ApiConstants.lastSeenBookingKey, value.toIso8601String());
+  Future<void> setLastSeenBookingStatus(DateTime value) => _prefs.setString(
+    ApiConstants.lastSeenBookingKey,
+    value.toIso8601String(),
+  );
 
   DateTime? get lastSeenMessage {
     final raw = _prefs.getString(ApiConstants.lastSeenMessageKey);
@@ -35,6 +37,8 @@ class AppPreferences {
     return DateTime.tryParse(raw);
   }
 
-  Future<void> setLastSeenMessage(DateTime value) =>
-      _prefs.setString(ApiConstants.lastSeenMessageKey, value.toIso8601String());
+  Future<void> setLastSeenMessage(DateTime value) => _prefs.setString(
+    ApiConstants.lastSeenMessageKey,
+    value.toIso8601String(),
+  );
 }

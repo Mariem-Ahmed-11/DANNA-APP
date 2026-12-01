@@ -2,10 +2,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/widgets/glass_bottom_nav.dart';
 import '../l10n/generated/app_localizations.dart';
 
-/// Persistent bottom navigation. Each branch keeps its own scroll position
-/// and filter state thanks to [StatefulShellRoute].
+/// Persistent main navigation. The five primary tabs mirror the product
+/// structure while secondary flows (bookings, messages, settings) open as
+/// focused full-screen routes.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
 
@@ -21,40 +23,45 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+
     return Scaffold(
+      extendBody: true,
       body: navigationShell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: _onTap,
-        elevation: 0,
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home),
-            label: l10n.navHome,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.search_outlined),
-            selectedIcon: const Icon(Icons.search),
-            label: l10n.navSearch,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.calendar_month_outlined),
-            selectedIcon: const Icon(Icons.calendar_month),
-            label: l10n.navBookings,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.chat_bubble_outline),
-            selectedIcon: const Icon(Icons.chat_bubble),
-            label: l10n.navMessages,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.person_outline),
-            selectedIcon: const Icon(Icons.person),
-            label: l10n.navProfile,
-          ),
-        ],
-      ),
+      bottomNavigationBar: keyboardOpen
+          ? null
+          : CustomBottomNavigationBar(
+              currentIndex: navigationShell.currentIndex,
+              onTap: _onTap,
+              items: <NavItemData>[
+                NavItemData(
+                  label: l10n.navHome,
+                  icon: Icons.home_outlined,
+                  selectedIcon: Icons.home_rounded,
+                  iconAsset: 'assets/images/danna_logo.png',
+                ),
+                NavItemData(
+                  label: l10n.navExplore,
+                  icon: Icons.search_rounded,
+                  selectedIcon: Icons.search_rounded,
+                ),
+                NavItemData(
+                  label: l10n.navNearby,
+                  icon: Icons.location_searching_rounded,
+                  selectedIcon: Icons.location_on_rounded,
+                ),
+                NavItemData(
+                  label: l10n.navSaved,
+                  icon: Icons.favorite_border_rounded,
+                  selectedIcon: Icons.favorite_rounded,
+                ),
+                NavItemData(
+                  label: l10n.navProfile,
+                  icon: Icons.person_outline_rounded,
+                  selectedIcon: Icons.person_rounded,
+                ),
+              ],
+            ),
     );
   }
 }

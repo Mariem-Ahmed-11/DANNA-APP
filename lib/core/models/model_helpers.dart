@@ -1,5 +1,6 @@
 /// Small, dependency-free parsing helpers shared by the API models.
 library;
+
 ///
 /// Every helper is defensive: missing, null or mistyped values produce a
 /// sensible fallback instead of throwing.

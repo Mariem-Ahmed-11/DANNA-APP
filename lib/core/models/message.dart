@@ -73,25 +73,25 @@ class MessageThread {
   bool get hasUnread => unreadCount > 0;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
-        'id': id,
-        'booking_id': bookingId,
-        'hospital_id': hospitalId,
-        'patient_id': patientId,
-        'subject': subject,
-        'status': status,
-        'last_message_at': lastMessageAt?.toIso8601String(),
-        'unread_count': unreadCount < 0 ? 0 : unreadCount,
-        'created_at': createdAt?.toIso8601String(),
-        'hospital': hospital == null
-            ? null
-            : <String, dynamic>{'id': hospital!.id, 'name': hospital!.name},
-        'booking': booking == null
-            ? null
-            : <String, dynamic>{
-                'id': booking!.id,
-                'booking_reference': booking!.bookingReference ?? '',
-              },
-      };
+    'id': id,
+    'booking_id': bookingId,
+    'hospital_id': hospitalId,
+    'patient_id': patientId,
+    'subject': subject,
+    'status': status,
+    'last_message_at': lastMessageAt?.toIso8601String(),
+    'unread_count': unreadCount < 0 ? 0 : unreadCount,
+    'created_at': createdAt?.toIso8601String(),
+    'hospital': hospital == null
+        ? null
+        : <String, dynamic>{'id': hospital!.id, 'name': hospital!.name},
+    'booking': booking == null
+        ? null
+        : <String, dynamic>{
+            'id': booking!.id,
+            'booking_reference': booking!.bookingReference ?? '',
+          },
+  };
 }
 
 /// A single message inside a [MessageThread].
@@ -115,24 +115,24 @@ class ChatMessage {
   });
 
   factory ChatMessage.fromJson(Map<String, dynamic> json) => ChatMessage(
-        id: jsonId(json['id']) ?? 0,
-        threadId: jsonId(json['thread_id']) ?? 0,
-        senderId: jsonId(json['sender_id']) ?? 0,
-        senderRole: SenderRole.fromCode(jsonNullableString(json['sender_role'])),
-        body: jsonString(json['body']),
-        isRead: jsonBool(json['is_read']),
-        createdAt: jsonDate(json['created_at']),
-      );
+    id: jsonId(json['id']) ?? 0,
+    threadId: jsonId(json['thread_id']) ?? 0,
+    senderId: jsonId(json['sender_id']) ?? 0,
+    senderRole: SenderRole.fromCode(jsonNullableString(json['sender_role'])),
+    body: jsonString(json['body']),
+    isRead: jsonBool(json['is_read']),
+    createdAt: jsonDate(json['created_at']),
+  );
 
   bool get hasUnread => !isRead;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
-        'id': id,
-        'thread_id': threadId,
-        'sender_id': senderId,
-        'sender_role': senderRole.code,
-        'body': body,
-        'is_read': isRead,
-        'created_at': createdAt?.toIso8601String(),
-      };
+    'id': id,
+    'thread_id': threadId,
+    'sender_id': senderId,
+    'sender_role': senderRole.code,
+    'body': body,
+    'is_read': isRead,
+    'created_at': createdAt?.toIso8601String(),
+  };
 }

@@ -2,232 +2,273 @@
 import 'package:flutter/material.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:intl/intl.dart';
 
-import 'package:danna_app/core/models/hospital.dart';
-import 'package:danna_app/core/theme/app_colors.dart';
-import 'package:danna_app/core/theme/app_spacing.dart';
-import 'package:danna_app/l10n/generated/app_localizations.dart';
+import '../../../../core/models/hospital.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_decorations.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/utils/geo.dart';
+import '../../../../core/widgets/availability_badge.dart';
 
-/// A compact, tappable summary of a hospital used in lists and grids.
+/// Reusable hospital summary card used by Home, Explore, Nearby and Saved.
 class HospitalCard extends StatelessWidget {
   const HospitalCard({
     super.key,
     required this.hospital,
     this.onTap,
+    this.distanceKm,
     this.compact = false,
+    this.trailing,
   });
 
   final HospitalSummary hospital;
   final VoidCallback? onTap;
+  final double? distanceKm;
   final bool compact;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context);
-    final price = hospital.lowestPrice;
-    final semanticsLabel = <String>[
-      hospital.name,
-      l10n.hospitalCityGovernorate(hospital.city, hospital.governorate),
-      l10n.hospitalAvailableBeds(hospital.availableCapacity),
-      l10n.hospitalTotalBeds(hospital.totalCapacity),
-      if (price != null)
-        '${l10n.hospitalPrice}: ${_formatPrice(price, l10n.localeName)}',
-    ].join(', ');
+    final imageSize = compact ? 78.0 : 92.0;
+    final location = hospital.locationLabel;
 
     return Semantics(
-      label: semanticsLabel,
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
+      button: onTap != null,
+      label: <String>[
+        hospital.name,
+        if (location.isNotEmpty) location,
+        if (hospital.rating != null) hospital.rating!.toStringAsFixed(1),
+      ].join(', '),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-          side: BorderSide(color: theme.colorScheme.outlineVariant),
+          border: Border.all(color: AppColors.border),
+          boxShadow: AppDecorations.cardShadow,
         ),
-        child: InkWell(
-          onTap: onTap,
+        child: Material(
+          color: Colors.transparent,
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _HospitalLogo(logoUrl: hospital.logoUrl),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            hospital.name,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: EdgeInsets.all(compact ? AppSpacing.md : 14),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  _HospitalImage(
+                    url: hospital.displayImageUrl,
+                    size: imageSize,
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(
+                          hospital.name,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: AppColors.navy,
+                            fontWeight: FontWeight.w700,
+                            height: 1.25,
+                            fontSize: compact ? 15 : 16,
                           ),
-                          const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            l10n.hospitalCityGovernorate(
-                              hospital.city,
-                              hospital.governorate,
+                        ),
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: AppSpacing.sm,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: <Widget>[
+                            AvailabilityBadge(
+                              hospital: hospital,
+                              compact: compact,
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.bodySmall,
+                            if (hospital.rating != null)
+                              _Rating(
+                                rating: hospital.rating!,
+                                count: hospital.reviewCount,
+                              ),
+                          ],
+                        ),
+                        if (location.isNotEmpty) ...<Widget>[
+                          const SizedBox(height: 7),
+                          Row(
+                            children: <Widget>[
+                              const Icon(
+                                Icons.location_on_rounded,
+                                size: 14,
+                                color: AppColors.primary,
+                              ),
+                              const SizedBox(width: 4),
+                              Expanded(
+                                child: Text(
+                                  location,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: AppColors.onSurfaceMuted,
+                                    height: 1.2,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
-                      ),
+                        if (distanceKm != null &&
+                            distanceKm!.isFinite) ...<Widget>[
+                          const SizedBox(height: 6),
+                          _DistancePill(distance: Geo.formatKm(distanceKm!)),
+                        ],
+                      ],
                     ),
-                    const SizedBox(width: AppSpacing.sm),
-                    _AvailabilityChip(count: hospital.availableCapacity),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.bed_outlined,
-                      size: 16,
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: AppSpacing.xs),
-                    Text(
-                      l10n.hospitalTotalBeds(hospital.totalCapacity),
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ],
-                ),
-                if (price != null) ...[
-                  const SizedBox(height: AppSpacing.sm),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.local_offer_outlined,
-                        size: 16,
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      const SizedBox(width: AppSpacing.xs),
-                      Expanded(
-                        child: Text(
-                          '${l10n.hospitalPrice}: '
-                          '${_formatPrice(price, l10n.localeName)}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            fontWeight: FontWeight.w600,
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  trailing ??
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(top: 2),
+                        child: Container(
+                          width: 30,
+                          height: 30,
+                          decoration: BoxDecoration(
+                            color: AppColors.primarySoft,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Directionality.of(context) == TextDirection.rtl
+                                ? Icons.chevron_left_rounded
+                                : Icons.chevron_right_rounded,
+                            size: 20,
+                            color: AppColors.primary,
                           ),
                         ),
                       ),
-                    ],
-                  ),
                 ],
-                if (!compact && hospital.shortDescription.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    hospital.shortDescription,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall,
-                  ),
-                ],
-              ],
+              ),
             ),
           ),
         ),
       ),
     );
   }
-
-  static String _formatPrice(double value, String locale) =>
-      NumberFormat.currency(locale: locale, name: 'EGP').format(value);
 }
 
-class _HospitalLogo extends StatelessWidget {
-  const _HospitalLogo({required this.logoUrl});
+class _Rating extends StatelessWidget {
+  const _Rating({required this.rating, this.count});
 
-  final String logoUrl;
+  final double rating;
+  final int? count;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final fallback = Container(
-      width: 64,
-      height: 64,
+    final countValue = count ?? 0;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        const Icon(Icons.star_rounded, size: 15, color: AppColors.gold),
+        const SizedBox(width: 2),
+        Flexible(
+          child: Text(
+            countValue > 0
+                ? '${rating.toStringAsFixed(1)} ($countValue)'
+                : rating.toStringAsFixed(1),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: AppColors.navy,
+              fontWeight: FontWeight.w700,
+              fontSize: 10.5,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _DistancePill extends StatelessWidget {
+  const _DistancePill({required this.distance});
+
+  final String distance;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
+        color: AppColors.accentSoft,
+        borderRadius: BorderRadius.circular(100),
+        border: Border.all(color: AppColors.accent.withValues(alpha: 0.25)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          const Icon(
+            Icons.near_me_rounded,
+            size: 11,
+            color: AppColors.primaryDeep,
+          ),
+          const SizedBox(width: 3),
+          Text(
+            distance,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: AppColors.primaryDeep,
+              fontWeight: FontWeight.w700,
+              fontSize: 10,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HospitalImage extends StatelessWidget {
+  const _HospitalImage({required this.url, required this.size});
+
+  final String? url;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final fallback = Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: <Color>[AppColors.primarySoft, AppColors.accentSoft],
+        ),
         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
       ),
-      child: Icon(
-        Icons.local_hospital_outlined,
-        size: 28,
-        color: theme.colorScheme.primary,
+      child: const Icon(
+        Icons.local_hospital_rounded,
+        size: 34,
+        color: AppColors.primary,
       ),
     );
 
-    if (logoUrl.isEmpty) return fallback;
+    final imageUrl = url;
+    if (imageUrl == null || imageUrl.isEmpty) return fallback;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
       child: CachedNetworkImage(
-        imageUrl: logoUrl,
-        width: 64,
-        height: 64,
+        imageUrl: imageUrl,
+        width: size,
+        height: size,
         fit: BoxFit.cover,
-        memCacheWidth: 192,
-        imageBuilder: (context, imageProvider) => Image(
-          image: imageProvider,
-          width: 64,
-          height: 64,
-          fit: BoxFit.cover,
-        ),
-        placeholder: (context, url) => Center(
-          child: SizedBox(
-            width: 22,
-            height: 22,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              color: theme.colorScheme.primary,
-            ),
-          ),
-        ),
+        memCacheWidth: (size * 3).round(),
+        placeholder: (context, url) =>
+            Container(width: size, height: size, color: AppColors.surfaceMuted),
         errorWidget: (context, url, error) => fallback,
-      ),
-    );
-  }
-}
-
-class _AvailabilityChip extends StatelessWidget {
-  const _AvailabilityChip({required this.count});
-
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context);
-    final hasBeds = count > 0;
-    final color = hasBeds ? AppColors.success : AppColors.warning;
-    final background = hasBeds ? AppColors.successSoft : AppColors.warningSoft;
-
-    return Chip(
-      visualDensity: VisualDensity.compact,
-      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-      backgroundColor: background,
-      side: BorderSide(color: color.withValues(alpha: 0.35)),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-      ),
-      label: Text(
-        l10n.hospitalAvailableBeds(count),
-        style: theme.textTheme.labelSmall?.copyWith(
-          color: color,
-          fontWeight: FontWeight.w700,
-        ),
       ),
     );
   }

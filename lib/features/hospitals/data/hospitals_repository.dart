@@ -23,7 +23,8 @@ class HospitalsRepository {
       'per_page': perPage,
       if (search.trim().isNotEmpty) 'search': search.trim(),
       if (city != null && city.isNotEmpty) 'city': city,
-      if (governorate != null && governorate.isNotEmpty) 'governorate': governorate,
+      if (governorate != null && governorate.isNotEmpty)
+        'governorate': governorate,
       if (availableOnly) 'available_beds_only': 1,
       if (sort == 'name' || sort == 'availability') 'sort': sort,
     };

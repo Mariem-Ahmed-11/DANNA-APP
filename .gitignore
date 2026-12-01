@@ -51,6 +51,7 @@ app.*.map.json
 /android/gradle/wrapper/dists/
 /android/gradle/native/
 /android/local.properties
+/ios/Flutter/Maps.xcconfig
 /android/*.log
 
 # Widget Preview related

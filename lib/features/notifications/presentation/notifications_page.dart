@@ -48,9 +48,8 @@ class NotificationsPage extends ConsumerWidget {
               child: RefreshIndicator(
                 onRefresh: () => _refresh(ref),
                 child: notifications.when(
-                  loading: () => _stateListView(
-                    child: LoadingView(message: l10n.loading),
-                  ),
+                  loading: () =>
+                      _stateListView(child: LoadingView(message: l10n.loading)),
                   error: (error, _) => _stateListView(
                     child: ErrorView(
                       message: bookingErrorMessage(error, l10n),
@@ -105,7 +104,10 @@ Widget _stateListView({required Widget child}) {
         AppSpacing.xl,
       ),
       children: <Widget>[
-        SizedBox(height: constraints.maxHeight, child: Center(child: child)),
+        SizedBox(
+          height: constraints.maxHeight,
+          child: Center(child: child),
+        ),
       ],
     ),
   );
@@ -138,10 +140,7 @@ class _NotificationTile extends StatelessWidget {
           Container(
             width: 44,
             height: 44,
-            decoration: BoxDecoration(
-              color: tint,
-              shape: BoxShape.circle,
-            ),
+            decoration: BoxDecoration(color: tint, shape: BoxShape.circle),
             child: Icon(notification.icon, size: 22, color: foreground),
           ),
           if (!notification.isRead)
@@ -154,7 +153,10 @@ class _NotificationTile extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColors.danger,
                   shape: BoxShape.circle,
-                  border: Border.all(color: theme.colorScheme.surface, width: 2),
+                  border: Border.all(
+                    color: theme.colorScheme.surface,
+                    width: 2,
+                  ),
                 ),
               ),
             ),

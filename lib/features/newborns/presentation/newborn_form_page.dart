@@ -151,7 +151,10 @@ class _NewbornFormPageState extends ConsumerState<NewbornFormPage> {
             value: _gender,
             items: <DropdownMenuItem<String>>[
               DropdownMenuItem<String>(value: 'male', child: Text(l10n.male)),
-              DropdownMenuItem<String>(value: 'female', child: Text(l10n.female)),
+              DropdownMenuItem<String>(
+                value: 'female',
+                child: Text(l10n.female),
+              ),
               DropdownMenuItem<String>(value: '', child: Text(l10n.optional)),
             ],
             onChanged: (value) => setState(() => _gender = value),

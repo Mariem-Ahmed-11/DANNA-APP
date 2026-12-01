@@ -14,7 +14,8 @@ import 'package:danna_app/features/bookings/presentation/bookings_page.dart';
 import 'package:danna_app/features/bookings/presentation/documents_page.dart';
 import 'package:danna_app/features/hospitals/presentation/hospital_detail_page.dart';
 import 'package:danna_app/features/hospitals/presentation/home_page.dart';
-import 'package:danna_app/features/hospitals/presentation/map_page.dart';
+import 'package:danna_app/features/hospitals/presentation/nearby_page.dart';
+import 'package:danna_app/features/hospitals/presentation/saved_page.dart';
 import 'package:danna_app/features/hospitals/presentation/search_page.dart';
 import 'package:danna_app/features/messages/presentation/messages_page.dart';
 import 'package:danna_app/features/messages/presentation/thread_page.dart';
@@ -53,11 +54,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       }
       if (location == '/onboarding') return '/';
 
-      final protected = const [
+      // Main tabs are public. Only the personal care flows require a session.
+      final protected = const <String>[
         '/bookings',
         '/booking',
         '/messages',
-        '/profile',
         '/notifications',
         '/newborns',
         '/newborn',
@@ -72,14 +73,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
-      GoRoute(
-        path: '/onboarding',
-        builder: (_, _) => const OnboardingPage(),
-      ),
-      GoRoute(
-        path: '/auth',
-        builder: (_, _) => const AuthPage(),
-      ),
+      GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
+      GoRoute(path: '/auth', builder: (_, _) => const AuthPage()),
       GoRoute(
         path: '/forgot-password',
         builder: (_, _) => const ForgotPasswordPage(),
@@ -90,108 +85,86 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/legal/:kind',
-        builder: (_, state) => LegalPage(
-          kind: state.pathParameters['kind'] ?? 'privacy',
-        ),
-      ),
-      GoRoute(
-        path: '/map',
-        builder: (_, _) => const MapPage(),
+        builder: (_, state) =>
+            LegalPage(kind: state.pathParameters['kind'] ?? 'privacy'),
       ),
       GoRoute(
         path: '/notifications',
         builder: (_, _) => const NotificationsPage(),
       ),
+      GoRoute(
+        path: '/hospital/:id',
+        builder: (_, state) => HospitalDetailPage(
+          hospitalId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(path: '/bookings', builder: (_, _) => const BookingsPage()),
+      GoRoute(path: '/booking/new', builder: (_, _) => const BookingFormPage()),
+      GoRoute(
+        path: '/booking/:id',
+        builder: (_, state) => BookingDetailPage(
+          bookingId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(
+        path: '/booking/:id/documents',
+        builder: (_, state) => DocumentsPage(
+          bookingId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(path: '/messages', builder: (_, _) => const MessagesPage()),
+      GoRoute(
+        path: '/messages/:id',
+        builder: (_, state) => ThreadPage(
+          threadId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(
+        path: '/patient-profile',
+        builder: (_, _) => const PatientProfilePage(),
+      ),
+      GoRoute(path: '/newborns', builder: (_, _) => const NewbornsPage()),
+      GoRoute(
+        path: '/newborn/new',
+        builder: (_, _) => const NewbornFormPage(newbornId: 0),
+      ),
+      GoRoute(
+        path: '/newborn/:id',
+        builder: (_, state) => NewbornFormPage(
+          newbornId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
+      GoRoute(
+        path: '/settings/password',
+        builder: (_, _) => const ChangePasswordPage(),
+      ),
+      GoRoute(path: '/search', redirect: (_, _) => '/explore'),
+      GoRoute(path: '/map', redirect: (_, _) => '/nearby'),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(navigationShell: shell),
         branches: [
           StatefulShellBranch(
+            routes: [GoRoute(path: '/', builder: (_, _) => const HomePage())],
+          ),
+          StatefulShellBranch(
             routes: [
-              GoRoute(path: '/', builder: (_, _) => const HomePage()),
+              GoRoute(path: '/explore', builder: (_, _) => const SearchPage()),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/search', builder: (_, _) => const SearchPage()),
-              GoRoute(
-                path: '/hospital/:id',
-                builder: (_, state) => HospitalDetailPage(
-                  hospitalId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
-                ),
-              ),
+              GoRoute(path: '/nearby', builder: (_, _) => const NearbyPage()),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: '/bookings',
-                builder: (_, _) => const BookingsPage(),
-              ),
-              GoRoute(
-                path: '/booking/new',
-                builder: (_, _) => const BookingFormPage(),
-              ),
-              GoRoute(
-                path: '/booking/:id',
-                builder: (_, state) => BookingDetailPage(
-                  bookingId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
-                ),
-              ),
-              GoRoute(
-                path: '/booking/:id/documents',
-                builder: (_, state) => DocumentsPage(
-                  bookingId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
-                ),
-              ),
+              GoRoute(path: '/saved', builder: (_, _) => const SavedPage()),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: '/messages',
-                builder: (_, _) => const MessagesPage(),
-              ),
-              GoRoute(
-                path: '/messages/:id',
-                builder: (_, state) => ThreadPage(
-                  threadId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
-                ),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/profile',
-                builder: (_, _) => const ProfilePage(),
-              ),
-              GoRoute(
-                path: '/patient-profile',
-                builder: (_, _) => const PatientProfilePage(),
-              ),
-              GoRoute(
-                path: '/newborns',
-                builder: (_, _) => const NewbornsPage(),
-              ),
-              GoRoute(
-                path: '/newborn/new',
-                builder: (_, _) => const NewbornFormPage(newbornId: 0),
-              ),
-              GoRoute(
-                path: '/newborn/:id',
-                builder: (_, state) => NewbornFormPage(
-                  newbornId:
-                      int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
-                ),
-              ),
-              GoRoute(
-                path: '/settings',
-                builder: (_, _) => const SettingsPage(),
-              ),
-              GoRoute(
-                path: '/settings/password',
-                builder: (_, _) => const ChangePasswordPage(),
-              ),
+              GoRoute(path: '/profile', builder: (_, _) => const ProfilePage()),
             ],
           ),
         ],
@@ -221,7 +194,10 @@ class _RouteErrorPage extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Text(l10n.errorNotFound, style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                l10n.errorNotFound,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: AppSpacing.sm),
               Text(location, style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: AppSpacing.lg),

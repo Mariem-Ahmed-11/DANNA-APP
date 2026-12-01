@@ -10,7 +10,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appName => 'دانا';
+  String get appName => 'ضنى';
 
   @override
   String get ok => 'حسناً';
@@ -86,6 +86,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get close => 'إغلاق';
+
+  @override
+  String get undo => 'تراجع';
 
   @override
   String get confirm => 'تأكيد';
@@ -200,7 +203,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get haveAccount => 'لديك حساب بالفعل؟';
 
   @override
-  String get noAccount => 'جديد على دانا؟';
+  String get noAccount => 'جديد على ضنى؟';
 
   @override
   String get passwordMin => 'استخدم 12 حرفاً على الأقل';
@@ -253,6 +256,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navSearch => 'البحث';
 
   @override
+  String get navExplore => 'استكشف';
+
+  @override
+  String get navNearby => 'القريب';
+
+  @override
+  String get navSaved => 'المحفوظة';
+
+  @override
   String get navBookings => 'الحجوزات';
 
   @override
@@ -263,6 +275,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get navMap => 'الخريطة';
+
+  @override
+  String get brandTagline => 'نصل الرعاية. نحمي البدايات.';
 
   @override
   String homeGreeting(String name) {
@@ -288,10 +303,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeNoHospitals => 'لا توجد مستشفيات لعرضها حالياً';
 
   @override
-  String get homeAvailabilityDisclaimer =>
-      'التوافر معلن من المستشفيات وليس مضموناً.';
-
-  @override
   String homeHospitalsCount(int count) {
     return '$count مستشفى';
   }
@@ -306,6 +317,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeBrowseMap => 'معاينة الخريطة';
+
+  @override
+  String get homeWelcomeTo => 'مرحباً بك في';
+
+  @override
+  String get homeHeroSubtitle => 'رعاية حانية لحديثي الولادة، أقرب مما تتخيل.';
+
+  @override
+  String homePhotoCredit(String author) {
+    return 'تصوير $author · Unsplash';
+  }
+
+  @override
+  String get homePhotoAlt => 'صورة حقيقية لرعاية حديثي الولادة';
+
+  @override
+  String get homeAllHospitals => 'كل المستشفيات';
+
+  @override
+  String get homeSeeAll => 'عرض الكل';
+
+  @override
+  String get homeFindNearMe => 'ابحث عن مستشفيات قريبة مني';
+
+  @override
+  String get homeNoHospitalsBody => 'اسحب للتحديث أو تحقق من اتصالك.';
 
   @override
   String get searchTitle => 'البحث عن مستشفيات';
@@ -365,6 +402,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get searchSelectGovernorate => 'جميع المحافظات';
+
+  @override
+  String get exploreTitle => 'استكشف المستشفيات';
+
+  @override
+  String get exploreSubtitle => 'ابحث بالاسم أو المدينة أو التوافر';
+
+  @override
+  String get exploreNearest => 'الأقرب';
+
+  @override
+  String get exploreDistanceNeedsLocation =>
+      'فعّل الموقع لترتيب المستشفيات حسب المسافة.';
 
   @override
   String get hospitalDetails => 'تفاصيل المستشفى';
@@ -431,6 +481,204 @@ class AppLocalizationsAr extends AppLocalizations {
   String hospitalCityGovernorate(String city, String governorate) {
     return '$city، $governorate';
   }
+
+  @override
+  String get hospitalEquipment => 'المعدات';
+
+  @override
+  String get hospitalDoctors => 'الأطباء';
+
+  @override
+  String get hospitalReviews => 'التقييمات';
+
+  @override
+  String get hospitalNoEquipment => 'لا توجد معدات مدرجة';
+
+  @override
+  String get hospitalNoEquipmentBody =>
+      'لم تنشر هذه المستشفى قائمة معداتها بعد.';
+
+  @override
+  String get hospitalNoDoctors => 'لا يوجد أطباء مدرجون';
+
+  @override
+  String get hospitalNoDoctorsBody =>
+      'ملفات الأطباء لهذه المستشفى غير متاحة بعد.';
+
+  @override
+  String get hospitalNoReviews => 'لا توجد تقييمات بعد';
+
+  @override
+  String get hospitalNoReviewsBody =>
+      'ستظهر التقييمات هنا عندما تشارك العائلات تجربتها.';
+
+  @override
+  String get hospitalNoRating => 'لا يوجد تقييم بعد';
+
+  @override
+  String hospitalReviewsCount(int count) {
+    return '$count تقييم';
+  }
+
+  @override
+  String hospitalDistanceAway(String distance) {
+    return 'على بعد $distance';
+  }
+
+  @override
+  String get hospitalNursery => 'توافر الحضانة';
+
+  @override
+  String get hospitalNurseryAvailable => 'أسرّة متاحة';
+
+  @override
+  String get hospitalTotalBedsLabel => 'إجمالي الأسرّة';
+
+  @override
+  String get hospitalNurseryUnavailable => 'لا توجد أسرّة معلنة كمتاحة';
+
+  @override
+  String get hospitalSave => 'حفظ المستشفى';
+
+  @override
+  String get hospitalSaved => 'محفوظة';
+
+  @override
+  String get hospitalRemoved => 'أُزيلت من المستشفيات المحفوظة';
+
+  @override
+  String get hospitalDirections => 'الاتجاهات';
+
+  @override
+  String get hospitalViewOnMap => 'عرض على الخريطة';
+
+  @override
+  String get hospitalLocation => 'الموقع';
+
+  @override
+  String get hospitalLocationUnavailable =>
+      'تفاصيل الموقع غير متاحة لهذه المستشفى.';
+
+  @override
+  String get nearbyTitle => 'المستشفيات القريبة';
+
+  @override
+  String nearbyResultsCount(int count) {
+    return '$count مستشفى';
+  }
+
+  @override
+  String get nearbyEmpty => 'لا توجد مستشفيات لعرضها';
+
+  @override
+  String get nearbyEmptyBody => 'ستظهر المستشفيات هنا عندما تتوفر مواقعها.';
+
+  @override
+  String get nearbyNoCoordinates =>
+      'لم تُنشر إحداثيات المستشفيات بعد، لذا لا يمكن عرضها على الخريطة.';
+
+  @override
+  String get yourLocation => 'موقعك';
+
+  @override
+  String get selectedLocation => 'الموقع المحدد';
+
+  @override
+  String get locationNotShared => 'لم تتم مشاركة الموقع';
+
+  @override
+  String get locating => 'جارٍ تحديد موقعك...';
+
+  @override
+  String get change => 'تغيير';
+
+  @override
+  String get changeLocation => 'تغيير الموقع';
+
+  @override
+  String get changeLocationBody =>
+      'ابحث عن مدينة أو منطقة لاستكشاف المستشفيات القريبة منها.';
+
+  @override
+  String get locationSearchLabel => 'الموقع';
+
+  @override
+  String get locationSearchHint => 'مدينة أو منطقة أو عنوان';
+
+  @override
+  String get locationSearchAction => 'بحث عن الموقع';
+
+  @override
+  String get useCurrentLocation => 'استخدام الموقع الحالي';
+
+  @override
+  String get refreshLocation => 'تحديث الموقع';
+
+  @override
+  String get refresh => 'تحديث';
+
+  @override
+  String get openSettings => 'فتح الإعدادات';
+
+  @override
+  String get getDirections => 'الاتجاهات';
+
+  @override
+  String get viewDetails => 'عرض التفاصيل';
+
+  @override
+  String get directionsUnavailable => 'الاتجاهات غير متاحة لهذه المستشفى.';
+
+  @override
+  String get locationServicesDisabled =>
+      'خدمات الموقع متوقفة. فعّلها للعثور على المستشفيات القريبة.';
+
+  @override
+  String get locationPermissionDenied => 'تم رفض إذن الموقع.';
+
+  @override
+  String get locationPermissionPermanentlyDenied =>
+      'إذن الموقع محظور. فعّله من الإعدادات.';
+
+  @override
+  String get locationTimeout =>
+      'لم نتمكن من تحديد موقعك في الوقت المحدد. حاول مرة أخرى.';
+
+  @override
+  String get locationUnavailable => 'لم نتمكن من تحديد موقعك.';
+
+  @override
+  String get availabilityAvailable => 'متاح';
+
+  @override
+  String get availabilityLimited => 'محدود';
+
+  @override
+  String get availabilityUnknown => 'غير معلن';
+
+  @override
+  String get savedTitle => 'المستشفيات المحفوظة';
+
+  @override
+  String get savedSubtitle => 'قائمتك المختارة عندما تحتاجها';
+
+  @override
+  String get savedEmptyTitle => 'لا توجد مستشفيات محفوظة بعد';
+
+  @override
+  String get savedEmptyBody =>
+      'افتح أي مستشفى واضغط على القلب للاحتفاظ بها هنا لاحقاً.';
+
+  @override
+  String get savedExplore => 'استكشف المستشفيات';
+
+  @override
+  String savedCount(int count) {
+    return '$count محفوظة';
+  }
+
+  @override
+  String get savedRemove => 'إزالة من المحفوظة';
 
   @override
   String get bookingNew => 'طلب جديد';
@@ -674,7 +922,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileEmergencyPhone => 'هاتف الطوارئ';
 
   @override
-  String get profileAbout => 'عن دانا';
+  String get profileAbout => 'عن ضنى';
 
   @override
   String get profileSignOut => 'تسجيل الخروج';
@@ -683,6 +931,44 @@ class AppLocalizationsAr extends AppLocalizations {
   String profileVersion(String version) {
     return 'الإصدار $version';
   }
+
+  @override
+  String get profileGuestTitle => 'رعايتك في مكان واحد';
+
+  @override
+  String get profileGuestBody =>
+      'سجّل الدخول لإدارة الحجوزات والرسائل وملفات طفلك.';
+
+  @override
+  String get profileQuickActions => 'رعايتك';
+
+  @override
+  String get profilePreferences => 'التفضيلات';
+
+  @override
+  String get profileLegal => 'قانوني';
+
+  @override
+  String get profileAboutBody =>
+      'تساعد ضنى العائلات على العثور على رعاية حديثي الولادة والتواصل مع المستشفيات.';
+
+  @override
+  String get profileNotifications => 'الإشعارات';
+
+  @override
+  String get profileBabies => 'ملفات الأطفال';
+
+  @override
+  String get profileBookings => 'الحجوزات';
+
+  @override
+  String get profileMessages => 'الرسائل';
+
+  @override
+  String get profileEditDetails => 'البيانات الشخصية';
+
+  @override
+  String get profileEditPatient => 'بيانات المريض';
 
   @override
   String get messagesTitle => 'الرسائل';
@@ -772,6 +1058,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapRefresh => 'تحديث الخريطة';
+
+  @override
+  String get mapZoomIn => 'تكبير الخريطة';
+
+  @override
+  String get mapZoomOut => 'تصغير الخريطة';
 
   @override
   String get errorValidation => 'يرجى التحقق من الحقول المحددة.';

@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
 
-  "appName": "Danna",
+  "appName": "DANNA",
   "ok": "OK",
   "cancel": "Cancel",
   "save": "Save",
@@ -27,6 +27,7 @@
   "termsOfService": "Terms of service",
   "about": "About",
   "close": "Close",
+  "undo": "Undo",
   "confirm": "Confirm",
   "yes": "Yes",
   "no": "No",
@@ -83,10 +84,14 @@
 
   "navHome": "Home",
   "navSearch": "Search",
+  "navExplore": "Explore",
+  "navNearby": "Nearby",
+  "navSaved": "Saved",
   "navBookings": "Bookings",
   "navMessages": "Messages",
   "navProfile": "Profile",
   "navMap": "Map",
+  "brandTagline": "Connecting Care. Protecting Beginnings.",
 
   "homeGreeting": "Hello, {name}",
   "@homeGreeting": {
@@ -100,7 +105,6 @@
   "homeViewAll": "View all",
   "homeFeatured": "Hospitals",
   "homeNoHospitals": "No hospitals to show yet",
-  "homeAvailabilityDisclaimer": "Availability is hospital-reported and not guaranteed.",
   "homeHospitalsCount": "{count} hospitals",
   "@homeHospitalsCount": {
     "placeholders": {
@@ -115,6 +119,19 @@
   },
   "homeQuickSearch": "Explore hospitals",
   "homeBrowseMap": "Map preview",
+  "homeWelcomeTo": "Welcome to",
+  "homeHeroSubtitle": "Compassionate neonatal care, closer than you think.",
+  "homePhotoCredit": "Photo: {author} · Unsplash",
+  "@homePhotoCredit": {
+    "placeholders": {
+      "author": { "type": "String" }
+    }
+  },
+  "homePhotoAlt": "A real neonatal care photo",
+  "homeAllHospitals": "All hospitals",
+  "homeSeeAll": "See all",
+  "homeFindNearMe": "Find hospitals near me",
+  "homeNoHospitalsBody": "Pull to refresh or check your connection.",
 
   "searchTitle": "Search hospitals",
   "searchHint": "Hospital name or city",
@@ -140,6 +157,10 @@
   "searchLoadMore": "Load more",
   "searchSelectCity": "All cities",
   "searchSelectGovernorate": "All governorates",
+  "exploreTitle": "Explore hospitals",
+  "exploreSubtitle": "Search by name, city or availability",
+  "exploreNearest": "Nearest",
+  "exploreDistanceNeedsLocation": "Turn on location to sort hospitals by distance.",
 
   "hospitalDetails": "Hospital details",
   "hospitalOverview": "Overview",
@@ -181,6 +202,88 @@
       "governorate": { "type": "String" }
     }
   },
+  "hospitalEquipment": "Equipment",
+  "hospitalDoctors": "Doctors",
+  "hospitalReviews": "Reviews",
+  "hospitalNoEquipment": "No equipment listed",
+  "hospitalNoEquipmentBody": "This hospital has not published its equipment list yet.",
+  "hospitalNoDoctors": "No doctors listed",
+  "hospitalNoDoctorsBody": "Doctor profiles for this hospital are not available yet.",
+  "hospitalNoReviews": "No reviews yet",
+  "hospitalNoReviewsBody": "Reviews will appear here once families share their experience.",
+  "hospitalNoRating": "Not rated yet",
+  "hospitalReviewsCount": "{count} reviews",
+  "@hospitalReviewsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "hospitalDistanceAway": "{distance} away",
+  "@hospitalDistanceAway": {
+    "placeholders": {
+      "distance": { "type": "String" }
+    }
+  },
+  "hospitalNursery": "Nursery availability",
+  "hospitalNurseryAvailable": "Beds available",
+  "hospitalTotalBedsLabel": "Total beds",
+  "hospitalNurseryUnavailable": "No beds reported available",
+  "hospitalSave": "Save hospital",
+  "hospitalSaved": "Saved",
+  "hospitalRemoved": "Removed from saved hospitals",
+  "hospitalDirections": "Directions",
+  "hospitalViewOnMap": "View on map",
+  "hospitalLocation": "Location",
+  "hospitalLocationUnavailable": "Location details are not available for this hospital.",
+
+  "nearbyTitle": "Nearby hospitals",
+  "nearbyResultsCount": "{count} hospitals",
+  "@nearbyResultsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "nearbyEmpty": "No hospitals to show",
+  "nearbyEmptyBody": "Hospitals will appear here once their locations are available.",
+  "nearbyNoCoordinates": "Hospital coordinates have not been published yet, so they cannot be placed on the map.",
+  "yourLocation": "Your location",
+  "selectedLocation": "Selected location",
+  "locationNotShared": "Location not shared",
+  "locating": "Finding your location...",
+  "change": "Change",
+  "changeLocation": "Change location",
+  "changeLocationBody": "Search for a city or area to explore hospitals near it.",
+  "locationSearchLabel": "Location",
+  "locationSearchHint": "City, area or address",
+  "locationSearchAction": "Search location",
+  "useCurrentLocation": "Use current location",
+  "refreshLocation": "Refresh location",
+  "refresh": "Refresh",
+  "openSettings": "Open settings",
+  "getDirections": "Directions",
+  "viewDetails": "View details",
+  "directionsUnavailable": "Directions are unavailable for this hospital.",
+  "locationServicesDisabled": "Location services are turned off. Enable them to find nearby hospitals.",
+  "locationPermissionDenied": "Location permission was denied.",
+  "locationPermissionPermanentlyDenied": "Location permission is blocked. Enable it in settings.",
+  "locationTimeout": "We could not get your location in time. Try again.",
+  "locationUnavailable": "We could not determine your location.",
+  "availabilityAvailable": "Available",
+  "availabilityLimited": "Limited",
+  "availabilityUnknown": "Not reported",
+
+  "savedTitle": "Saved hospitals",
+  "savedSubtitle": "Your shortlist for when you need it",
+  "savedEmptyTitle": "No saved hospitals yet",
+  "savedEmptyBody": "Open a hospital and tap the heart to keep it here for later.",
+  "savedExplore": "Explore hospitals",
+  "savedCount": "{count} saved",
+  "@savedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "savedRemove": "Remove from saved",
 
   "bookingNew": "New request",
   "bookingMyBookings": "My bookings",
@@ -273,6 +376,18 @@
       "version": { "type": "String" }
     }
   },
+  "profileGuestTitle": "Your care, in one place",
+  "profileGuestBody": "Sign in to manage bookings, messages and your baby's profiles.",
+  "profileQuickActions": "Your care",
+  "profilePreferences": "Preferences",
+  "profileLegal": "Legal",
+  "profileAboutBody": "DANNA helps families find neonatal care and connect with hospitals.",
+  "profileNotifications": "Notifications",
+  "profileBabies": "Baby profiles",
+  "profileBookings": "Bookings",
+  "profileMessages": "Messages",
+  "profileEditDetails": "Personal details",
+  "profileEditPatient": "Patient details",
 
   "messagesTitle": "Messages",
   "messagesNoThreads": "No conversations yet",
@@ -324,6 +439,8 @@
   "mapUiOnly": "This map is a preview. Use Home or Search to find and book care.",
   "mapUnavailable": "Map is unavailable right now.",
   "mapRefresh": "Refresh map",
+  "mapZoomIn": "Zoom in",
+  "mapZoomOut": "Zoom out",
 
   "errorValidation": "Please check the highlighted fields.",
   "errorUnauthorized": "Please sign in to continue.",

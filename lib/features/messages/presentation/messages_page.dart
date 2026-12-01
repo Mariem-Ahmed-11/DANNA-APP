@@ -39,9 +39,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
     await showAppBottomSheet<void>(
       context,
       title: l10n.messagesNewThread,
-      child: _NewThreadSheet(
-        onCreated: (id) => context.go('/messages/$id'),
-      ),
+      child: _NewThreadSheet(onCreated: (id) => context.go('/messages/$id')),
     );
   }
 
@@ -55,10 +53,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
     return Scaffold(
       appBar: AppBar(
         title: unread > 0
-            ? Badge.count(
-                count: unread,
-                child: Text(l10n.messagesTitle),
-              )
+            ? Badge.count(count: unread, child: Text(l10n.messagesTitle))
             : Text(l10n.messagesTitle),
       ),
       body: RefreshIndicator(
@@ -123,10 +118,9 @@ class _ThreadTile extends StatelessWidget {
     final theme = Theme.of(context);
     final hospital = thread.hospital?.name.trim() ?? '';
     final subject = thread.subject.trim();
-    final backIcon =
-        Directionality.of(context) == TextDirection.rtl
-            ? Icons.chevron_left
-            : Icons.chevron_right;
+    final backIcon = Directionality.of(context) == TextDirection.rtl
+        ? Icons.chevron_left
+        : Icons.chevron_right;
 
     return Card(
       margin: const EdgeInsetsDirectional.only(bottom: AppSpacing.md),
@@ -192,18 +186,16 @@ class _NewThreadSheetState extends ConsumerState<_NewThreadSheet> {
     if (_submitting) return;
     setState(() => _submitting = true);
     try {
-      final thread = await ref.read(messagesRepositoryProvider).createThread(
-            bookingId: booking.id,
-            subject: _subject.text.trim(),
-          );
+      final thread = await ref
+          .read(messagesRepositoryProvider)
+          .createThread(bookingId: booking.id, subject: _subject.text.trim());
       if (!mounted) return;
       Navigator.of(context).pop();
       widget.onCreated(thread.id);
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_localizedError(error, l10n))),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_localizedError(error, l10n))));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -284,7 +276,9 @@ String _formatTime(DateTime? value, AppLocalizations l10n) {
   if (value == null) return '';
   final now = DateTime.now();
   final isToday =
-      value.year == now.year && value.month == now.month && value.day == now.day;
+      value.year == now.year &&
+      value.month == now.month &&
+      value.day == now.day;
   if (isToday) {
     final hour = value.hour.toString().padLeft(2, '0');
     final minute = value.minute.toString().padLeft(2, '0');

@@ -47,7 +47,8 @@ class HospitalPageCache {
       final payload = jsonDecode(raw);
       if (payload is! Map) return null;
 
-      final savedAt = DateTime.tryParse(payload['saved_at'] as String? ?? '') ??
+      final savedAt =
+          DateTime.tryParse(payload['saved_at'] as String? ?? '') ??
           DateTime.fromMillisecondsSinceEpoch(0);
       final page = Paginated<HospitalSummary>.fromJson(
         payload['page'],
@@ -81,7 +82,8 @@ class HospitalPageCache {
       final payload = jsonDecode(raw);
       if (payload is! Map) return null;
 
-      final savedAt = DateTime.tryParse(payload['saved_at'] as String? ?? '') ??
+      final savedAt =
+          DateTime.tryParse(payload['saved_at'] as String? ?? '') ??
           DateTime.fromMillisecondsSinceEpoch(0);
       final hospital = HospitalSummary.fromJson(
         Map<String, dynamic>.from(payload['hospital'] as Map),
@@ -99,10 +101,7 @@ class HospitalPageCache {
         'saved_at': DateTime.now().toIso8601String(),
         'hospital': hospital.toJson(),
       };
-      await _prefs.setString(
-        '${_prefix}detail.$id',
-        jsonEncode(payload),
-      );
+      await _prefs.setString('${_prefix}detail.$id', jsonEncode(payload));
     } catch (_) {
       // Cache persistence must never affect the detail screen.
     }

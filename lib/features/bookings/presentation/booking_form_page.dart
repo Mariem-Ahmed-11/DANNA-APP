@@ -145,32 +145,34 @@ class _BookingFormPageState extends ConsumerState<BookingFormPage> {
       body: SafeArea(
         child: hospitalId <= 0
             ? _MissingHospital(l10n: l10n)
-            : ref.watch(hospitalDetailProvider(hospitalId)).when(
-                  loading: () => LoadingView(message: l10n.loading),
-                  error: (error, _) => ErrorView(
-                    message: bookingErrorMessage(error, l10n),
-                    retryLabel: l10n.retry,
-                    onRetry: () =>
-                        ref.invalidate(hospitalDetailProvider(hospitalId)),
-                  ),
-                  data: (hospital) => newbornsAsync.when(
+            : ref
+                  .watch(hospitalDetailProvider(hospitalId))
+                  .when(
                     loading: () => LoadingView(message: l10n.loading),
                     error: (error, _) => ErrorView(
                       message: bookingErrorMessage(error, l10n),
                       retryLabel: l10n.retry,
-                      onRetry: () => ref.invalidate(newbornsProvider),
+                      onRetry: () =>
+                          ref.invalidate(hospitalDetailProvider(hospitalId)),
                     ),
-                    data: (newborns) {
-                      if (newborns.isEmpty) return _NoNewborns(l10n: l10n);
-                      return _form(
-                        hospital: hospital,
-                        newborns: newborns,
-                        queryUnitId: queryUnitId,
-                        l10n: l10n,
-                      );
-                    },
+                    data: (hospital) => newbornsAsync.when(
+                      loading: () => LoadingView(message: l10n.loading),
+                      error: (error, _) => ErrorView(
+                        message: bookingErrorMessage(error, l10n),
+                        retryLabel: l10n.retry,
+                        onRetry: () => ref.invalidate(newbornsProvider),
+                      ),
+                      data: (newborns) {
+                        if (newborns.isEmpty) return _NoNewborns(l10n: l10n);
+                        return _form(
+                          hospital: hospital,
+                          newborns: newborns,
+                          queryUnitId: queryUnitId,
+                          l10n: l10n,
+                        );
+                      },
+                    ),
                   ),
-                ),
       ),
     );
   }
@@ -245,8 +247,7 @@ class _BookingFormPageState extends ConsumerState<BookingFormPage> {
                 ),
             ],
             onChanged: (value) => setState(() => _newbornId = value),
-            validator: (value) =>
-                value == null ? l10n.errorValidation : null,
+            validator: (value) => value == null ? l10n.errorValidation : null,
           ),
           if (units.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),

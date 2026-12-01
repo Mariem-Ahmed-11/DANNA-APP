@@ -68,7 +68,8 @@ class SheetHandle extends StatelessWidget {
         height: 4,
         margin: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.35),
+          color: Theme.of(context).colorScheme.onSurfaceVariant
+              .withValues(alpha: 0.35),
           borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
         ),
       ),

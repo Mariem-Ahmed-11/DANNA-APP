@@ -1,22 +1,25 @@
 import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
+import 'package:flutter/cupertino.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_decorations.dart';
 import 'app_spacing.dart';
 
 abstract final class AppTheme {
   static ThemeData light(Locale locale) => _build(
-        colorScheme: AppColors.lightColorScheme,
-        isDark: false,
-        locale: locale,
-      );
+    colorScheme: AppColors.lightColorScheme,
+    isDark: false,
+    locale: locale,
+  );
 
   static ThemeData dark(Locale locale) => _build(
-        colorScheme: AppColors.darkColorScheme,
-        isDark: true,
-        locale: locale,
-      );
+    colorScheme: AppColors.darkColorScheme,
+    isDark: true,
+    locale: locale,
+  );
 
   static final ThemeData lightAr = light(const Locale('ar'));
   static final ThemeData darkAr = dark(const Locale('ar'));
@@ -35,44 +38,51 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor:
-          isDark ? AppColors.darkBackground : AppColors.background,
+      scaffoldBackgroundColor: isDark
+          ? AppColors.darkBackground
+          : AppColors.background,
       visualDensity: VisualDensity.adaptivePlatformDensity,
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
         centerTitle: false,
         elevation: 0,
-        scrolledUnderElevation: 1,
+        scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
-        backgroundColor: cardColor,
+        backgroundColor: isDark
+            ? AppColors.darkBackground
+            : AppColors.background,
         foregroundColor: colorScheme.onSurface,
         iconTheme: IconThemeData(color: colorScheme.onSurface, size: 24),
-        titleTextStyle:
-            textTheme.titleLarge ?? const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+        titleTextStyle: textTheme.titleLarge?.copyWith(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          letterSpacing: -0.2,
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: isDark
-            ? colorScheme.surfaceContainerHigh
-            : AppColors.surface,
+        fillColor: isDark ? colorScheme.surfaceContainerHigh : Colors.white,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.lg,
           vertical: AppSpacing.md + 2,
         ),
-        labelStyle: TextStyle(color: colorScheme.onSurfaceVariant, fontSize: 14),
+        labelStyle: TextStyle(
+          color: colorScheme.onSurfaceVariant,
+          fontSize: 14,
+        ),
         floatingLabelStyle: TextStyle(
           color: colorScheme.primary,
           fontSize: 14,
           fontWeight: FontWeight.w600,
         ),
         hintStyle: TextStyle(
-          color: colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
+          color: colorScheme.onSurfaceVariant.withValues(alpha: 0.75),
           fontSize: 14,
         ),
         prefixIconColor: colorScheme.onSurfaceVariant,
-        border: _fieldBorder(colorScheme.outline),
+        border: _fieldBorder(colorScheme.outlineVariant),
         enabledBorder: _fieldBorder(colorScheme.outlineVariant),
-        focusedBorder: _fieldBorder(colorScheme.primary, width: 1.5),
+        focusedBorder: _fieldBorder(colorScheme.primary, width: 1.4),
         errorBorder: _fieldBorder(colorScheme.error),
         focusedErrorBorder: _fieldBorder(colorScheme.error, width: 1.5),
         disabledBorder: _fieldBorder(colorScheme.outlineVariant),
@@ -81,6 +91,7 @@ abstract final class AppTheme {
         color: cardColor,
         elevation: 0,
         margin: EdgeInsets.zero,
+        shadowColor: AppColors.navy.withValues(alpha: 0.08),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
           side: BorderSide(color: colorScheme.outlineVariant),
@@ -90,12 +101,16 @@ abstract final class AppTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: colorScheme.primary,
           foregroundColor: colorScheme.onPrimary,
-          disabledBackgroundColor: colorScheme.onSurface.withValues(alpha: 0.12),
-          disabledForegroundColor: colorScheme.onSurface.withValues(alpha: 0.38),
+          disabledBackgroundColor: colorScheme.onSurface.withValues(
+            alpha: 0.12,
+          ),
+          disabledForegroundColor: colorScheme.onSurface.withValues(
+            alpha: 0.38,
+          ),
           elevation: 0,
           shadowColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
-          minimumSize: const Size(0, 48),
+          minimumSize: const Size(0, 52),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
           shape: buttonShape,
           textStyle: textTheme.labelLarge,
@@ -105,12 +120,16 @@ abstract final class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: colorScheme.primary,
           foregroundColor: colorScheme.onPrimary,
-          disabledBackgroundColor: colorScheme.onSurface.withValues(alpha: 0.12),
-          disabledForegroundColor: colorScheme.onSurface.withValues(alpha: 0.38),
+          disabledBackgroundColor: colorScheme.onSurface.withValues(
+            alpha: 0.12,
+          ),
+          disabledForegroundColor: colorScheme.onSurface.withValues(
+            alpha: 0.38,
+          ),
           elevation: 0,
           shadowColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
-          minimumSize: const Size(0, 48),
+          minimumSize: const Size(0, 52),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
           shape: buttonShape,
           textStyle: textTheme.labelLarge,
@@ -119,28 +138,38 @@ abstract final class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: colorScheme.primary,
-          disabledForegroundColor: colorScheme.onSurface.withValues(alpha: 0.38),
-          side: BorderSide(color: colorScheme.outline),
-          minimumSize: const Size(0, 48),
+          disabledForegroundColor: colorScheme.onSurface.withValues(
+            alpha: 0.38,
+          ),
+          side: BorderSide(color: colorScheme.primary.withValues(alpha: 0.35)),
+          minimumSize: const Size(0, 52),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
           shape: buttonShape,
           textStyle: textTheme.labelLarge,
         ),
       ),
-      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: cardColor,
-        selectedItemColor: colorScheme.primary,
-        unselectedItemColor: colorScheme.onSurfaceVariant,
-        type: BottomNavigationBarType.fixed,
-        elevation: 0,
-        showUnselectedLabels: true,
-        selectedLabelStyle:
-            const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
-        unselectedLabelStyle: const TextStyle(fontSize: 12),
+        modalBackgroundColor: cardColor,
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: false,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppSpacing.radiusXl),
+          ),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: cardColor,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+        ),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor:
-            isDark ? colorScheme.surfaceContainerHighest : AppColors.surfaceMuted,
+        backgroundColor: isDark
+            ? colorScheme.surfaceContainerHighest
+            : AppColors.surfaceMuted,
         selectedColor: colorScheme.primaryContainer,
         labelStyle: textTheme.labelMedium ?? const TextStyle(fontSize: 12),
         padding: const EdgeInsets.symmetric(
@@ -161,10 +190,13 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: isDark ? colorScheme.surfaceContainerHigh : AppColors.navy,
-        contentTextStyle: (textTheme.bodyMedium ?? const TextStyle(fontSize: 14)).copyWith(
-          color: isDark ? colorScheme.onSurface : Colors.white,
-        ),
+        backgroundColor: isDark
+            ? colorScheme.surfaceContainerHigh
+            : AppColors.navy,
+        contentTextStyle:
+            (textTheme.bodyMedium ?? const TextStyle(fontSize: 14)).copyWith(
+              color: isDark ? colorScheme.onSurface : Colors.white,
+            ),
         actionTextColor: AppColors.primaryMint,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
@@ -185,22 +217,32 @@ abstract final class AppTheme {
         subtitleTextStyle: textTheme.bodySmall,
         minLeadingWidth: 40,
       ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: colorScheme.primary,
+        linearTrackColor: colorScheme.primaryContainer,
+      ),
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: <TargetPlatform, PageTransitionsBuilder>{
-          TargetPlatform.android: ZoomPageTransitionsBuilder(),
-          TargetPlatform.iOS: ZoomPageTransitionsBuilder(),
-          TargetPlatform.macOS: ZoomPageTransitionsBuilder(),
-          TargetPlatform.windows: ZoomPageTransitionsBuilder(),
-          TargetPlatform.linux: ZoomPageTransitionsBuilder(),
-          TargetPlatform.fuchsia: ZoomPageTransitionsBuilder(),
+          TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.windows: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.linux: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.fuchsia: CupertinoPageTransitionsBuilder(),
         },
       ),
+      extensions: const <ThemeExtension<dynamic>>[
+        DannaSurfaces(
+          cardShadow: AppDecorations.cardShadow,
+          softShadow: AppDecorations.softShadow,
+        ),
+      ],
     );
   }
 
   static OutlineInputBorder _fieldBorder(Color color, {double width = 1}) =>
       OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         borderSide: BorderSide(color: color, width: width),
       );
 
@@ -215,20 +257,47 @@ abstract final class AppTheme {
     final arabic = locale.languageCode == 'ar';
 
     return base.copyWith(
+      displayLarge: const TextStyle(
+        fontSize: 40,
+        fontWeight: FontWeight.w800,
+        height: 1.08,
+        letterSpacing: -1.2,
+      ),
+      displayMedium: const TextStyle(
+        fontSize: 34,
+        fontWeight: FontWeight.w800,
+        height: 1.12,
+        letterSpacing: -0.8,
+      ),
       displaySmall: const TextStyle(
-        fontSize: 28,
+        fontSize: 30,
+        fontWeight: FontWeight.w800,
+        height: 1.15,
+        letterSpacing: -0.6,
+      ),
+      headlineMedium: const TextStyle(
+        fontSize: 26,
         fontWeight: FontWeight.w700,
         height: 1.2,
+        letterSpacing: -0.4,
+      ),
+      headlineSmall: const TextStyle(
+        fontSize: 22,
+        fontWeight: FontWeight.w700,
+        height: 1.25,
+        letterSpacing: -0.3,
       ),
       titleLarge: const TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.w700,
         height: 1.3,
+        letterSpacing: -0.2,
       ),
       titleMedium: const TextStyle(
         fontSize: 16,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w700,
         height: 1.35,
+        letterSpacing: -0.1,
       ),
       titleSmall: const TextStyle(
         fontSize: 14,
@@ -242,21 +311,53 @@ abstract final class AppTheme {
       ),
       bodyMedium: TextStyle(
         fontSize: 14,
-        height: arabic ? 1.65 : 1.45,
+        height: arabic ? 1.65 : 1.5,
         color: colorScheme.onSurface,
       ),
       bodySmall: TextStyle(
-        fontSize: 12,
-        height: arabic ? 1.6 : 1.4,
+        fontSize: 12.5,
+        height: arabic ? 1.6 : 1.45,
         color: colorScheme.onSurfaceVariant,
       ),
       labelLarge: const TextStyle(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
+        fontSize: 14.5,
+        fontWeight: FontWeight.w700,
         height: 1.3,
+        letterSpacing: 0.1,
       ),
-      labelMedium: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
-      labelSmall: const TextStyle(fontSize: 11, fontWeight: FontWeight.w500),
+      labelMedium: const TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.1,
+      ),
+      labelSmall: const TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.15,
+      ),
     );
+  }
+}
+
+@immutable
+class DannaSurfaces extends ThemeExtension<DannaSurfaces> {
+  const DannaSurfaces({required this.cardShadow, required this.softShadow});
+
+  final List<BoxShadow> cardShadow;
+  final List<BoxShadow> softShadow;
+
+  @override
+  DannaSurfaces copyWith({
+    List<BoxShadow>? cardShadow,
+    List<BoxShadow>? softShadow,
+  }) => DannaSurfaces(
+    cardShadow: cardShadow ?? this.cardShadow,
+    softShadow: softShadow ?? this.softShadow,
+  );
+
+  @override
+  DannaSurfaces lerp(ThemeExtension<DannaSurfaces>? other, double t) {
+    if (other is! DannaSurfaces) return this;
+    return t < 0.5 ? this : other;
   }
 }

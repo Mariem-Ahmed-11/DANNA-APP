@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Danna';
+  String get appName => 'DANNA';
 
   @override
   String get ok => 'OK';
@@ -86,6 +86,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get undo => 'Undo';
 
   @override
   String get confirm => 'Confirm';
@@ -253,6 +256,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navSearch => 'Search';
 
   @override
+  String get navExplore => 'Explore';
+
+  @override
+  String get navNearby => 'Nearby';
+
+  @override
+  String get navSaved => 'Saved';
+
+  @override
   String get navBookings => 'Bookings';
 
   @override
@@ -263,6 +275,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navMap => 'Map';
+
+  @override
+  String get brandTagline => 'Connecting Care. Protecting Beginnings.';
 
   @override
   String homeGreeting(String name) {
@@ -288,10 +303,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeNoHospitals => 'No hospitals to show yet';
 
   @override
-  String get homeAvailabilityDisclaimer =>
-      'Availability is hospital-reported and not guaranteed.';
-
-  @override
   String homeHospitalsCount(int count) {
     return '$count hospitals';
   }
@@ -306,6 +317,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeBrowseMap => 'Map preview';
+
+  @override
+  String get homeWelcomeTo => 'Welcome to';
+
+  @override
+  String get homeHeroSubtitle =>
+      'Compassionate neonatal care, closer than you think.';
+
+  @override
+  String homePhotoCredit(String author) {
+    return 'Photo: $author · Unsplash';
+  }
+
+  @override
+  String get homePhotoAlt => 'A real neonatal care photo';
+
+  @override
+  String get homeAllHospitals => 'All hospitals';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get homeFindNearMe => 'Find hospitals near me';
+
+  @override
+  String get homeNoHospitalsBody => 'Pull to refresh or check your connection.';
 
   @override
   String get searchTitle => 'Search hospitals';
@@ -366,6 +404,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchSelectGovernorate => 'All governorates';
+
+  @override
+  String get exploreTitle => 'Explore hospitals';
+
+  @override
+  String get exploreSubtitle => 'Search by name, city or availability';
+
+  @override
+  String get exploreNearest => 'Nearest';
+
+  @override
+  String get exploreDistanceNeedsLocation =>
+      'Turn on location to sort hospitals by distance.';
 
   @override
   String get hospitalDetails => 'Hospital details';
@@ -432,6 +483,206 @@ class AppLocalizationsEn extends AppLocalizations {
   String hospitalCityGovernorate(String city, String governorate) {
     return '$city, $governorate';
   }
+
+  @override
+  String get hospitalEquipment => 'Equipment';
+
+  @override
+  String get hospitalDoctors => 'Doctors';
+
+  @override
+  String get hospitalReviews => 'Reviews';
+
+  @override
+  String get hospitalNoEquipment => 'No equipment listed';
+
+  @override
+  String get hospitalNoEquipmentBody =>
+      'This hospital has not published its equipment list yet.';
+
+  @override
+  String get hospitalNoDoctors => 'No doctors listed';
+
+  @override
+  String get hospitalNoDoctorsBody =>
+      'Doctor profiles for this hospital are not available yet.';
+
+  @override
+  String get hospitalNoReviews => 'No reviews yet';
+
+  @override
+  String get hospitalNoReviewsBody =>
+      'Reviews will appear here once families share their experience.';
+
+  @override
+  String get hospitalNoRating => 'Not rated yet';
+
+  @override
+  String hospitalReviewsCount(int count) {
+    return '$count reviews';
+  }
+
+  @override
+  String hospitalDistanceAway(String distance) {
+    return '$distance away';
+  }
+
+  @override
+  String get hospitalNursery => 'Nursery availability';
+
+  @override
+  String get hospitalNurseryAvailable => 'Beds available';
+
+  @override
+  String get hospitalTotalBedsLabel => 'Total beds';
+
+  @override
+  String get hospitalNurseryUnavailable => 'No beds reported available';
+
+  @override
+  String get hospitalSave => 'Save hospital';
+
+  @override
+  String get hospitalSaved => 'Saved';
+
+  @override
+  String get hospitalRemoved => 'Removed from saved hospitals';
+
+  @override
+  String get hospitalDirections => 'Directions';
+
+  @override
+  String get hospitalViewOnMap => 'View on map';
+
+  @override
+  String get hospitalLocation => 'Location';
+
+  @override
+  String get hospitalLocationUnavailable =>
+      'Location details are not available for this hospital.';
+
+  @override
+  String get nearbyTitle => 'Nearby hospitals';
+
+  @override
+  String nearbyResultsCount(int count) {
+    return '$count hospitals';
+  }
+
+  @override
+  String get nearbyEmpty => 'No hospitals to show';
+
+  @override
+  String get nearbyEmptyBody =>
+      'Hospitals will appear here once their locations are available.';
+
+  @override
+  String get nearbyNoCoordinates =>
+      'Hospital coordinates have not been published yet, so they cannot be placed on the map.';
+
+  @override
+  String get yourLocation => 'Your location';
+
+  @override
+  String get selectedLocation => 'Selected location';
+
+  @override
+  String get locationNotShared => 'Location not shared';
+
+  @override
+  String get locating => 'Finding your location...';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get changeLocation => 'Change location';
+
+  @override
+  String get changeLocationBody =>
+      'Search for a city or area to explore hospitals near it.';
+
+  @override
+  String get locationSearchLabel => 'Location';
+
+  @override
+  String get locationSearchHint => 'City, area or address';
+
+  @override
+  String get locationSearchAction => 'Search location';
+
+  @override
+  String get useCurrentLocation => 'Use current location';
+
+  @override
+  String get refreshLocation => 'Refresh location';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get getDirections => 'Directions';
+
+  @override
+  String get viewDetails => 'View details';
+
+  @override
+  String get directionsUnavailable =>
+      'Directions are unavailable for this hospital.';
+
+  @override
+  String get locationServicesDisabled =>
+      'Location services are turned off. Enable them to find nearby hospitals.';
+
+  @override
+  String get locationPermissionDenied => 'Location permission was denied.';
+
+  @override
+  String get locationPermissionPermanentlyDenied =>
+      'Location permission is blocked. Enable it in settings.';
+
+  @override
+  String get locationTimeout =>
+      'We could not get your location in time. Try again.';
+
+  @override
+  String get locationUnavailable => 'We could not determine your location.';
+
+  @override
+  String get availabilityAvailable => 'Available';
+
+  @override
+  String get availabilityLimited => 'Limited';
+
+  @override
+  String get availabilityUnknown => 'Not reported';
+
+  @override
+  String get savedTitle => 'Saved hospitals';
+
+  @override
+  String get savedSubtitle => 'Your shortlist for when you need it';
+
+  @override
+  String get savedEmptyTitle => 'No saved hospitals yet';
+
+  @override
+  String get savedEmptyBody =>
+      'Open a hospital and tap the heart to keep it here for later.';
+
+  @override
+  String get savedExplore => 'Explore hospitals';
+
+  @override
+  String savedCount(int count) {
+    return '$count saved';
+  }
+
+  @override
+  String get savedRemove => 'Remove from saved';
 
   @override
   String get bookingNew => 'New request';
@@ -691,6 +942,44 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get profileGuestTitle => 'Your care, in one place';
+
+  @override
+  String get profileGuestBody =>
+      'Sign in to manage bookings, messages and your baby\'s profiles.';
+
+  @override
+  String get profileQuickActions => 'Your care';
+
+  @override
+  String get profilePreferences => 'Preferences';
+
+  @override
+  String get profileLegal => 'Legal';
+
+  @override
+  String get profileAboutBody =>
+      'DANNA helps families find neonatal care and connect with hospitals.';
+
+  @override
+  String get profileNotifications => 'Notifications';
+
+  @override
+  String get profileBabies => 'Baby profiles';
+
+  @override
+  String get profileBookings => 'Bookings';
+
+  @override
+  String get profileMessages => 'Messages';
+
+  @override
+  String get profileEditDetails => 'Personal details';
+
+  @override
+  String get profileEditPatient => 'Patient details';
+
+  @override
   String get messagesTitle => 'Messages';
 
   @override
@@ -781,6 +1070,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapRefresh => 'Refresh map';
+
+  @override
+  String get mapZoomIn => 'Zoom in';
+
+  @override
+  String get mapZoomOut => 'Zoom out';
 
   @override
   String get errorValidation => 'Please check the highlighted fields.';

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/network/api_failure.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_fields.dart';
@@ -26,6 +27,14 @@ String _messageForFailure(AppLocalizations l10n, ApiFailure failure) =>
     };
 
 final RegExp _emailPattern = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
+
+void _goBack(BuildContext context, String fallbackLocation) {
+  if (context.canPop()) {
+    context.pop();
+  } else {
+    context.go(fallbackLocation);
+  }
+}
 
 String? _validateEmail(String? value, AppLocalizations l10n) {
   final text = value?.trim() ?? '';
@@ -83,24 +92,32 @@ Widget _errorBanner(BuildContext context, String? message) {
 }
 
 class _PasswordScaffold extends ConsumerWidget {
-  const _PasswordScaffold({required this.title, required this.child});
+  const _PasswordScaffold({
+    required this.title,
+    required this.child,
+    required this.backLocation,
+  });
 
   final String title;
   final Widget child;
+  final String backLocation;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
+        backgroundColor: Colors.white,
+        foregroundColor: AppColors.navy,
         title: Text(title),
         leading: IconButton(
           icon: Icon(
             rtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded,
           ),
           tooltip: l10n.back,
-          onPressed: () => context.go('/auth'),
+          onPressed: () => _goBack(context, backLocation),
         ),
         actions: <Widget>[
           IconActionButton(
@@ -134,8 +151,7 @@ class ForgotPasswordPage extends ConsumerStatefulWidget {
   const ForgotPasswordPage({super.key});
 
   @override
-  ConsumerState<ForgotPasswordPage> createState() =>
-      _ForgotPasswordPageState();
+  ConsumerState<ForgotPasswordPage> createState() => _ForgotPasswordPageState();
 }
 
 class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
@@ -183,6 +199,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
 
     return _PasswordScaffold(
       title: l10n.resetPassword,
+      backLocation: '/auth',
       child: Form(
         key: _formKey,
         child: Column(
@@ -219,7 +236,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             const SizedBox(height: AppSpacing.md),
             SecondaryButton(
               label: l10n.back,
-              onPressed: _busy ? null : () => context.go('/auth'),
+              onPressed: _busy ? null : () => _goBack(context, '/auth'),
             ),
           ],
         ),
@@ -268,7 +285,9 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
 
     setState(() => _busy = true);
     try {
-      await ref.read(authRepositoryProvider).resetPassword(
+      await ref
+          .read(authRepositoryProvider)
+          .resetPassword(
             token: _token,
             email: _email,
             password: _passwordController.text,
@@ -297,6 +316,7 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
 
     return _PasswordScaffold(
       title: l10n.resetPassword,
+      backLocation: '/auth',
       child: Form(
         key: _formKey,
         child: Column(
@@ -343,7 +363,7 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
             const SizedBox(height: AppSpacing.md),
             SecondaryButton(
               label: l10n.back,
-              onPressed: _busy ? null : () => context.go('/auth'),
+              onPressed: _busy ? null : () => _goBack(context, '/auth'),
             ),
           ],
         ),
@@ -356,8 +376,7 @@ class ChangePasswordPage extends ConsumerStatefulWidget {
   const ChangePasswordPage({super.key});
 
   @override
-  ConsumerState<ChangePasswordPage> createState() =>
-      _ChangePasswordPageState();
+  ConsumerState<ChangePasswordPage> createState() => _ChangePasswordPageState();
 }
 
 class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
@@ -384,7 +403,9 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
 
     setState(() => _busy = true);
     try {
-      await ref.read(authRepositoryProvider).changePassword(
+      await ref
+          .read(authRepositoryProvider)
+          .changePassword(
             currentPassword: _currentController.text,
             newPassword: _newController.text,
           );
@@ -413,6 +434,7 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
 
     return _PasswordScaffold(
       title: l10n.changePassword,
+      backLocation: '/settings',
       child: Form(
         key: _formKey,
         child: Column(
@@ -471,7 +493,7 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
             const SizedBox(height: AppSpacing.md),
             SecondaryButton(
               label: l10n.back,
-              onPressed: _busy ? null : () => context.go('/auth'),
+              onPressed: _busy ? null : () => _goBack(context, '/settings'),
             ),
           ],
         ),

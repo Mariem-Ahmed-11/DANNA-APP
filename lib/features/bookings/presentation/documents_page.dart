@@ -79,7 +79,9 @@ class _DocumentsPageState extends ConsumerState<DocumentsPage> {
 
     setState(() => _uploading = true);
     try {
-      await ref.read(bookingsRepositoryProvider).uploadDocument(
+      await ref
+          .read(bookingsRepositoryProvider)
+          .uploadDocument(
             widget.bookingId,
             filePath: path,
             documentType: documentType,
@@ -264,9 +266,7 @@ class _DocumentList extends StatelessWidget {
             child: Row(
               children: <Widget>[
                 Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    end: AppSpacing.sm,
-                  ),
+                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
                   child: Icon(
                     Icons.description_outlined,
                     color: theme.colorScheme.primary,

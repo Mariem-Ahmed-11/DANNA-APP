@@ -6,7 +6,7 @@ import '../constants/api_constants.dart';
 /// persisted as the literal string `"null"` (a bug in the legacy client).
 class TokenStorage {
   TokenStorage({FlutterSecureStorage? storage})
-      : _storage = storage ?? const FlutterSecureStorage();
+    : _storage = storage ?? const FlutterSecureStorage();
 
   final FlutterSecureStorage _storage;
   String? _token;

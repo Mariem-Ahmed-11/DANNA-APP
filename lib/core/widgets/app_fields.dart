@@ -99,8 +99,8 @@ class AppDropdown<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final T? selected = value != null &&
-            items.any((item) => item.value == value)
+    final T? selected =
+        value != null && items.any((item) => item.value == value)
         ? value
         : null;
 
@@ -195,14 +195,16 @@ class _DateFieldState extends State<_DateField> {
   void initState() {
     super.initState();
     _ownsController = widget.externalController == null;
-    _controller = widget.externalController ??
+    _controller =
+        widget.externalController ??
         TextEditingController(
           text: widget.initialDate == null
               ? ''
               : widget.format(widget.initialDate!),
         );
     final now = DateTime.now();
-    _firstDate = widget.firstDate ?? DateTime(now.year - 10, now.month, now.day);
+    _firstDate =
+        widget.firstDate ?? DateTime(now.year - 10, now.month, now.day);
     _lastDate = widget.lastDate ?? DateTime(now.year + 10, now.month, now.day);
   }
 

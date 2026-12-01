@@ -13,7 +13,7 @@ import 'api_failure.dart';
 /// with backoff, global 401 sign-out notification and typed error mapping.
 class ApiClient {
   ApiClient({required this._dio, required TokenStorage tokens})
-      : _authInterceptor = _AuthInterceptor(tokens) {
+    : _authInterceptor = _AuthInterceptor(tokens) {
     _dio.options
       ..baseUrl = ApiConstants.baseUrl
       ..connectTimeout = ApiConstants.connectTimeout
@@ -24,11 +24,9 @@ class ApiClient {
     _dio.interceptors.add(_authInterceptor);
     _dio.interceptors.add(_RetryInterceptor(_dio));
     if (kDebugMode) {
-      _dio.interceptors.add(LogInterceptor(
-        requestBody: false,
-        responseBody: false,
-        error: true,
-      ));
+      _dio.interceptors.add(
+        LogInterceptor(requestBody: false, responseBody: false, error: true),
+      );
     }
   }
 
@@ -44,29 +42,25 @@ class ApiClient {
     String path, {
     Map<String, dynamic>? query,
     CancelToken? cancelToken,
-  }) =>
-      _send('GET', path, query: query, cancelToken: cancelToken);
+  }) => _send('GET', path, query: query, cancelToken: cancelToken);
 
   Future<dynamic> post(
     String path, {
     Map<String, dynamic>? body,
     CancelToken? cancelToken,
-  }) =>
-      _send('POST', path, body: body, cancelToken: cancelToken);
+  }) => _send('POST', path, body: body, cancelToken: cancelToken);
 
   Future<dynamic> patch(
     String path, {
     Map<String, dynamic>? body,
     CancelToken? cancelToken,
-  }) =>
-      _send('PATCH', path, body: body, cancelToken: cancelToken);
+  }) => _send('PATCH', path, body: body, cancelToken: cancelToken);
 
   Future<dynamic> delete(
     String path, {
     Map<String, dynamic>? body,
     CancelToken? cancelToken,
-  }) =>
-      _send('DELETE', path, body: body, cancelToken: cancelToken);
+  }) => _send('DELETE', path, body: body, cancelToken: cancelToken);
 
   Future<dynamic> upload(
     String path, {
@@ -150,7 +144,10 @@ class _RetryInterceptor extends Interceptor {
   final Dio _dio;
 
   @override
-  Future<void> onError(DioException error, ErrorInterceptorHandler handler) async {
+  Future<void> onError(
+    DioException error,
+    ErrorInterceptorHandler handler,
+  ) async {
     final options = error.requestOptions;
     final attempts = options.extra['retryCount'] as int? ?? 0;
     if (options.method != 'GET' ||
@@ -180,4 +177,3 @@ class _RetryInterceptor extends Interceptor {
     return status >= 500;
   }
 }
-

@@ -42,10 +42,7 @@ class MessagesRepository {
     final messages = jsonMapList(payload['messages'])
         .map(ChatMessage.fromJson)
         .toList(growable: false);
-    return (
-      thread: MessageThread.fromJson(payload),
-      messages: messages,
-    );
+    return (thread: MessageThread.fromJson(payload), messages: messages);
   }
 
   Future<ChatMessage> send(int threadId, String body) async {

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/theme/app_theme.dart';
+import '../core/widgets/danna_splash.dart';
 import '../features/auth/presentation/auth_controller.dart';
 import '../features/auth/presentation/locale_controller.dart';
 import '../features/hospitals/presentation/hospitals_providers.dart';
@@ -19,9 +20,15 @@ class DannaApp extends ConsumerStatefulWidget {
 }
 
 class _DannaAppState extends ConsumerState<DannaApp> {
+  bool _splashDurationElapsed = false;
+  Timer? _splashTimer;
+
   @override
   void initState() {
     super.initState();
+    _splashTimer = Timer(const Duration(milliseconds: 1500), () {
+      if (mounted) setState(() => _splashDurationElapsed = true);
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(localeProvider.notifier).initialize();
       ref.read(onboardingCompleteProvider.notifier).initialize();
@@ -35,13 +42,19 @@ class _DannaAppState extends ConsumerState<DannaApp> {
   }
 
   @override
+  void dispose() {
+    _splashTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final locale = ref.watch(localeProvider);
     final initializing = ref.watch(authProvider).initializing;
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
-      title: 'Danna',
+      title: locale.languageCode == 'ar' ? 'ضنى' : 'DANNA',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(locale),
       darkTheme: AppTheme.dark(locale),
@@ -58,13 +71,8 @@ class _DannaAppState extends ConsumerState<DannaApp> {
             textDirection: locale.languageCode == 'ar'
                 ? TextDirection.rtl
                 : TextDirection.ltr,
-            child: initializing
-                ? const ColoredBox(
-                    color: Color(0xFF0B2545),
-                    child: Center(
-                      child: CircularProgressIndicator(color: Colors.white),
-                    ),
-                  )
+            child: initializing || !_splashDurationElapsed
+                ? const DannaSplashScreen()
                 : child ?? const SizedBox.shrink(),
           ),
         );

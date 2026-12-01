@@ -1,7 +1,7 @@
 {
   "@@locale": "ar",
 
-  "appName": "دانا",
+  "appName": "ضنى",
   "ok": "حسناً",
   "cancel": "إلغاء",
   "save": "حفظ",
@@ -27,6 +27,7 @@
   "termsOfService": "شروط الخدمة",
   "about": "حول",
   "close": "إغلاق",
+  "undo": "تراجع",
   "confirm": "تأكيد",
   "yes": "نعم",
   "no": "لا",
@@ -65,7 +66,7 @@
   "loginTitle": "تسجيل الدخول",
   "registerTitle": "أنشئ حسابك",
   "haveAccount": "لديك حساب بالفعل؟",
-  "noAccount": "جديد على دانا؟",
+  "noAccount": "جديد على ضنى؟",
   "passwordMin": "استخدم 12 حرفاً على الأقل",
   "agreePrivacy": "أوافق على سياسة الخصوصية والشروط",
   "forgotPassword": "نسيت كلمة المرور؟",
@@ -83,10 +84,14 @@
 
   "navHome": "الرئيسية",
   "navSearch": "البحث",
+  "navExplore": "استكشف",
+  "navNearby": "القريب",
+  "navSaved": "المحفوظة",
   "navBookings": "الحجوزات",
   "navMessages": "الرسائل",
   "navProfile": "الملف الشخصي",
   "navMap": "الخريطة",
+  "brandTagline": "نصل الرعاية. نحمي البدايات.",
 
   "homeGreeting": "مرحباً، {name}",
   "@homeGreeting": {
@@ -100,7 +105,6 @@
   "homeViewAll": "عرض الكل",
   "homeFeatured": "المستشفيات",
   "homeNoHospitals": "لا توجد مستشفيات لعرضها حالياً",
-  "homeAvailabilityDisclaimer": "التوافر معلن من المستشفيات وليس مضموناً.",
   "homeHospitalsCount": "{count} مستشفى",
   "@homeHospitalsCount": {
     "placeholders": {
@@ -115,6 +119,19 @@
   },
   "homeQuickSearch": "استكشف المستشفيات",
   "homeBrowseMap": "معاينة الخريطة",
+  "homeWelcomeTo": "مرحباً بك في",
+  "homeHeroSubtitle": "رعاية حانية لحديثي الولادة، أقرب مما تتخيل.",
+  "homePhotoCredit": "تصوير {author} · Unsplash",
+  "@homePhotoCredit": {
+    "placeholders": {
+      "author": { "type": "String" }
+    }
+  },
+  "homePhotoAlt": "صورة حقيقية لرعاية حديثي الولادة",
+  "homeAllHospitals": "كل المستشفيات",
+  "homeSeeAll": "عرض الكل",
+  "homeFindNearMe": "ابحث عن مستشفيات قريبة مني",
+  "homeNoHospitalsBody": "اسحب للتحديث أو تحقق من اتصالك.",
 
   "searchTitle": "البحث عن مستشفيات",
   "searchHint": "اسم المستشفى أو المدينة",
@@ -140,6 +157,10 @@
   "searchLoadMore": "تحميل المزيد",
   "searchSelectCity": "جميع المدن",
   "searchSelectGovernorate": "جميع المحافظات",
+  "exploreTitle": "استكشف المستشفيات",
+  "exploreSubtitle": "ابحث بالاسم أو المدينة أو التوافر",
+  "exploreNearest": "الأقرب",
+  "exploreDistanceNeedsLocation": "فعّل الموقع لترتيب المستشفيات حسب المسافة.",
 
   "hospitalDetails": "تفاصيل المستشفى",
   "hospitalOverview": "نظرة عامة",
@@ -181,6 +202,88 @@
       "governorate": { "type": "String" }
     }
   },
+  "hospitalEquipment": "المعدات",
+  "hospitalDoctors": "الأطباء",
+  "hospitalReviews": "التقييمات",
+  "hospitalNoEquipment": "لا توجد معدات مدرجة",
+  "hospitalNoEquipmentBody": "لم تنشر هذه المستشفى قائمة معداتها بعد.",
+  "hospitalNoDoctors": "لا يوجد أطباء مدرجون",
+  "hospitalNoDoctorsBody": "ملفات الأطباء لهذه المستشفى غير متاحة بعد.",
+  "hospitalNoReviews": "لا توجد تقييمات بعد",
+  "hospitalNoReviewsBody": "ستظهر التقييمات هنا عندما تشارك العائلات تجربتها.",
+  "hospitalNoRating": "لا يوجد تقييم بعد",
+  "hospitalReviewsCount": "{count} تقييم",
+  "@hospitalReviewsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "hospitalDistanceAway": "على بعد {distance}",
+  "@hospitalDistanceAway": {
+    "placeholders": {
+      "distance": { "type": "String" }
+    }
+  },
+  "hospitalNursery": "توافر الحضانة",
+  "hospitalNurseryAvailable": "أسرّة متاحة",
+  "hospitalTotalBedsLabel": "إجمالي الأسرّة",
+  "hospitalNurseryUnavailable": "لا توجد أسرّة معلنة كمتاحة",
+  "hospitalSave": "حفظ المستشفى",
+  "hospitalSaved": "محفوظة",
+  "hospitalRemoved": "أُزيلت من المستشفيات المحفوظة",
+  "hospitalDirections": "الاتجاهات",
+  "hospitalViewOnMap": "عرض على الخريطة",
+  "hospitalLocation": "الموقع",
+  "hospitalLocationUnavailable": "تفاصيل الموقع غير متاحة لهذه المستشفى.",
+
+  "nearbyTitle": "المستشفيات القريبة",
+  "nearbyResultsCount": "{count} مستشفى",
+  "@nearbyResultsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "nearbyEmpty": "لا توجد مستشفيات لعرضها",
+  "nearbyEmptyBody": "ستظهر المستشفيات هنا عندما تتوفر مواقعها.",
+  "nearbyNoCoordinates": "لم تُنشر إحداثيات المستشفيات بعد، لذا لا يمكن عرضها على الخريطة.",
+  "yourLocation": "موقعك",
+  "selectedLocation": "الموقع المحدد",
+  "locationNotShared": "لم تتم مشاركة الموقع",
+  "locating": "جارٍ تحديد موقعك...",
+  "change": "تغيير",
+  "changeLocation": "تغيير الموقع",
+  "changeLocationBody": "ابحث عن مدينة أو منطقة لاستكشاف المستشفيات القريبة منها.",
+  "locationSearchLabel": "الموقع",
+  "locationSearchHint": "مدينة أو منطقة أو عنوان",
+  "locationSearchAction": "بحث عن الموقع",
+  "useCurrentLocation": "استخدام الموقع الحالي",
+  "refreshLocation": "تحديث الموقع",
+  "refresh": "تحديث",
+  "openSettings": "فتح الإعدادات",
+  "getDirections": "الاتجاهات",
+  "viewDetails": "عرض التفاصيل",
+  "directionsUnavailable": "الاتجاهات غير متاحة لهذه المستشفى.",
+  "locationServicesDisabled": "خدمات الموقع متوقفة. فعّلها للعثور على المستشفيات القريبة.",
+  "locationPermissionDenied": "تم رفض إذن الموقع.",
+  "locationPermissionPermanentlyDenied": "إذن الموقع محظور. فعّله من الإعدادات.",
+  "locationTimeout": "لم نتمكن من تحديد موقعك في الوقت المحدد. حاول مرة أخرى.",
+  "locationUnavailable": "لم نتمكن من تحديد موقعك.",
+  "availabilityAvailable": "متاح",
+  "availabilityLimited": "محدود",
+  "availabilityUnknown": "غير معلن",
+
+  "savedTitle": "المستشفيات المحفوظة",
+  "savedSubtitle": "قائمتك المختارة عندما تحتاجها",
+  "savedEmptyTitle": "لا توجد مستشفيات محفوظة بعد",
+  "savedEmptyBody": "افتح أي مستشفى واضغط على القلب للاحتفاظ بها هنا لاحقاً.",
+  "savedExplore": "استكشف المستشفيات",
+  "savedCount": "{count} محفوظة",
+  "@savedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "savedRemove": "إزالة من المحفوظة",
 
   "bookingNew": "طلب جديد",
   "bookingMyBookings": "حجوزاتي",
@@ -265,7 +368,7 @@
   "profileLanguage": "لغة التطبيق",
   "profileEmergencyName": "جهة الاتصال في حالات الطوارئ",
   "profileEmergencyPhone": "هاتف الطوارئ",
-  "profileAbout": "عن دانا",
+  "profileAbout": "عن ضنى",
   "profileSignOut": "تسجيل الخروج",
   "profileVersion": "الإصدار {version}",
   "@profileVersion": {
@@ -273,6 +376,18 @@
       "version": { "type": "String" }
     }
   },
+  "profileGuestTitle": "رعايتك في مكان واحد",
+  "profileGuestBody": "سجّل الدخول لإدارة الحجوزات والرسائل وملفات طفلك.",
+  "profileQuickActions": "رعايتك",
+  "profilePreferences": "التفضيلات",
+  "profileLegal": "قانوني",
+  "profileAboutBody": "تساعد ضنى العائلات على العثور على رعاية حديثي الولادة والتواصل مع المستشفيات.",
+  "profileNotifications": "الإشعارات",
+  "profileBabies": "ملفات الأطفال",
+  "profileBookings": "الحجوزات",
+  "profileMessages": "الرسائل",
+  "profileEditDetails": "البيانات الشخصية",
+  "profileEditPatient": "بيانات المريض",
 
   "messagesTitle": "الرسائل",
   "messagesNoThreads": "لا توجد محادثات بعد",
@@ -324,6 +439,8 @@
   "mapUiOnly": "هذه الخريطة للمعاينة فقط. استخدم الرئيسية أو البحث للعثور على الرعاية وحجزها.",
   "mapUnavailable": "الخريطة غير متاحة حالياً.",
   "mapRefresh": "تحديث الخريطة",
+  "mapZoomIn": "تكبير الخريطة",
+  "mapZoomOut": "تصغير الخريطة",
 
   "errorValidation": "يرجى التحقق من الحقول المحددة.",
   "errorUnauthorized": "يرجى تسجيل الدخول للمتابعة.",

@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Danna'**
+  /// **'DANNA'**
   String get appName;
 
   /// No description provided for @ok.
@@ -253,6 +253,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
 
   /// No description provided for @confirm.
   ///
@@ -572,6 +578,24 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get navSearch;
 
+  /// No description provided for @navExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get navExplore;
+
+  /// No description provided for @navNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get navNearby;
+
+  /// No description provided for @navSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get navSaved;
+
   /// No description provided for @navBookings.
   ///
   /// In en, this message translates to:
@@ -595,6 +619,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Map'**
   String get navMap;
+
+  /// No description provided for @brandTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting Care. Protecting Beginnings.'**
+  String get brandTagline;
 
   /// No description provided for @homeGreeting.
   ///
@@ -638,12 +668,6 @@ abstract class AppLocalizations {
   /// **'No hospitals to show yet'**
   String get homeNoHospitals;
 
-  /// No description provided for @homeAvailabilityDisclaimer.
-  ///
-  /// In en, this message translates to:
-  /// **'Availability is hospital-reported and not guaranteed.'**
-  String get homeAvailabilityDisclaimer;
-
   /// No description provided for @homeHospitalsCount.
   ///
   /// In en, this message translates to:
@@ -667,6 +691,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Map preview'**
   String get homeBrowseMap;
+
+  /// No description provided for @homeWelcomeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to'**
+  String get homeWelcomeTo;
+
+  /// No description provided for @homeHeroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compassionate neonatal care, closer than you think.'**
+  String get homeHeroSubtitle;
+
+  /// No description provided for @homePhotoCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {author} · Unsplash'**
+  String homePhotoCredit(String author);
+
+  /// No description provided for @homePhotoAlt.
+  ///
+  /// In en, this message translates to:
+  /// **'A real neonatal care photo'**
+  String get homePhotoAlt;
+
+  /// No description provided for @homeAllHospitals.
+  ///
+  /// In en, this message translates to:
+  /// **'All hospitals'**
+  String get homeAllHospitals;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeFindNearMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Find hospitals near me'**
+  String get homeFindNearMe;
+
+  /// No description provided for @homeNoHospitalsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull to refresh or check your connection.'**
+  String get homeNoHospitalsBody;
 
   /// No description provided for @searchTitle.
   ///
@@ -782,6 +854,30 @@ abstract class AppLocalizations {
   /// **'All governorates'**
   String get searchSelectGovernorate;
 
+  /// No description provided for @exploreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore hospitals'**
+  String get exploreTitle;
+
+  /// No description provided for @exploreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name, city or availability'**
+  String get exploreSubtitle;
+
+  /// No description provided for @exploreNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest'**
+  String get exploreNearest;
+
+  /// No description provided for @exploreDistanceNeedsLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location to sort hospitals by distance.'**
+  String get exploreDistanceNeedsLocation;
+
   /// No description provided for @hospitalDetails.
   ///
   /// In en, this message translates to:
@@ -895,6 +991,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{city}, {governorate}'**
   String hospitalCityGovernorate(String city, String governorate);
+
+  /// No description provided for @hospitalEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get hospitalEquipment;
+
+  /// No description provided for @hospitalDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors'**
+  String get hospitalDoctors;
+
+  /// No description provided for @hospitalReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get hospitalReviews;
+
+  /// No description provided for @hospitalNoEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'No equipment listed'**
+  String get hospitalNoEquipment;
+
+  /// No description provided for @hospitalNoEquipmentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This hospital has not published its equipment list yet.'**
+  String get hospitalNoEquipmentBody;
+
+  /// No description provided for @hospitalNoDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctors listed'**
+  String get hospitalNoDoctors;
+
+  /// No description provided for @hospitalNoDoctorsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor profiles for this hospital are not available yet.'**
+  String get hospitalNoDoctorsBody;
+
+  /// No description provided for @hospitalNoReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get hospitalNoReviews;
+
+  /// No description provided for @hospitalNoReviewsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews will appear here once families share their experience.'**
+  String get hospitalNoReviewsBody;
+
+  /// No description provided for @hospitalNoRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Not rated yet'**
+  String get hospitalNoRating;
+
+  /// No description provided for @hospitalReviewsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} reviews'**
+  String hospitalReviewsCount(int count);
+
+  /// No description provided for @hospitalDistanceAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} away'**
+  String hospitalDistanceAway(String distance);
+
+  /// No description provided for @hospitalNursery.
+  ///
+  /// In en, this message translates to:
+  /// **'Nursery availability'**
+  String get hospitalNursery;
+
+  /// No description provided for @hospitalNurseryAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Beds available'**
+  String get hospitalNurseryAvailable;
+
+  /// No description provided for @hospitalTotalBedsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total beds'**
+  String get hospitalTotalBedsLabel;
+
+  /// No description provided for @hospitalNurseryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No beds reported available'**
+  String get hospitalNurseryUnavailable;
+
+  /// No description provided for @hospitalSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save hospital'**
+  String get hospitalSave;
+
+  /// No description provided for @hospitalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get hospitalSaved;
+
+  /// No description provided for @hospitalRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from saved hospitals'**
+  String get hospitalRemoved;
+
+  /// No description provided for @hospitalDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get hospitalDirections;
+
+  /// No description provided for @hospitalViewOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'View on map'**
+  String get hospitalViewOnMap;
+
+  /// No description provided for @hospitalLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get hospitalLocation;
+
+  /// No description provided for @hospitalLocationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Location details are not available for this hospital.'**
+  String get hospitalLocationUnavailable;
+
+  /// No description provided for @nearbyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby hospitals'**
+  String get nearbyTitle;
+
+  /// No description provided for @nearbyResultsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} hospitals'**
+  String nearbyResultsCount(int count);
+
+  /// No description provided for @nearbyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No hospitals to show'**
+  String get nearbyEmpty;
+
+  /// No description provided for @nearbyEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospitals will appear here once their locations are available.'**
+  String get nearbyEmptyBody;
+
+  /// No description provided for @nearbyNoCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital coordinates have not been published yet, so they cannot be placed on the map.'**
+  String get nearbyNoCoordinates;
+
+  /// No description provided for @yourLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location'**
+  String get yourLocation;
+
+  /// No description provided for @selectedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected location'**
+  String get selectedLocation;
+
+  /// No description provided for @locationNotShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Location not shared'**
+  String get locationNotShared;
+
+  /// No description provided for @locating.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location...'**
+  String get locating;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @changeLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Change location'**
+  String get changeLocation;
+
+  /// No description provided for @changeLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a city or area to explore hospitals near it.'**
+  String get changeLocationBody;
+
+  /// No description provided for @locationSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get locationSearchLabel;
+
+  /// No description provided for @locationSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'City, area or address'**
+  String get locationSearchHint;
+
+  /// No description provided for @locationSearchAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Search location'**
+  String get locationSearchAction;
+
+  /// No description provided for @useCurrentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use current location'**
+  String get useCurrentLocation;
+
+  /// No description provided for @refreshLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh location'**
+  String get refreshLocation;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @getDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get getDirections;
+
+  /// No description provided for @viewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get viewDetails;
+
+  /// No description provided for @directionsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions are unavailable for this hospital.'**
+  String get directionsUnavailable;
+
+  /// No description provided for @locationServicesDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Location services are turned off. Enable them to find nearby hospitals.'**
+  String get locationServicesDisabled;
+
+  /// No description provided for @locationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission was denied.'**
+  String get locationPermissionDenied;
+
+  /// No description provided for @locationPermissionPermanentlyDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission is blocked. Enable it in settings.'**
+  String get locationPermissionPermanentlyDenied;
+
+  /// No description provided for @locationTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not get your location in time. Try again.'**
+  String get locationTimeout;
+
+  /// No description provided for @locationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not determine your location.'**
+  String get locationUnavailable;
+
+  /// No description provided for @availabilityAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get availabilityAvailable;
+
+  /// No description provided for @availabilityLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited'**
+  String get availabilityLimited;
+
+  /// No description provided for @availabilityUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not reported'**
+  String get availabilityUnknown;
+
+  /// No description provided for @savedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved hospitals'**
+  String get savedTitle;
+
+  /// No description provided for @savedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shortlist for when you need it'**
+  String get savedSubtitle;
+
+  /// No description provided for @savedEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved hospitals yet'**
+  String get savedEmptyTitle;
+
+  /// No description provided for @savedEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a hospital and tap the heart to keep it here for later.'**
+  String get savedEmptyBody;
+
+  /// No description provided for @savedExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore hospitals'**
+  String get savedExplore;
+
+  /// No description provided for @savedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} saved'**
+  String savedCount(int count);
+
+  /// No description provided for @savedRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get savedRemove;
 
   /// No description provided for @bookingNew.
   ///
@@ -1394,6 +1850,78 @@ abstract class AppLocalizations {
   /// **'Version {version}'**
   String profileVersion(String version);
 
+  /// No description provided for @profileGuestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your care, in one place'**
+  String get profileGuestTitle;
+
+  /// No description provided for @profileGuestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to manage bookings, messages and your baby\'s profiles.'**
+  String get profileGuestBody;
+
+  /// No description provided for @profileQuickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Your care'**
+  String get profileQuickActions;
+
+  /// No description provided for @profilePreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get profilePreferences;
+
+  /// No description provided for @profileLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get profileLegal;
+
+  /// No description provided for @profileAboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'DANNA helps families find neonatal care and connect with hospitals.'**
+  String get profileAboutBody;
+
+  /// No description provided for @profileNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get profileNotifications;
+
+  /// No description provided for @profileBabies.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby profiles'**
+  String get profileBabies;
+
+  /// No description provided for @profileBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get profileBookings;
+
+  /// No description provided for @profileMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get profileMessages;
+
+  /// No description provided for @profileEditDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal details'**
+  String get profileEditDetails;
+
+  /// No description provided for @profileEditPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient details'**
+  String get profileEditPatient;
+
   /// No description provided for @messagesTitle.
   ///
   /// In en, this message translates to:
@@ -1549,6 +2077,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refresh map'**
   String get mapRefresh;
+
+  /// No description provided for @mapZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get mapZoomIn;
+
+  /// No description provided for @mapZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get mapZoomOut;
 
   /// No description provided for @errorValidation.
   ///

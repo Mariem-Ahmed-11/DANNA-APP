@@ -31,8 +31,7 @@ class BookingsRepository {
     final response = await _api.post(
       '/api/mobile/bookings/$id/cancel',
       body: <String, dynamic>{
-        if (reason != null && reason.trim().isNotEmpty)
-          'reason': reason.trim(),
+        if (reason != null && reason.trim().isNotEmpty) 'reason': reason.trim(),
       },
     );
     return Booking.fromJson(_payload(response));

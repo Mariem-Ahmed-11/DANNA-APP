@@ -16,28 +16,22 @@ void main() {
       ],
     };
 
-    final flat = Paginated<HospitalSummary>.fromJson(
-      {
+    final flat = Paginated<HospitalSummary>.fromJson({
+      'current_page': 1,
+      'per_page': 15,
+      'total': 1,
+      'last_page': 1,
+      'data': [hospital],
+    }, HospitalSummary.fromJson);
+    final nested = Paginated<HospitalSummary>.fromJson({
+      'data': {
         'current_page': 1,
         'per_page': 15,
         'total': 1,
         'last_page': 1,
         'data': [hospital],
       },
-      HospitalSummary.fromJson,
-    );
-    final nested = Paginated<HospitalSummary>.fromJson(
-      {
-        'data': {
-          'current_page': 1,
-          'per_page': 15,
-          'total': 1,
-          'last_page': 1,
-          'data': [hospital],
-        },
-      },
-      HospitalSummary.fromJson,
-    );
+    }, HospitalSummary.fromJson);
 
     expect(flat.items.single.name, 'EL NASS');
     expect(nested.items.single.availableCapacity, 2);
@@ -66,8 +60,7 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
-            builder: (context) =>
-                Text(AppLocalizations.of(context).navSearch),
+            builder: (context) => Text(AppLocalizations.of(context).navSearch),
           ),
         ),
       );
@@ -76,6 +69,13 @@ void main() {
         AppLocalizations.of(tester.element(find.byType(Text))).navSearch,
         isNotEmpty,
       );
+      final localizations = AppLocalizations.of(
+        tester.element(find.byType(Text)),
+      );
+      if (locale.languageCode == 'ar') {
+        expect(localizations.appName, 'ضنى');
+        expect(localizations.profileAbout, 'عن ضنى');
+      }
     }
   });
 }

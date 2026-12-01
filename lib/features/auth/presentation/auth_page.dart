@@ -173,7 +173,9 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     Align(
-                      alignment: rtl ? Alignment.centerRight : Alignment.centerLeft,
+                      alignment: rtl
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
                       child: IconActionButton(
                         icon: Icons.language_rounded,
                         tooltip: l10n.language,
@@ -368,7 +370,9 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                             onPressed: busy
                                 ? null
                                 : () => _switchTab(!_registering),
-                            child: Text(_registering ? l10n.signIn : l10n.signUp),
+                            child: Text(
+                              _registering ? l10n.signIn : l10n.signUp,
+                            ),
                           ),
                         ),
                       ],
@@ -398,7 +402,8 @@ class _SegmentedControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final labelStyle = theme.textTheme.labelLarge ??
+    final labelStyle =
+        theme.textTheme.labelLarge ??
         const TextStyle(fontSize: 14, fontWeight: FontWeight.w600);
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xs),
@@ -413,7 +418,9 @@ class _SegmentedControl extends StatelessWidget {
             child: SizedBox(
               height: 48,
               child: Material(
-                color: selected ? theme.colorScheme.primary : Colors.transparent,
+                color: selected
+                    ? theme.colorScheme.primary
+                    : Colors.transparent,
                 borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
                 child: InkWell(
                   onTap: () => onChanged(index),

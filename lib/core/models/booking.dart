@@ -67,14 +67,14 @@ class BookingParty {
   });
 
   factory BookingParty.fromJson(Map<String, dynamic> json) => BookingParty(
-        id: jsonId(json['id']) ?? 0,
-        name: jsonString(
-          json.containsKey('name') ? json['name'] : json['full_name'],
-        ),
-        city: jsonNullableString(json['city']),
-        bookingReference: jsonNullableString(json['booking_reference']),
-        dateOfBirth: jsonDate(json['date_of_birth']),
-      );
+    id: jsonId(json['id']) ?? 0,
+    name: jsonString(
+      json.containsKey('name') ? json['name'] : json['full_name'],
+    ),
+    city: jsonNullableString(json['city']),
+    bookingReference: jsonNullableString(json['booking_reference']),
+    dateOfBirth: jsonDate(json['date_of_birth']),
+  );
 }
 
 /// One entry of a booking's status history.
@@ -126,7 +126,8 @@ class BookingDocument {
     this.createdAt,
   });
 
-  factory BookingDocument.fromJson(Map<String, dynamic> json) => BookingDocument(
+  factory BookingDocument.fromJson(Map<String, dynamic> json) =>
+      BookingDocument(
         id: jsonId(json['id']) ?? 0,
         documentType: jsonString(json['document_type']),
         fileName: jsonString(json['file_name']),
@@ -229,7 +230,8 @@ class Booking {
       requestedEndDate: jsonDate(json['requested_end_date']),
       requestedQuantity: jsonInt(json['requested_quantity'], 1),
       estimatedPrice:
-          jsonNullableDouble(json['estimated_price']) ?? jsonDouble(estimatedRaw),
+          jsonNullableDouble(json['estimated_price']) ??
+          jsonDouble(estimatedRaw),
       estimatedPriceText: estimatedRaw ?? '',
       finalPrice: jsonNullableDouble(json['final_price']),
       finalPriceText: finalRaw,
@@ -241,8 +243,9 @@ class Booking {
       requiredCareDetails: jsonString(json['required_care_details']),
       currentLocation: jsonString(json['current_location']),
       rejectionReason: jsonNullableString(json['rejection_reason']),
-      additionalInformationRequest:
-          jsonNullableString(json['additional_information_request']),
+      additionalInformationRequest: jsonNullableString(
+        json['additional_information_request'],
+      ),
       cancelledAt: jsonDate(json['cancelled_at']),
       confirmedAt: jsonDate(json['confirmed_at']),
       completedAt: jsonDate(json['completed_at']),

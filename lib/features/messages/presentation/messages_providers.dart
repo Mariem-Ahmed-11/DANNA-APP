@@ -8,7 +8,9 @@ export '../data/messages_repository.dart' show messagesRepositoryProvider;
 
 /// Polls the inbox for as long as it is watched. A failed poll keeps the last
 /// known list and never terminates the stream.
-final messageThreadsProvider = StreamProvider<List<MessageThread>>((ref) async* {
+final messageThreadsProvider = StreamProvider<List<MessageThread>>((
+  ref,
+) async* {
   final repository = ref.read(messagesRepositoryProvider);
   List<MessageThread> lastKnown = const <MessageThread>[];
   var firstAttempt = true;
@@ -32,13 +34,11 @@ final messageThreadsProvider = StreamProvider<List<MessageThread>>((ref) async* 
 final unreadMessagesProvider = Provider<int>((ref) {
   final threads = ref.watch(messageThreadsProvider).value;
   if (threads == null) return 0;
-  return threads.fold<int>(
-    0,
-    (total, thread) => total + thread.unreadCount,
-  );
+  return threads.fold<int>(0, (total, thread) => total + thread.unreadCount);
 });
 
-final threadDetailProvider = FutureProvider.family<
-    ({MessageThread thread, List<ChatMessage> messages}), int>(
-  (ref, id) => ref.read(messagesRepositoryProvider).thread(id),
-);
+final threadDetailProvider =
+    FutureProvider.family<
+      ({MessageThread thread, List<ChatMessage> messages}),
+      int
+    >((ref, id) => ref.read(messagesRepositoryProvider).thread(id));

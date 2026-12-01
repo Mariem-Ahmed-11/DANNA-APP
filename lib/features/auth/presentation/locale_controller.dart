@@ -3,7 +3,9 @@ import 'dart:ui' show Locale;
 import 'package:danna_app/core/providers/core_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final localeProvider = NotifierProvider<LocaleNotifier, Locale>(LocaleNotifier.new);
+final localeProvider = NotifierProvider<LocaleNotifier, Locale>(
+  LocaleNotifier.new,
+);
 
 class LocaleNotifier extends Notifier<Locale> {
   @override
@@ -20,12 +22,13 @@ class LocaleNotifier extends Notifier<Locale> {
   }
 
   Future<void> toggle() => setLocale(
-        state.languageCode == 'ar' ? const Locale('en') : const Locale('ar'),
-      );
+    state.languageCode == 'ar' ? const Locale('en') : const Locale('ar'),
+  );
 }
 
-final onboardingCompleteProvider =
-    NotifierProvider<OnboardingNotifier, bool>(OnboardingNotifier.new);
+final onboardingCompleteProvider = NotifierProvider<OnboardingNotifier, bool>(
+  OnboardingNotifier.new,
+);
 
 class OnboardingNotifier extends Notifier<bool> {
   @override

@@ -169,7 +169,8 @@ class _BookingTile extends StatelessWidget {
                 const SizedBox(height: AppSpacing.xs),
                 _TileLine(
                   icon: Icons.event_outlined,
-                  text: DateFormat.yMMMd(l10n.localeName).format(date.toLocal()),
+                  text: DateFormat.yMMMd(l10n.localeName)
+                      .format(date.toLocal()),
                 ),
               ],
               const SizedBox(height: AppSpacing.sm),

@@ -8,7 +8,9 @@ import '../storage/token_storage.dart';
 
 /// Overridden in `main()` with the pre-initialised instance.
 final appPreferencesProvider = Provider<AppPreferences>((ref) {
-  throw UnimplementedError('appPreferencesProvider must be overridden in main()');
+  throw UnimplementedError(
+    'appPreferencesProvider must be overridden in main()',
+  );
 });
 
 final tokenStorageProvider = Provider<TokenStorage>((ref) => TokenStorage());

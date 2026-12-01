@@ -26,15 +26,18 @@ class AuthRepository {
     required String password,
     required String languageCode,
   }) async {
-    final response = await _api.post('/api/mobile/register', body: {
-      'name': name.trim(),
-      'email': email.trim().toLowerCase(),
-      'phone': phone.trim(),
-      'password': password,
-      'password_confirmation': password,
-      'preferred_language': languageCode,
-      'privacy_accepted': true,
-    });
+    final response = await _api.post(
+      '/api/mobile/register',
+      body: {
+        'name': name.trim(),
+        'email': email.trim().toLowerCase(),
+        'phone': phone.trim(),
+        'password': password,
+        'password_confirmation': password,
+        'preferred_language': languageCode,
+        'privacy_accepted': true,
+      },
+    );
     return _session(response);
   }
 
@@ -56,11 +59,14 @@ class AuthRepository {
     required String currentPassword,
     required String newPassword,
   }) async {
-    await _api.patch('/api/mobile/password', body: {
-      'current_password': currentPassword,
-      'password': newPassword,
-      'password_confirmation': newPassword,
-    });
+    await _api.patch(
+      '/api/mobile/password',
+      body: {
+        'current_password': currentPassword,
+        'password': newPassword,
+        'password_confirmation': newPassword,
+      },
+    );
   }
 
   Future<void> forgotPassword(String email) async {
@@ -75,12 +81,15 @@ class AuthRepository {
     required String email,
     required String password,
   }) async {
-    await _api.post('/api/mobile/reset-password', body: {
-      'token': token,
-      'email': email.trim().toLowerCase(),
-      'password': password,
-      'password_confirmation': password,
-    });
+    await _api.post(
+      '/api/mobile/reset-password',
+      body: {
+        'token': token,
+        'email': email.trim().toLowerCase(),
+        'password': password,
+        'password_confirmation': password,
+      },
+    );
   }
 
   ({String token, AppUser user}) _session(dynamic response) {

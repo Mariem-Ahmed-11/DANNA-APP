@@ -19,20 +19,20 @@ class PatientProfile {
   });
 
   factory PatientProfile.fromJson(Map<String, dynamic> json) => PatientProfile(
-        id: jsonId(json['id']) ?? 0,
-        address: jsonString(json['address']),
-        city: jsonString(json['city']),
-        governorate: jsonString(json['governorate']),
-        emergencyContactName: jsonString(json['emergency_contact_name']),
-        emergencyContactPhone: jsonString(json['emergency_contact_phone']),
-      );
+    id: jsonId(json['id']) ?? 0,
+    address: jsonString(json['address']),
+    city: jsonString(json['city']),
+    governorate: jsonString(json['governorate']),
+    emergencyContactName: jsonString(json['emergency_contact_name']),
+    emergencyContactPhone: jsonString(json['emergency_contact_phone']),
+  );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
-        'id': id,
-        'address': address,
-        'city': city,
-        'governorate': governorate,
-        'emergency_contact_name': emergencyContactName,
-        'emergency_contact_phone': emergencyContactPhone,
-      };
+    'id': id,
+    'address': address,
+    'city': city,
+    'governorate': governorate,
+    'emergency_contact_name': emergencyContactName,
+    'emergency_contact_phone': emergencyContactPhone,
+  };
 }

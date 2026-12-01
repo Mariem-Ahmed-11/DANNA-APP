@@ -11,7 +11,8 @@ import '../../../core/providers/core_providers.dart';
 import '../../../l10n/generated/app_localizations.dart'
     show AppLocalizations, lookupAppLocalizations;
 import '../../auth/presentation/locale_controller.dart' show localeProvider;
-import '../../bookings/presentation/bookings_providers.dart' show bookingsProvider;
+import '../../bookings/presentation/bookings_providers.dart'
+    show bookingsProvider;
 import '../../messages/presentation/messages_providers.dart'
     show messageThreadsProvider;
 
@@ -60,8 +61,9 @@ final bookingStatusPollingProvider = Provider<void>((ref) {
 ///
 /// No extra requests are issued: this only reads the two existing providers and
 /// the persisted "last seen" markers.
-final notificationsProvider =
-    Provider<AsyncValue<List<AppNotification>>>((ref) {
+final notificationsProvider = Provider<AsyncValue<List<AppNotification>>>((
+  ref,
+) {
   final bookings = ref.watch(bookingsProvider);
   final threads = ref.watch(messageThreadsProvider);
   final preferences = ref.watch(appPreferencesProvider);
@@ -99,40 +101,46 @@ final notificationsProvider =
     if (!isNew) continue;
 
     final status = _bookingStatusLabel(booking.status, l10n);
-    add(AppNotification(
-      id: 'booking-${booking.id}-${booking.status.code}',
-      title: l10n.notificationBookingStatus(booking.bookingReference, status),
-      subtitle: _bookingSubtitle(booking),
-      at: updatedAt,
-      isRead: lastSeenBooking != null && updatedAt.isBefore(lastSeenBooking),
-      icon: Icons.calendar_month_outlined,
-      route: '/booking/${booking.id}',
-    ));
+    add(
+      AppNotification(
+        id: 'booking-${booking.id}-${booking.status.code}',
+        title: l10n.notificationBookingStatus(booking.bookingReference, status),
+        subtitle: _bookingSubtitle(booking),
+        at: updatedAt,
+        isRead: lastSeenBooking != null && updatedAt.isBefore(lastSeenBooking),
+        icon: Icons.calendar_month_outlined,
+        route: '/booking/${booking.id}',
+      ),
+    );
   }
 
   final lastSeenMessage = preferences.lastSeenMessage;
   for (final thread in threads.value ?? const <MessageThread>[]) {
     final lastMessageAt = thread.lastMessageAt;
-    final isNewMessage = lastMessageAt != null &&
+    final isNewMessage =
+        lastMessageAt != null &&
         (lastSeenMessage == null || lastMessageAt.isAfter(lastSeenMessage));
     if (!thread.hasUnread && !isNewMessage) continue;
 
-    final at = lastMessageAt ??
+    final at =
+        lastMessageAt ??
         thread.createdAt ??
         DateTime.fromMillisecondsSinceEpoch(0);
     final hospitalName = thread.hospital?.name.trim() ?? '';
     final subject = thread.subject.trim();
-    add(AppNotification(
-      id: 'message-${thread.id}',
-      title: l10n.notificationNewMessage(
-        hospitalName.isEmpty ? l10n.messagesTitle : hospitalName,
+    add(
+      AppNotification(
+        id: 'message-${thread.id}',
+        title: l10n.notificationNewMessage(
+          hospitalName.isEmpty ? l10n.messagesTitle : hospitalName,
+        ),
+        subtitle: subject.isEmpty ? null : subject,
+        at: at,
+        isRead: lastSeenMessage != null && at.isBefore(lastSeenMessage),
+        icon: Icons.chat_bubble_outline,
+        route: '/messages/${thread.id}',
       ),
-      subtitle: subject.isEmpty ? null : subject,
-      at: at,
-      isRead: lastSeenMessage != null && at.isBefore(lastSeenMessage),
-      icon: Icons.chat_bubble_outline,
-      route: '/messages/${thread.id}',
-    ));
+    );
   }
 
   final notifications = byId.values.toList(growable: false)

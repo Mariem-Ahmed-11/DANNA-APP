@@ -135,7 +135,10 @@ class _PatientProfilePageState extends ConsumerState<PatientProfilePage> {
             ),
             if (_errorMessage != null) ...<Widget>[
               const SizedBox(height: AppSpacing.lg),
-              _FormError(message: _errorMessage!, color: theme.colorScheme.error),
+              _FormError(
+                message: _errorMessage!,
+                color: theme.colorScheme.error,
+              ),
             ],
             const SizedBox(height: AppSpacing.xl),
             PrimaryButton(
@@ -173,9 +176,8 @@ class _PatientProfilePageState extends ConsumerState<PatientProfilePage> {
       ref.invalidate(patientProfileProvider);
       await ref.read(authProvider.notifier).refreshUser();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.profileSaved)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.profileSaved)));
     } on ApiFailure catch (failure) {
       if (!mounted) return;
       setState(() => _errorMessage = _localizedError(failure, l10n));
@@ -209,9 +211,8 @@ class _FormError extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: color,
-                  ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: color),
             ),
           ),
         ],

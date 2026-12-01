@@ -14,9 +14,8 @@ final hospitalsRepositoryProvider = Provider<HospitalsRepository>(
 );
 
 final hospitalCacheProvider = Provider<HospitalPageCache>(
-  (ref) => HospitalPageCache(
-    ref.watch(appPreferencesProvider).sharedPreferences,
-  ),
+  (ref) =>
+      HospitalPageCache(ref.watch(appPreferencesProvider).sharedPreferences),
 );
 
 class HospitalFilters {
@@ -67,8 +66,8 @@ class HospitalFilters {
 
 final hospitalFiltersProvider =
     NotifierProvider<HospitalFiltersNotifier, HospitalFilters>(
-  HospitalFiltersNotifier.new,
-);
+      HospitalFiltersNotifier.new,
+    );
 
 class HospitalFiltersNotifier extends Notifier<HospitalFilters> {
   @override
@@ -86,10 +85,11 @@ class HospitalFiltersNotifier extends Notifier<HospitalFilters> {
 
 /// Search results are kept visible from a local cache while a refresh runs in
 /// the background. This avoids blank screens on cold starts and tab switches.
-final hospitalSearchProvider = NotifierProvider<
-  HospitalSearchNotifier,
-  AsyncValue<Paginated<HospitalSummary>>
->(HospitalSearchNotifier.new);
+final hospitalSearchProvider =
+    NotifierProvider<
+      HospitalSearchNotifier,
+      AsyncValue<Paginated<HospitalSummary>>
+    >(HospitalSearchNotifier.new);
 
 class HospitalSearchNotifier
     extends Notifier<AsyncValue<Paginated<HospitalSummary>>> {
@@ -101,8 +101,7 @@ class HospitalSearchNotifier
   @override
   AsyncValue<Paginated<HospitalSummary>> build() {
     _filters = ref.watch(hospitalFiltersProvider);
-    _cacheKey =
-        'search:${_filters.cacheKey}:1:${ApiConstants.defaultPageSize}';
+    _cacheKey = 'search:${_filters.cacheKey}:1:${ApiConstants.defaultPageSize}';
 
     final cached = ref.read(hospitalCacheProvider).read(_cacheKey);
     ref.listen(isOnlineProvider, (previous, next) {
@@ -142,15 +141,18 @@ class HospitalSearchNotifier
 
   Future<void> _runRefresh() async {
     final filters = _filters;
+    final distanceMode = filters.sort == 'distance';
     try {
-      final result = await ref.read(hospitalsRepositoryProvider).search(
+      final result = await ref
+          .read(hospitalsRepositoryProvider)
+          .search(
             search: filters.search,
             city: filters.city,
             governorate: filters.governorate,
             availableOnly: filters.availableOnly,
             sort: filters.sort,
             page: 1,
-            perPage: ApiConstants.defaultPageSize,
+            perPage: distanceMode ? 50 : ApiConstants.defaultPageSize,
           );
       state = AsyncValue.data(result);
       unawaited(ref.read(hospitalCacheProvider).write(_cacheKey, result));
@@ -169,7 +171,9 @@ class HospitalSearchNotifier
     final filters = _filters;
     final requestedPage = current.currentPage + 1;
     try {
-      final result = await ref.read(hospitalsRepositoryProvider).search(
+      final result = await ref
+          .read(hospitalsRepositoryProvider)
+          .search(
             search: filters.search,
             city: filters.city,
             governorate: filters.governorate,
@@ -200,15 +204,17 @@ class HospitalSearchNotifier
   }
 }
 
-/// A stable, small "available now" selection for the home screen.
-final homeHospitalsProvider = NotifierProvider<
-  HomeHospitalsNotifier,
-  AsyncValue<Paginated<HospitalSummary>>
->(HomeHospitalsNotifier.new);
+/// A stable, small selection for the home screen. The API is the source of
+/// truth: no availability or rating is invented client-side.
+final homeHospitalsProvider =
+    NotifierProvider<
+      HomeHospitalsNotifier,
+      AsyncValue<Paginated<HospitalSummary>>
+    >(HomeHospitalsNotifier.new);
 
 class HomeHospitalsNotifier
     extends Notifier<AsyncValue<Paginated<HospitalSummary>>> {
-  static const String _cacheKey = 'home:available:true:6';
+  static const String _cacheKey = 'home:all:6';
 
   Future<void>? _refreshFuture;
 
@@ -252,22 +258,74 @@ class HomeHospitalsNotifier
 
   Future<void> _runRefresh() async {
     try {
-      final result = await ref.read(hospitalsRepositoryProvider).search(
-            availableOnly: true,
-            page: 1,
-            perPage: 6,
-          );
-      final sorted = [...result.items]
-        ..sort((a, b) => b.availableCapacity.compareTo(a.availableCapacity));
-      final page = Paginated<HospitalSummary>(
-        items: sorted,
-        currentPage: result.currentPage,
-        perPage: result.perPage,
-        total: result.total,
-        lastPage: result.lastPage,
-      );
-      state = AsyncValue.data(page);
-      unawaited(ref.read(hospitalCacheProvider).write(_cacheKey, page));
+      final result = await ref
+          .read(hospitalsRepositoryProvider)
+          .search(page: 1, perPage: 6);
+      state = AsyncValue.data(result);
+      unawaited(ref.read(hospitalCacheProvider).write(_cacheKey, result));
+    } catch (error, stack) {
+      if (state.value == null) state = AsyncValue.error(error, stack);
+    }
+  }
+}
+
+/// Wide, cached list used by Nearby and Saved refresh. The API caps per_page
+/// at 50, which comfortably covers the current public directory.
+final allHospitalsProvider =
+    NotifierProvider<
+      AllHospitalsNotifier,
+      AsyncValue<Paginated<HospitalSummary>>
+    >(AllHospitalsNotifier.new);
+
+class AllHospitalsNotifier
+    extends Notifier<AsyncValue<Paginated<HospitalSummary>>> {
+  static const String _cacheKey = 'all:50';
+
+  Future<void>? _refreshFuture;
+
+  @override
+  AsyncValue<Paginated<HospitalSummary>> build() {
+    final cached = ref.read(hospitalCacheProvider).read(_cacheKey);
+    ref.listen(isOnlineProvider, (previous, next) {
+      if (next.value == true && previous?.value != true) {
+        unawaited(refresh());
+      }
+    });
+
+    if (cached == null) {
+      scheduleMicrotask(() {
+        if (ref.mounted) unawaited(refresh());
+      });
+      return const AsyncValue.loading();
+    }
+    if (!cached.isFresh) {
+      scheduleMicrotask(() {
+        if (ref.mounted) unawaited(refresh());
+      });
+    }
+    return AsyncValue.data(cached.page);
+  }
+
+  Future<void> refresh() {
+    final inFlight = _refreshFuture;
+    if (inFlight != null) return inFlight;
+    final future = _runRefresh();
+    _refreshFuture = future;
+    unawaited(
+      future.whenComplete(() {
+        if (identical(_refreshFuture, future)) _refreshFuture = null;
+      }),
+    );
+    return future;
+  }
+
+  Future<void> _runRefresh() async {
+    try {
+      final result = await ref
+          .read(hospitalsRepositoryProvider)
+          .search(page: 1, perPage: 50);
+      state = AsyncValue.data(result);
+      unawaited(ref.read(hospitalCacheProvider).write(_cacheKey, result));
     } catch (error, stack) {
       if (state.value == null) state = AsyncValue.error(error, stack);
     }
@@ -275,14 +333,14 @@ class HomeHospitalsNotifier
 }
 
 /// Detail pages use the same stale-while-revalidate behavior as the lists.
-final hospitalDetailProvider = NotifierProvider.family<
-  HospitalDetailNotifier,
-  AsyncValue<HospitalSummary>,
-  int
->(HospitalDetailNotifier.new);
+final hospitalDetailProvider =
+    NotifierProvider.family<
+      HospitalDetailNotifier,
+      AsyncValue<HospitalSummary>,
+      int
+    >(HospitalDetailNotifier.new);
 
-class HospitalDetailNotifier
-    extends Notifier<AsyncValue<HospitalSummary>> {
+class HospitalDetailNotifier extends Notifier<AsyncValue<HospitalSummary>> {
   HospitalDetailNotifier(this.hospitalId);
 
   final int hospitalId;
@@ -329,8 +387,9 @@ class HospitalDetailNotifier
 
   Future<void> _runRefresh() async {
     try {
-      final hospital =
-          await ref.read(hospitalsRepositoryProvider).detail(hospitalId);
+      final hospital = await ref
+          .read(hospitalsRepositoryProvider)
+          .detail(hospitalId);
       state = AsyncValue.data(hospital);
       unawaited(
         ref.read(hospitalCacheProvider).writeDetail(hospitalId, hospital),

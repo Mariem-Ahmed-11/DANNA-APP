@@ -135,8 +135,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                         icon: isLast
                             ? Icons.check_rounded
                             : (rtl
-                                ? Icons.arrow_back_rounded
-                                : Icons.arrow_forward_rounded),
+                                  ? Icons.arrow_back_rounded
+                                  : Icons.arrow_forward_rounded),
                         onPressed: () {
                           if (isLast) {
                             _finish();

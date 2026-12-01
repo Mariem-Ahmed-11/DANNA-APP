@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/presentation/auth_controller.dart';
@@ -18,7 +19,15 @@ class SettingsPage extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.settings)),
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        foregroundColor: AppColors.navy,
+        title: Text(
+          l10n.settings,
+          style: theme.textTheme.titleLarge?.copyWith(color: AppColors.navy),
+        ),
+      ),
       body: ListView(
         padding: AppSpacing.screenPadding,
         children: <Widget>[
@@ -28,7 +37,12 @@ class SettingsPage extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text(l10n.profileLanguage, style: theme.textTheme.titleMedium),
+                  Text(
+                    l10n.profileLanguage,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: AppColors.navy,
+                    ),
+                  ),
                   const SizedBox(height: AppSpacing.sm),
                   _LanguageTile(
                     label: l10n.english,
@@ -56,21 +70,39 @@ class SettingsPage extends ConsumerWidget {
                 ListTile(
                   minTileHeight: 48,
                   leading: const Icon(Icons.lock_outline_rounded),
-                  title: Text(l10n.changePassword),
+                  title: Text(
+                    l10n.changePassword,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: AppColors.navy,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   trailing: _chevron(context),
-                  onTap: () => context.go('/settings/password'),
+                  onTap: () => context.push('/settings/password'),
                 ),
                 ListTile(
                   minTileHeight: 48,
                   leading: const Icon(Icons.privacy_tip_outlined),
-                  title: Text(l10n.privacyPolicy),
+                  title: Text(
+                    l10n.privacyPolicy,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: AppColors.navy,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   trailing: _chevron(context),
                   onTap: () => context.go('/legal/privacy'),
                 ),
                 ListTile(
                   minTileHeight: 48,
                   leading: const Icon(Icons.description_outlined),
-                  title: Text(l10n.termsOfService),
+                  title: Text(
+                    l10n.termsOfService,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: AppColors.navy,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   trailing: _chevron(context),
                   onTap: () => context.go('/legal/terms'),
                 ),
@@ -92,7 +124,12 @@ class SettingsPage extends ConsumerWidget {
                         color: theme.colorScheme.primary,
                       ),
                       const SizedBox(width: AppSpacing.sm),
-                      Text(l10n.about, style: theme.textTheme.titleMedium),
+                      Text(
+                        l10n.about,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: AppColors.navy,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.sm),
@@ -109,7 +146,10 @@ class SettingsPage extends ConsumerWidget {
             clipBehavior: Clip.antiAlias,
             child: ListTile(
               minTileHeight: 48,
-              leading: Icon(Icons.logout_rounded, color: theme.colorScheme.error),
+              leading: Icon(
+                Icons.logout_rounded,
+                color: theme.colorScheme.error,
+              ),
               title: Text(
                 l10n.profileSignOut,
                 style: theme.textTheme.bodyLarge?.copyWith(
@@ -141,7 +181,13 @@ class _LanguageTile extends StatelessWidget {
     final theme = Theme.of(context);
     return ListTile(
       minTileHeight: 48,
-      title: Text(label),
+      title: Text(
+        label,
+        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+          color: AppColors.navy,
+          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+        ),
+      ),
       trailing: selected
           ? Icon(Icons.check_circle, color: theme.colorScheme.primary)
           : Icon(

@@ -29,8 +29,10 @@ void main() {
     expect(cached!.isFresh, isTrue);
     expect(cached.page.items.single.name, 'Cached Hospital');
     expect(cached.page.items.single.availableCapacity, 2);
-    expect(cached.page.items.single.incubatorUnits.single.images.single.url,
-        'https://example.com/unit.jpg');
+    expect(
+      cached.page.items.single.incubatorUnits.single.images.single.url,
+      'https://example.com/unit.jpg',
+    );
 
     await cache.writeDetail(1, cached.page.items.single);
     final detail = cache.readDetail(1);
@@ -39,44 +41,47 @@ void main() {
     expect(detail.hospital.lowestPrice, 1500);
   });
 
-  test('home shows cached data immediately and refreshes without a loading gap',
-      () async {
-    SharedPreferences.setMockInitialValues(<String, Object>{});
-    final prefs = await SharedPreferences.getInstance();
-    await HospitalPageCache(prefs)
-        .write('home:available:true:6', _page('Cached Hospital'));
+  test(
+    'home shows cached data immediately and refreshes without a loading gap',
+    () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final prefs = await SharedPreferences.getInstance();
+      await HospitalPageCache(prefs)
+          .write('home:all:6', _page('Cached Hospital'));
 
-    final repository = _FakeHospitalsRepository();
-    final container = ProviderContainer(
-      overrides: [
-        appPreferencesProvider.overrideWithValue(AppPreferences(prefs)),
-        hospitalsRepositoryProvider.overrideWithValue(repository),
-        isOnlineProvider.overrideWith((ref) => Stream<bool>.empty()),
-      ],
-    );
-    addTearDown(container.dispose);
+      final repository = _FakeHospitalsRepository();
+      final container = ProviderContainer(
+        overrides: [
+          appPreferencesProvider.overrideWithValue(AppPreferences(prefs)),
+          hospitalsRepositoryProvider.overrideWithValue(repository),
+          isOnlineProvider.overrideWith((ref) => Stream<bool>.empty()),
+        ],
+      );
+      addTearDown(container.dispose);
 
-    final initial = container.read(homeHospitalsProvider);
-    expect(initial.isLoading, isFalse);
-    expect(initial.value?.items.single.name, 'Cached Hospital');
+      final initial = container.read(homeHospitalsProvider);
+      expect(initial.isLoading, isFalse);
+      expect(initial.value?.items.single.name, 'Cached Hospital');
 
-    // A manual refresh starts the network call without clearing cached cards.
-    final refreshFuture =
-        container.read(homeHospitalsProvider.notifier).refresh();
-    expect(repository.searchCalls, 1);
-    expect(container.read(homeHospitalsProvider).isLoading, isFalse);
-    expect(
-      container.read(homeHospitalsProvider).value?.items.single.name,
-      'Cached Hospital',
-    );
+      // A manual refresh starts the network call without clearing cached cards.
+      final refreshFuture = container
+          .read(homeHospitalsProvider.notifier)
+          .refresh();
+      expect(repository.searchCalls, 1);
+      expect(container.read(homeHospitalsProvider).isLoading, isFalse);
+      expect(
+        container.read(homeHospitalsProvider).value?.items.single.name,
+        'Cached Hospital',
+      );
 
-    repository.complete(_page('Fresh Hospital'));
-    await refreshFuture;
+      repository.complete(_page('Fresh Hospital'));
+      await refreshFuture;
 
-    final refreshed = container.read(homeHospitalsProvider);
-    expect(refreshed.isLoading, isFalse);
-    expect(refreshed.value?.items.single.name, 'Fresh Hospital');
-  });
+      final refreshed = container.read(homeHospitalsProvider);
+      expect(refreshed.isLoading, isFalse);
+      expect(refreshed.value?.items.single.name, 'Fresh Hospital');
+    },
+  );
 }
 
 Paginated<HospitalSummary> _page(String name) {
@@ -113,7 +118,7 @@ Paginated<HospitalSummary> _page(String name) {
 
 class _FakeHospitalsRepository extends HospitalsRepository {
   _FakeHospitalsRepository()
-      : super(ApiClient(dio: Dio(), tokens: TokenStorage()));
+    : super(ApiClient(dio: Dio(), tokens: TokenStorage()));
 
   final Completer<Paginated<HospitalSummary>> _completer =
       Completer<Paginated<HospitalSummary>>();

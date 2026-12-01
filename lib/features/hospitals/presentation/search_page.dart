@@ -1,20 +1,26 @@
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
 import 'dart:async';
 
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/models/hospital.dart';
+import '../../../core/network/api_error_text.dart';
 import '../../../core/models/paginated.dart';
-import '../../../core/network/api_failure.dart';
 import '../../../core/providers/core_providers.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/geo.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_fields.dart';
 import '../../../core/widgets/app_sheet.dart';
 import '../../../core/widgets/async_states.dart';
+import '../../../core/widgets/hospital_search_bar.dart';
+import '../../../core/widgets/loading_widget.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../nearby/data/location_service.dart';
+import '../../nearby/presentation/location_providers.dart';
 import 'hospitals_providers.dart';
 import 'widgets/hospital_card.dart';
 
@@ -28,12 +34,14 @@ class SearchPage extends ConsumerStatefulWidget {
 class _SearchPageState extends ConsumerState<SearchPage> {
   static const String _sortName = 'name';
   static const String _sortAvailability = 'availability';
+  static const String _sortDistance = 'distance';
   static const Duration _debounceDuration = Duration(milliseconds: 300);
 
   late final TextEditingController _searchController;
   final ScrollController _scrollController = ScrollController();
   Timer? _debounce;
   bool _loadingMore = false;
+  bool _openedFromQuery = false;
 
   @override
   void initState() {
@@ -41,16 +49,39 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     _searchController = TextEditingController(
       text: ref.read(hospitalFiltersProvider).search,
     );
+    _searchController.addListener(_onTextChanged);
     _scrollController.addListener(_onScroll);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_openedFromQuery) return;
+    final filtersQuery = GoRouterState.of(context)
+        .uri
+        .queryParameters['filters'];
+    if (filtersQuery == '1') {
+      _openedFromQuery = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          unawaited(_showFilterSheet(AppLocalizations.of(context)));
+        }
+      });
+    }
   }
 
   @override
   void dispose() {
     _debounce?.cancel();
+    _searchController.removeListener(_onTextChanged);
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     _searchController.dispose();
     super.dispose();
+  }
+
+  void _onTextChanged() {
+    if (mounted) setState(() {});
   }
 
   void _onSearchChanged(String value) {
@@ -68,9 +99,10 @@ class _SearchPageState extends ConsumerState<SearchPage> {
 
   void _onScroll() {
     if (!_scrollController.hasClients) return;
-    if (_scrollController.position.extentAfter > 200) return;
-
+    if (_scrollController.position.extentAfter > 240) return;
     final page = ref.read(hospitalSearchProvider).value;
+    final filters = ref.read(hospitalFiltersProvider);
+    if (filters.sort == _sortDistance) return;
     if (page != null && page.hasMore) unawaited(_loadMore());
   }
 
@@ -80,25 +112,52 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     try {
       await ref.read(hospitalSearchProvider.notifier).loadMore();
     } on Object {
-      // The list keeps the already loaded items when a page request fails.
       return;
     } finally {
       if (mounted) setState(() => _loadingMore = false);
     }
   }
 
-  Future<void> _refresh() {
-    return ref.read(hospitalSearchProvider.notifier).refresh();
+  Future<void> _refresh() =>
+      ref.read(hospitalSearchProvider.notifier).refresh();
+
+  Future<void> _selectNearest() async {
+    final location = ref.read(currentLocationProvider);
+    if (!location.hasLocation) {
+      final ok = await ref.read(currentLocationProvider.notifier).locate();
+      if (!mounted) return;
+      if (!ok) {
+        _showLocationError(ref.read(currentLocationProvider).failure);
+        return;
+      }
+    }
+    ref.read(hospitalFiltersProvider.notifier).setSort(_sortDistance);
+  }
+
+  void _showLocationError(LocationFailureKind? kind) {
+    final l10n = AppLocalizations.of(context);
+    final message = switch (kind) {
+      LocationFailureKind.servicesDisabled => l10n.locationServicesDisabled,
+      LocationFailureKind.permissionDenied => l10n.locationPermissionDenied,
+      LocationFailureKind.permissionPermanentlyDenied =>
+        l10n.locationPermissionPermanentlyDenied,
+      LocationFailureKind.timeout => l10n.locationTimeout,
+      _ => l10n.locationUnavailable,
+    };
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _showFilterSheet(AppLocalizations l10n) async {
     final current = ref.read(hospitalFiltersProvider);
     final notifier = ref.read(hospitalFiltersProvider.notifier);
     final cityController = TextEditingController(text: current.city);
-    final governorateController =
-        TextEditingController(text: current.governorate);
+    final governorateController = TextEditingController(
+      text: current.governorate,
+    );
     var availableOnly = current.availableOnly;
-    var sort = current.sort == _sortAvailability ? _sortAvailability : _sortName;
+    var sort = current.sort;
 
     try {
       await showAppBottomSheet<void>(
@@ -123,6 +182,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                   controller: governorateController,
                   prefixIcon: Icons.map_outlined,
                 ),
+                const SizedBox(height: AppSpacing.sm),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   value: availableOnly,
@@ -138,25 +198,24 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                 const SizedBox(height: AppSpacing.sm),
                 Wrap(
                   spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
                   children: <Widget>[
                     ChoiceChip(
                       label: Text(l10n.searchSortName),
                       selected: sort == _sortName,
                       onSelected: (_) => setSheetState(() => sort = _sortName),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.md,
-                        vertical: AppSpacing.lg,
-                      ),
                     ),
                     ChoiceChip(
                       label: Text(l10n.searchSortAvailability),
                       selected: sort == _sortAvailability,
                       onSelected: (_) =>
                           setSheetState(() => sort = _sortAvailability),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.md,
-                        vertical: AppSpacing.lg,
-                      ),
+                    ),
+                    ChoiceChip(
+                      label: Text(l10n.exploreNearest),
+                      selected: sort == _sortDistance,
+                      onSelected: (_) =>
+                          setSheetState(() => sort = _sortDistance),
                     ),
                   ],
                 ),
@@ -184,6 +243,9 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                           notifier.setAvailableOnly(availableOnly);
                           notifier.setSort(sort);
                           Navigator.of(sheetContext).pop();
+                          if (sort == _sortDistance) {
+                            unawaited(_selectNearest());
+                          }
                         },
                       ),
                     ),
@@ -207,66 +269,167 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     final filters = ref.watch(hospitalFiltersProvider);
     final resultsAsync = ref.watch(hospitalSearchProvider);
     final connectivity = ref.watch(isOnlineProvider);
+    final location = ref.watch(currentLocationProvider);
     final page = resultsAsync.value;
 
+    final items = page == null
+        ? const <HospitalSummary>[]
+        : _sorted(page, filters);
+    final distances = _distances(items);
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.searchTitle),
-        actions: <Widget>[
-          IconActionButton(
-            icon: Icons.tune_rounded,
-            tooltip: l10n.searchFilters,
-            onPressed: () => unawaited(_showFilterSheet(l10n)),
-          ),
-        ],
-      ),
       body: SafeArea(
+        bottom: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            if (connectivity.value == false)
-              OfflineBanner(message: l10n.offlineMessage),
             Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
+              padding: const EdgeInsets.fromLTRB(
                 AppSpacing.lg,
                 AppSpacing.md,
                 AppSpacing.lg,
-                AppSpacing.sm,
+                AppSpacing.md,
               ),
-              child: AppTextField(
-                label: l10n.search,
-                hint: l10n.searchHint,
-                controller: _searchController,
-                prefixIcon: Icons.search_rounded,
-                onChanged: _onSearchChanged,
-                suffixIcon: IconButton(
-                  tooltip: l10n.close,
-                  icon: const Icon(Icons.close_rounded),
-                  onPressed: _clearSearch,
-                ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          l10n.exploreTitle,
+                          style: theme.textTheme.headlineSmall,
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.exploreSubtitle,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: AppColors.primarySoft,
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                    ),
+                    child: const Icon(
+                      Icons.travel_explore_rounded,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ],
               ),
             ),
-            if (filters.isFiltered)
+            if (connectivity.value == false)
+              OfflineBanner(message: l10n.offlineMessage),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+              child: HospitalSearchBar(
+                controller: _searchController,
+                hint: l10n.homeSearchHint,
+                onChanged: _onSearchChanged,
+                onClear: _clearSearch,
+                onFilterTap: () => unawaited(_showFilterSheet(l10n)),
+                filterTooltip: l10n.searchFilters,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            SizedBox(
+              height: 40,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                children: <Widget>[
+                  _FilterChip(
+                    label: l10n.homeAvailableOnly,
+                    icon: Icons.bed_outlined,
+                    selected: filters.availableOnly,
+                    onTap: () => ref
+                        .read(hospitalFiltersProvider.notifier)
+                        .setAvailableOnly(!filters.availableOnly),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  _FilterChip(
+                    label: l10n.exploreNearest,
+                    icon: Icons.near_me_outlined,
+                    selected: filters.sort == _sortDistance,
+                    loading: location.isLoading,
+                    onTap: filters.sort == _sortDistance
+                        ? () => ref
+                              .read(hospitalFiltersProvider.notifier)
+                              .setSort(_sortName)
+                        : () => unawaited(_selectNearest()),
+                  ),
+                  if (filters.city.isNotEmpty) ...<Widget>[
+                    const SizedBox(width: AppSpacing.sm),
+                    _FilterChip(
+                      label: filters.city,
+                      icon: Icons.location_city_outlined,
+                      selected: true,
+                      onTap: () => ref
+                          .read(hospitalFiltersProvider.notifier)
+                          .setCity(''),
+                    ),
+                  ],
+                  if (filters.governorate.isNotEmpty) ...<Widget>[
+                    const SizedBox(width: AppSpacing.sm),
+                    _FilterChip(
+                      label: filters.governorate,
+                      icon: Icons.map_outlined,
+                      selected: true,
+                      onTap: () => ref
+                          .read(hospitalFiltersProvider.notifier)
+                          .setGovernorate(''),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (filters.sort == _sortDistance && !location.hasLocation)
               Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  AppSpacing.md,
                   AppSpacing.lg,
                   0,
-                  AppSpacing.lg,
-                  AppSpacing.sm,
                 ),
-                child: Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.xs,
-                  children: _activeFilterChips(filters, l10n),
+                child: Container(
+                  padding: const EdgeInsets.all(AppSpacing.sm),
+                  decoration: BoxDecoration(
+                    color: AppColors.goldSoft,
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                  ),
+                  child: Row(
+                    children: <Widget>[
+                      const Icon(
+                        Icons.info_outline_rounded,
+                        size: 17,
+                        color: AppColors.warning,
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: Text(
+                          l10n.exploreDistanceNeedsLocation,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: AppColors.warning,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             if (page != null)
               Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  AppSpacing.md,
                   AppSpacing.lg,
                   AppSpacing.xs,
-                  AppSpacing.lg,
-                  AppSpacing.sm,
                 ),
                 child: Row(
                   children: <Widget>[
@@ -276,14 +439,12 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                         style: theme.textTheme.titleSmall,
                       ),
                     ),
-                    if (resultsAsync.isLoading) ...<Widget>[
-                      const SizedBox(width: AppSpacing.sm),
+                    if (resultsAsync.isLoading)
                       const SizedBox(
-                        width: 16,
-                        height: 16,
+                        width: 15,
+                        height: 15,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       ),
-                    ],
                   ],
                 ),
               ),
@@ -292,18 +453,19 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                 builder: (context, constraints) {
                   final viewportHeight = constraints.maxHeight;
                   return RefreshIndicator(
+                    color: AppColors.primary,
                     onRefresh: _refresh,
                     child: resultsAsync.when(
                       loading: () => page == null
                           ? _loadingResults()
-                          : _dataResults(l10n, page),
-                      error: (error, stack) =>
+                          : _dataResults(l10n, items, distances),
+                      error: (error, _) =>
                           _errorResults(l10n, error, viewportHeight),
                       data: (data) {
                         if (data.items.isEmpty) {
                           return _emptyResults(l10n, viewportHeight);
                         }
-                        return _dataResults(l10n, data);
+                        return _dataResults(l10n, items, distances);
                       },
                     ),
                   );
@@ -316,84 +478,62 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     );
   }
 
-  List<Widget> _activeFilterChips(HospitalFilters filters, AppLocalizations l10n) {
-    final notifier = ref.read(hospitalFiltersProvider.notifier);
-    final chips = <Widget>[];
+  List<HospitalSummary> _sorted(
+    Paginated<HospitalSummary> page,
+    HospitalFilters filters,
+  ) {
+    final items = <HospitalSummary>[...page.items];
+    if (filters.sort == _sortDistance) {
+      final location = ref.read(currentLocationProvider).location;
+      if (location != null) {
+        items.sort((a, b) {
+          if (!a.hasCoordinates && !b.hasCoordinates) return 0;
+          if (!a.hasCoordinates) return 1;
+          if (!b.hasCoordinates) return -1;
+          final da = Geo.distanceKm(
+            location.latitude,
+            location.longitude,
+            a.latitude!,
+            a.longitude!,
+          );
+          final db = Geo.distanceKm(
+            location.latitude,
+            location.longitude,
+            b.latitude!,
+            b.longitude!,
+          );
+          return da.compareTo(db);
+        });
+      }
+    }
+    return items;
+  }
 
-    if (filters.search.isNotEmpty) {
-      chips.add(
-        Chip(
-          label: Text('${l10n.search}: ${filters.search}'),
-          onDeleted: _clearSearch,
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: AppSpacing.lg,
-          ),
-        ),
+  Map<int, double> _distances(List<HospitalSummary> items) {
+    final location = ref.read(currentLocationProvider).location;
+    if (location == null) return const <int, double>{};
+    final result = <int, double>{};
+    for (final hospital in items) {
+      if (!hospital.hasCoordinates) continue;
+      result[hospital.id] = Geo.distanceKm(
+        location.latitude,
+        location.longitude,
+        hospital.latitude!,
+        hospital.longitude!,
       );
     }
-    if (filters.city.isNotEmpty) {
-      chips.add(
-        Chip(
-          label: Text('${l10n.searchCity}: ${filters.city}'),
-          onDeleted: () => notifier.setCity(''),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: AppSpacing.lg,
-          ),
-        ),
-      );
-    }
-    if (filters.governorate.isNotEmpty) {
-      chips.add(
-        Chip(
-          label: Text('${l10n.searchGovernorate}: ${filters.governorate}'),
-          onDeleted: () => notifier.setGovernorate(''),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: AppSpacing.lg,
-          ),
-        ),
-      );
-    }
-    if (filters.availableOnly) {
-      chips.add(
-        Chip(
-          label: Text(l10n.homeAvailableOnly),
-          onDeleted: () => notifier.setAvailableOnly(false),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: AppSpacing.lg,
-          ),
-        ),
-      );
-    }
-    if (filters.sort != _sortName) {
-      chips.add(
-        Chip(
-          label: Text(
-            '${l10n.searchSort}: ${l10n.searchSortAvailability}',
-          ),
-          onDeleted: () => notifier.setSort(_sortName),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: AppSpacing.lg,
-          ),
-        ),
-      );
-    }
-    return chips;
+    return result;
   }
 
   Widget _loadingResults() {
     return ListView(
-      padding: const EdgeInsetsDirectional.fromSTEB(
+      padding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,
         AppSpacing.sm,
         AppSpacing.lg,
-        AppSpacing.xl,
+        AppSpacing.floatingNavSpace,
       ),
-      children: const <Widget>[LoadingList(itemCount: 4)],
+      children: const <Widget>[HospitalListSkeleton(itemCount: 4)],
     );
   }
 
@@ -402,72 +542,153 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     Object error,
     double viewportHeight,
   ) {
-    return SingleChildScrollView(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: viewportHeight),
-        child: ErrorView(
-          message: _localizedError(error, l10n),
-          onRetry: () => unawaited(_refresh()),
-          retryLabel: l10n.retry,
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      children: <Widget>[
+        SizedBox(
+          height: viewportHeight * 0.8,
+          child: ErrorView(
+            message: localizedApiError(error, l10n),
+            onRetry: () => unawaited(_refresh()),
+            retryLabel: l10n.retry,
+          ),
         ),
-      ),
+      ],
     );
   }
 
   Widget _emptyResults(AppLocalizations l10n, double viewportHeight) {
-    return SingleChildScrollView(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: viewportHeight),
-        child: EmptyView(
-          icon: Icons.search_off_rounded,
-          title: l10n.searchNoResults,
-          message: l10n.searchNoResultsBody,
-          action: SecondaryButton(
-            label: l10n.searchClearFilters,
-            icon: Icons.filter_alt_off_outlined,
-            onPressed: () {
-              _debounce?.cancel();
-              _searchController.clear();
-              ref.read(hospitalFiltersProvider.notifier).reset();
-            },
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      children: <Widget>[
+        SizedBox(
+          height: viewportHeight * 0.8,
+          child: EmptyView(
+            icon: Icons.search_off_rounded,
+            title: l10n.searchNoResults,
+            message: l10n.searchNoResultsBody,
+            action: SecondaryButton(
+              label: l10n.searchClearFilters,
+              icon: Icons.filter_alt_off_outlined,
+              onPressed: () {
+                _debounce?.cancel();
+                _searchController.clear();
+                ref.read(hospitalFiltersProvider.notifier).reset();
+              },
+            ),
           ),
         ),
-      ),
+      ],
     );
   }
 
   Widget _dataResults(
     AppLocalizations l10n,
-    Paginated<HospitalSummary> page,
+    List<HospitalSummary> items,
+    Map<int, double> distances,
   ) {
+    final filters = ref.read(hospitalFiltersProvider);
     return ListView.separated(
       controller: _scrollController,
-      padding: const EdgeInsetsDirectional.fromSTEB(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      physics: const AlwaysScrollableScrollPhysics(
+        parent: BouncingScrollPhysics(),
+      ),
+      padding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,
         0,
         AppSpacing.lg,
-        AppSpacing.xl,
+        AppSpacing.floatingNavSpace,
       ),
-      itemCount: page.items.length + 1,
+      itemCount: items.length + 1,
       separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
       itemBuilder: (context, index) {
-        if (index == page.items.length) {
+        if (index == items.length) {
+          if (filters.sort == _sortDistance) {
+            return const SizedBox(height: AppSpacing.sm);
+          }
           return _ResultFooter(
             l10n: l10n,
-            hasMore: page.hasMore,
+            hasMore: ref.read(hospitalSearchProvider).value?.hasMore ?? false,
             loadingMore: _loadingMore,
             onLoadMore: () => unawaited(_loadMore()),
           );
         }
-        final hospital = page.items[index];
+        final hospital = items[index];
         return HospitalCard(
           hospital: hospital,
-          onTap: () => context.go('/hospital/${hospital.id}'),
+          distanceKm: distances[hospital.id],
+          onTap: () => context.push('/hospital/${hospital.id}'),
         );
       },
     );
   }
+}
 
+class _FilterChip extends StatelessWidget {
+  const _FilterChip({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+    this.loading = false,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+  final bool loading;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return GestureDetector(
+      onTap: loading ? null : onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        decoration: BoxDecoration(
+          color: selected ? AppColors.primarySoft : Colors.white,
+          borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+          border: Border.all(
+            color: selected
+                ? AppColors.primary.withValues(alpha: 0.4)
+                : AppColors.border,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            if (loading)
+              const SizedBox(
+                width: 14,
+                height: 14,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            else
+              Icon(
+                icon,
+                size: 16,
+                color: selected ? AppColors.primary : AppColors.onSurfaceMuted,
+              ),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: selected
+                    ? AppColors.primaryDeep
+                    : AppColors.onSurfaceMuted,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _ResultFooter extends StatelessWidget {
@@ -507,7 +728,7 @@ class _ResultFooter extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
         child: Center(
-          child: PrimaryButton(
+          child: SecondaryButton(
             label: l10n.searchLoadMore,
             onPressed: onLoadMore,
           ),
@@ -524,23 +745,4 @@ class _ResultFooter extends StatelessWidget {
       ),
     );
   }
-}
-
-String _localizedError(Object? error, AppLocalizations l10n) {
-  if (error is! ApiFailure) return l10n.errorGeneric;
-  if (error.fieldErrors.isNotEmpty) return l10n.errorValidation;
-
-  return switch (error.kind) {
-    FailureKind.network => l10n.offlineMessage,
-    FailureKind.timeout => l10n.errorTimeout,
-    FailureKind.unauthorized => l10n.errorUnauthorized,
-    FailureKind.forbidden => l10n.errorForbidden,
-    FailureKind.notFound => l10n.errorNotFound,
-    FailureKind.conflict => l10n.errorConflict,
-    FailureKind.validation => l10n.errorValidation,
-    FailureKind.rateLimited => l10n.errorTooManyRequests,
-    FailureKind.server => l10n.errorServer,
-    FailureKind.cancelled => l10n.errorGeneric,
-    FailureKind.unknown => l10n.errorGeneric,
-  };
 }

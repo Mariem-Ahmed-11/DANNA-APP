@@ -14,7 +14,10 @@ class ProfileRepository {
   }
 
   Future<PatientProfile> updatePatientProfile(Map<String, dynamic> body) async {
-    final response = await _api.patch('/api/mobile/patient-profile', body: body);
+    final response = await _api.patch(
+      '/api/mobile/patient-profile',
+      body: body,
+    );
     return PatientProfile.fromJson(_payload(response));
   }
 

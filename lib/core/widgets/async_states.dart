@@ -114,7 +114,11 @@ class ErrorView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(Icons.error_outline_rounded, size: 48, color: theme.colorScheme.error),
+            Icon(
+              Icons.error_outline_rounded,
+              size: 48,
+              color: theme.colorScheme.error,
+            ),
             const SizedBox(height: AppSpacing.lg),
             Text(
               message,
@@ -153,7 +157,11 @@ class OfflineBanner extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const Icon(Icons.wifi_off_rounded, size: 20, color: AppColors.warning),
+          const Icon(
+            Icons.wifi_off_rounded,
+            size: 20,
+            color: AppColors.warning,
+          ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
@@ -242,9 +250,9 @@ class SliverLoadingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SliverFillRemaining(
-        hasScrollBody: false,
-        child: LoadingView(message: message, height: height),
-      );
+    hasScrollBody: false,
+    child: LoadingView(message: message, height: height),
+  );
 }
 
 class SliverEmptyView extends StatelessWidget {
@@ -263,14 +271,14 @@ class SliverEmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SliverFillRemaining(
-        hasScrollBody: false,
-        child: EmptyView(
-          icon: icon,
-          title: title,
-          message: message,
-          action: action,
-        ),
-      );
+    hasScrollBody: false,
+    child: EmptyView(
+      icon: icon,
+      title: title,
+      message: message,
+      action: action,
+    ),
+  );
 }
 
 class SliverErrorView extends StatelessWidget {
@@ -287,11 +295,11 @@ class SliverErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SliverFillRemaining(
-        hasScrollBody: false,
-        child: ErrorView(
-          message: message,
-          onRetry: onRetry,
-          retryLabel: retryLabel,
-        ),
-      );
+    hasScrollBody: false,
+    child: ErrorView(
+      message: message,
+      onRetry: onRetry,
+      retryLabel: retryLabel,
+    ),
+  );
 }

@@ -49,7 +49,9 @@ class Paginated<T> {
       }
     }
 
-    final parsed = jsonMapList(rawItems).map(itemFactory).toList(growable: false);
+    final parsed = jsonMapList(rawItems)
+        .map(itemFactory)
+        .toList(growable: false);
     final count = parsed.length;
     final page = jsonInt(envelope['current_page'], 1);
     final per = jsonInt(envelope['per_page'], count);

@@ -34,10 +34,8 @@ class BookingDetailPage extends ConsumerWidget {
           retryLabel: l10n.retry,
           onRetry: () => ref.invalidate(bookingDetailProvider(bookingId)),
         ),
-        data: (booking) => _BookingDetailBody(
-          booking: booking,
-          bookingId: bookingId,
-        ),
+        data: (booking) =>
+            _BookingDetailBody(booking: booking, bookingId: bookingId),
       ),
     );
   }
@@ -218,10 +216,7 @@ class _BookingDetailBodyState extends ConsumerState<_BookingDetailBody> {
           child: _InfoCard(
             rows: <({String label, String value})>[
               (label: l10n.bookingGuardianName, value: booking.guardianName),
-              (
-                label: l10n.bookingGuardianPhone,
-                value: booking.guardianPhone,
-              ),
+              (label: l10n.bookingGuardianPhone, value: booking.guardianPhone),
               (
                 label: l10n.bookingRelationship,
                 value: booking.guardianRelationship,
@@ -234,7 +229,10 @@ class _BookingDetailBodyState extends ConsumerState<_BookingDetailBody> {
           title: l10n.bookingMedicalInfo,
           child: _InfoCard(
             rows: <({String label, String value})>[
-              (label: l10n.bookingMedicalInfo, value: booking.medicalInformation),
+              (
+                label: l10n.bookingMedicalInfo,
+                value: booking.medicalInformation,
+              ),
               (
                 label: l10n.bookingCareDetails,
                 value: booking.requiredCareDetails,

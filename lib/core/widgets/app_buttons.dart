@@ -37,21 +37,24 @@ class PrimaryButton extends StatelessWidget {
           ? SizedBox(
               height: 20,
               width: 20,
-              child: CircularProgressIndicator(strokeWidth: 2, color: foreground),
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: foreground,
+              ),
             )
           : icon == null
-              ? Text(label)
-              : IconTheme(
-                  data: IconThemeData(size: 18, color: foreground),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(icon),
-                      const SizedBox(width: AppSpacing.sm),
-                      Text(label),
-                    ],
-                  ),
-                ),
+          ? Text(label)
+          : IconTheme(
+              data: IconThemeData(size: 18, color: foreground),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon),
+                  const SizedBox(width: AppSpacing.sm),
+                  Text(label),
+                ],
+              ),
+            ),
     );
     if (width != null) {
       button = SizedBox(width: width, child: button);
@@ -97,21 +100,24 @@ class SecondaryButton extends StatelessWidget {
           ? SizedBox(
               height: 20,
               width: 20,
-              child: CircularProgressIndicator(strokeWidth: 2, color: foreground),
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: foreground,
+              ),
             )
           : icon == null
-              ? Text(label)
-              : IconTheme(
-                  data: IconThemeData(size: 18, color: foreground),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(icon),
-                      const SizedBox(width: AppSpacing.sm),
-                      Text(label),
-                    ],
-                  ),
-                ),
+          ? Text(label)
+          : IconTheme(
+              data: IconThemeData(size: 18, color: foreground),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon),
+                  const SizedBox(width: AppSpacing.sm),
+                  Text(label),
+                ],
+              ),
+            ),
     );
     if (width != null) {
       button = SizedBox(width: width, child: button);

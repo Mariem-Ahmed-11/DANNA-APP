@@ -12,7 +12,9 @@ class PlaceholderPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(title)),
-      body: Center(child: Text(title, style: Theme.of(context).textTheme.titleMedium)),
+      body: Center(
+        child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+      ),
     );
   }
 }

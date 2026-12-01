@@ -1,5 +1,6 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+
 import 'dart:async';
 
 import 'package:danna_app/core/constants/api_constants.dart';
@@ -65,9 +66,8 @@ class _ThreadPageState extends ConsumerState<ThreadPage> {
       ref.invalidate(messageThreadsProvider);
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_localizedError(error, l10n))),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_localizedError(error, l10n))));
     } finally {
       if (mounted) setState(() => _sending = false);
     }
@@ -191,13 +191,13 @@ class _MessageBubble extends StatelessWidget {
     final alignment = isSystem
         ? AlignmentDirectional.center
         : mine
-            ? AlignmentDirectional.centerEnd
-            : AlignmentDirectional.centerStart;
+        ? AlignmentDirectional.centerEnd
+        : AlignmentDirectional.centerStart;
     final background = isSystem
         ? theme.colorScheme.surfaceContainerHighest
         : mine
-            ? theme.colorScheme.primaryContainer
-            : theme.colorScheme.surfaceContainerLow;
+        ? theme.colorScheme.primaryContainer
+        : theme.colorScheme.surfaceContainerLow;
     final foreground = mine
         ? theme.colorScheme.onPrimaryContainer
         : theme.colorScheme.onSurface;
@@ -220,8 +220,9 @@ class _MessageBubble extends StatelessWidget {
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment:
-                mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+            crossAxisAlignment: mine
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.start,
             children: <Widget>[
               Text(
                 message.body,
@@ -245,7 +246,9 @@ String _formatTime(DateTime? value, AppLocalizations l10n) {
   if (value == null) return '';
   final now = DateTime.now();
   final isToday =
-      value.year == now.year && value.month == now.month && value.day == now.day;
+      value.year == now.year &&
+      value.month == now.month &&
+      value.day == now.day;
   if (isToday) {
     final hour = value.hour.toString().padLeft(2, '0');
     final minute = value.minute.toString().padLeft(2, '0');
