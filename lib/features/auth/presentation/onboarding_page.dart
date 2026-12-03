@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'locale_controller.dart';
@@ -34,10 +36,15 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   }
 
   void _animateTo(int page) {
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     _pageController.animateToPage(
       page,
-      duration: const Duration(milliseconds: 350),
-      curve: Curves.easeInOutCubic,
+      duration: AppMotion.effective(
+        context,
+        reduceMotion ? Duration.zero : AppMotion.standard,
+      ),
+      curve: AppMotion.moveCurve,
     );
   }
 
@@ -51,21 +58,23 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final rtl = Directionality.of(context) == TextDirection.rtl;
 
     final slides = <_OnboardingSlide>[
       _OnboardingSlide(
-        icon: Icons.local_hospital_outlined,
+        image: 'assets/images/reference_onboarding_1.jpg',
+        alignment: const Alignment(0, -0.16),
         title: l10n.onboardingTitle1,
         body: l10n.onboardingBody1,
       ),
       _OnboardingSlide(
-        icon: Icons.compare_arrows_rounded,
+        image: 'assets/images/reference_onboarding_2.jpg',
+        alignment: const Alignment(0, -0.4),
         title: l10n.onboardingTitle2,
         body: l10n.onboardingBody2,
       ),
       _OnboardingSlide(
-        icon: Icons.notifications_active_outlined,
+        image: 'assets/images/reference_onboarding_3.jpg',
+        alignment: const Alignment(0, -0.44),
         title: l10n.onboardingTitle3,
         body: l10n.onboardingBody3,
       ),
@@ -74,69 +83,82 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final isLast = _currentPage == _pageCount - 1;
 
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 600),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.md,
-                    vertical: AppSpacing.sm,
+      backgroundColor: Colors.white,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final safeInsets = MediaQuery.paddingOf(context);
+          return Stack(
+            fit: StackFit.expand,
+            children: <Widget>[
+              PositionedDirectional(
+                top: 0,
+                start: 0,
+                end: 0,
+                height: constraints.maxHeight * 0.62,
+                child: PageView.builder(
+                  controller: _pageController,
+                  itemCount: _pageCount,
+                  onPageChanged: (index) =>
+                      setState(() => _currentPage = index),
+                  itemBuilder: (context, index) =>
+                      _OnboardingSlideView(slide: slides[index]),
+                ),
+              ),
+              Positioned(
+                left: 22,
+                top: safeInsets.top + 22,
+                child: TextButton(
+                  onPressed: _finish,
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.navy,
+                    backgroundColor: Colors.white.withValues(alpha: 0.7),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 7,
+                    ),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                  child: Row(
+                  child: Text(l10n.skip),
+                ),
+              ),
+              Positioned(
+                left: 26,
+                right: 26,
+                bottom: safeInsets.bottom + 30,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 620),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
-                      IconActionButton(
-                        icon: Icons.language_rounded,
-                        tooltip: l10n.language,
-                        onPressed: () =>
-                            ref.read(localeProvider.notifier).toggle(),
-                      ),
-                      const Spacer(),
-                      SizedBox(
-                        height: 48,
-                        child: TextButton(
-                          onPressed: _finish,
-                          child: Text(l10n.skip),
+                      Text(
+                        slides[_currentPage].title,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  child: PageView.builder(
-                    controller: _pageController,
-                    itemCount: _pageCount,
-                    onPageChanged: (index) =>
-                        setState(() => _currentPage = index),
-                    itemBuilder: (context, index) =>
-                        _OnboardingSlideView(slide: slides[index]),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.xl,
-                    AppSpacing.md,
-                    AppSpacing.xl,
-                    AppSpacing.lg,
-                  ),
-                  child: Column(
-                    children: <Widget>[
-                      _DotsIndicator(
-                        count: _pageCount,
-                        current: _currentPage,
-                        onTap: _animateTo,
+                      const SizedBox(height: AppSpacing.sm),
+                      SizedBox(
+                        height: 76,
+                        child: Text(
+                          slides[_currentPage].body,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: AppColors.onSurfaceMuted,
+                            fontSize: 14.5,
+                            height: 1.8,
+                          ),
+                        ),
                       ),
-                      const SizedBox(height: AppSpacing.lg),
+                      const SizedBox(height: AppSpacing.xs),
+                      _DotsIndicator(count: _pageCount, current: _currentPage),
+                      const SizedBox(height: AppSpacing.md),
                       PrimaryButton(
-                        label: isLast ? l10n.getStarted : l10n.next,
-                        icon: isLast
-                            ? Icons.check_rounded
-                            : (rtl
-                                  ? Icons.arrow_back_rounded
-                                  : Icons.arrow_forward_rounded),
+                        label: isLast
+                            ? l10n.getStarted
+                            : l10n.onboardingContinue,
                         onPressed: () {
                           if (isLast) {
                             _finish();
@@ -145,19 +167,13 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                           }
                         },
                       ),
-                      const SizedBox(height: AppSpacing.md),
-                      Text(
-                        l10n.onboardingDisclaimer,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodySmall,
-                      ),
                     ],
                   ),
                 ),
-              ],
-            ),
-          ),
-        ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -165,12 +181,14 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 
 class _OnboardingSlide {
   const _OnboardingSlide({
-    required this.icon,
+    required this.image,
+    required this.alignment,
     required this.title,
     required this.body,
   });
 
-  final IconData icon;
+  final String image;
+  final Alignment alignment;
   final String title;
   final String body;
 }
@@ -182,90 +200,59 @@ class _OnboardingSlideView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.xl,
-        vertical: AppSpacing.lg,
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: <Widget>[
-          Container(
-            width: 160,
-            height: 160,
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primaryContainer,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              slide.icon,
-              size: 72,
-              color: theme.colorScheme.onPrimaryContainer,
+    return Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        Image.asset(
+          slide.image,
+          fit: BoxFit.cover,
+          alignment: slide.alignment,
+          semanticLabel: slide.title,
+        ),
+        const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: <Color>[Colors.transparent, Colors.white],
+              stops: <double>[0.45, 0.98],
             ),
           ),
-          const SizedBox(height: AppSpacing.xxl),
-          Text(
-            slide.title,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.displaySmall,
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          Text(
-            slide.body,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
 
 class _DotsIndicator extends StatelessWidget {
-  const _DotsIndicator({
-    required this.count,
-    required this.current,
-    required this.onTap,
-  });
+  const _DotsIndicator({required this.count, required this.current});
 
   final int count;
   final int current;
-  final void Function(int index) onTap;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: List<Widget>.generate(count, (index) {
-        final selected = index == current;
-        return SizedBox(
-          width: 48,
-          height: 48,
-          child: InkWell(
-            onTap: () => onTap(index),
-            borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-            child: Center(
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                curve: Curves.easeOut,
-                width: selected ? 28 : 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: selected
-                      ? theme.colorScheme.primary
-                      : theme.colorScheme.outlineVariant,
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-                ),
+    return SizedBox(
+      height: 24,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: List<Widget>.generate(count, (index) {
+          final selected = index == current;
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 3),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOut,
+              width: selected ? 24 : 7,
+              height: 7,
+              decoration: BoxDecoration(
+                color: selected ? AppColors.primary : const Color(0xFFCFDDE4),
+                borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
               ),
             ),
-          ),
-        );
-      }),
+          );
+        }),
+      ),
     );
   }
 }

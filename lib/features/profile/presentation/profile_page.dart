@@ -34,7 +34,7 @@ class ProfilePage extends ConsumerWidget {
           AppSpacing.lg,
           MediaQuery.paddingOf(context).top + AppSpacing.lg,
           AppSpacing.lg,
-          AppSpacing.floatingNavSpace,
+          AppSpacing.floatingNavSpace(context),
         ),
         children: <Widget>[
           if (connectivity.value == false) ...<Widget>[
@@ -52,8 +52,6 @@ class ProfilePage extends ConsumerWidget {
           else
             _ProfileHeader(
               name: user?.name.trim() ?? '',
-              email: user?.email.trim() ?? '',
-              phone: user?.phone.trim() ?? '',
               fallback: l10n.appName,
             ),
           if (auth.authenticated) ...<Widget>[
@@ -275,30 +273,30 @@ class _GuestHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.xl),
-      decoration: BoxDecoration(
-        gradient: AppColors.deepGradient,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-        boxShadow: AppDecorations.floatingShadow,
-      ),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
-          const DannaLogo(light: true, markSize: 42),
-          const SizedBox(height: AppSpacing.xl),
+          _ProfileAvatar(
+            initials: Localizations.localeOf(context).languageCode == 'ar'
+                ? 'د'
+                : 'D',
+          ),
+          const SizedBox(height: AppSpacing.md),
           Text(
             title,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              color: Colors.white,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleLarge?.copyWith(
+              color: AppColors.navy,
               fontWeight: FontWeight.w800,
-              height: 1.2,
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
             body,
+            textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: Colors.white.withValues(alpha: 0.82),
+              color: AppColors.onSurfaceMuted,
               height: 1.4,
             ),
           ),
@@ -306,8 +304,8 @@ class _GuestHeader extends StatelessWidget {
           FilledButton.icon(
             onPressed: onSignIn,
             style: FilledButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: AppColors.navy,
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
               minimumSize: const Size(0, 48),
             ),
             icon: const Icon(Icons.login_rounded, size: 18),
@@ -320,16 +318,9 @@ class _GuestHeader extends StatelessWidget {
 }
 
 class _ProfileHeader extends StatelessWidget {
-  const _ProfileHeader({
-    required this.name,
-    required this.email,
-    required this.phone,
-    required this.fallback,
-  });
+  const _ProfileHeader({required this.name, required this.fallback});
 
   final String name;
-  final String email;
-  final String phone;
   final String fallback;
 
   @override
@@ -337,81 +328,55 @@ class _ProfileHeader extends StatelessWidget {
     final theme = Theme.of(context);
     final displayName = name.isEmpty ? fallback : name;
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.xl),
-      decoration: BoxDecoration(
-        gradient: AppColors.deepGradient,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
-        boxShadow: AppDecorations.floatingShadow,
-      ),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
-          Container(
-            width: 68,
-            height: 68,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.white.withValues(alpha: 0.16),
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.35),
-                width: 2,
-              ),
-            ),
-            alignment: Alignment.center,
-            child: ClipOval(
-              child: ColoredBox(
-                color: Colors.white,
-                child: Padding(
-                  padding: const EdgeInsets.all(5),
-                  child: Image.asset(
-                    'assets/images/danna_logo.png',
-                    fit: BoxFit.contain,
-                    excludeFromSemantics: true,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: AppSpacing.lg),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  displayName,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                    height: 1.2,
-                  ),
-                ),
-                if (email.isNotEmpty) ...<Widget>[
-                  const SizedBox(height: 5),
-                  Text(
-                    email,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: Colors.white.withValues(alpha: 0.82),
-                    ),
-                  ),
-                ],
-                if (phone.isNotEmpty) ...<Widget>[
-                  const SizedBox(height: 2),
-                  Text(
-                    phone,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: Colors.white.withValues(alpha: 0.68),
-                    ),
-                  ),
-                ],
-              ],
+          _ProfileAvatar(initials: displayName.substring(0, 1)),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            displayName,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.titleLarge?.copyWith(
+              color: AppColors.navy,
+              fontWeight: FontWeight.w800,
+              height: 1.2,
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ProfileAvatar extends StatelessWidget {
+  const _ProfileAvatar({required this.initials});
+
+  final String initials;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 96,
+      height: 96,
+      padding: const EdgeInsets.all(6),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.primaryMint.withValues(alpha: 0.25),
+      ),
+      child: Container(
+        alignment: Alignment.center,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: AppColors.tealGradient,
+        ),
+        child: Text(
+          initials,
+          style: Theme.of(context).textTheme.headlineMedium
+              ?.copyWith(color: Colors.white, fontWeight: FontWeight.w800),
+        ),
       ),
     );
   }

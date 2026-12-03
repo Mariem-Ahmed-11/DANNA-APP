@@ -27,41 +27,47 @@ class AppShell extends StatelessWidget {
 
     return Scaffold(
       extendBody: true,
-      body: navigationShell,
-      bottomNavigationBar: keyboardOpen
-          ? null
-          : CustomBottomNavigationBar(
-              currentIndex: navigationShell.currentIndex,
-              onTap: _onTap,
-              items: <NavItemData>[
-                NavItemData(
-                  label: l10n.navHome,
-                  icon: Icons.home_outlined,
-                  selectedIcon: Icons.home_rounded,
-                  iconAsset: 'assets/images/danna_logo.png',
-                ),
-                NavItemData(
-                  label: l10n.navExplore,
-                  icon: Icons.search_rounded,
-                  selectedIcon: Icons.search_rounded,
-                ),
-                NavItemData(
-                  label: l10n.navNearby,
-                  icon: Icons.location_searching_rounded,
-                  selectedIcon: Icons.location_on_rounded,
-                ),
-                NavItemData(
-                  label: l10n.navSaved,
-                  icon: Icons.favorite_border_rounded,
-                  selectedIcon: Icons.favorite_rounded,
-                ),
-                NavItemData(
-                  label: l10n.navProfile,
-                  icon: Icons.person_outline_rounded,
-                  selectedIcon: Icons.person_rounded,
-                ),
-              ],
+      body: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          navigationShell,
+          if (!keyboardOpen)
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: CustomBottomNavigationBar(
+                currentIndex: navigationShell.currentIndex,
+                onTap: _onTap,
+                items: <NavItemData>[
+                  NavItemData(
+                    label: l10n.navHome,
+                    icon: Icons.home_outlined,
+                    selectedIcon: Icons.home_rounded,
+                  ),
+                  NavItemData(
+                    label: l10n.navExplore,
+                    icon: Icons.search_rounded,
+                    selectedIcon: Icons.search_rounded,
+                  ),
+                  NavItemData(
+                    label: l10n.navCommunity,
+                    icon: Icons.groups_outlined,
+                    selectedIcon: Icons.groups_rounded,
+                  ),
+                  NavItemData(
+                    label: l10n.navStore,
+                    icon: Icons.shopping_bag_outlined,
+                    selectedIcon: Icons.shopping_bag_rounded,
+                  ),
+                  NavItemData(
+                    label: l10n.navProfile,
+                    icon: Icons.person_outline_rounded,
+                    selectedIcon: Icons.person_rounded,
+                  ),
+                ],
+              ),
             ),
+        ],
+      ),
     );
   }
 }

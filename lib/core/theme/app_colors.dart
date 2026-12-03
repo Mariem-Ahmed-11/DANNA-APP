@@ -7,19 +7,21 @@ import 'package:flutter/material.dart';
 /// calming clinical accent, and soft gold adds a warm human touch.
 abstract final class AppColors {
   static const Color primary = Color(0xFF078B8B);
-  static const Color primaryDeep = Color(0xFF056B6B);
-  static const Color primarySoft = Color(0xFFE1F5F5);
-  static const Color primaryMint = Color(0xFF7EDBDB);
+  static const Color primaryDeep = Color(0xFF056B6D);
+  static const Color primarySoft = Color(0xFFE5F6F3);
+  static const Color primaryMint = Color(0xFF58C7D5);
 
   static const Color navy = Color(0xFF102F50);
-  static const Color navyLight = Color(0xFF1B4A72);
-  static const Color navySoft = Color(0xFFE4EEF8);
+  static const Color navyLight = Color(0xFF294B69);
+  static const Color navySoft = Color(0xFFE7EEF3);
 
   static const Color accent = Color(0xFF58C7D5);
-  static const Color accentSoft = Color(0xFFE7F8FB);
+  static const Color accentSoft = Color(0xFFE8F7F8);
+  static const Color brandBlue = Color(0xFF58C7D5);
+  static const Color aqua = Color(0xFF078B8B);
 
   static const Color gold = Color(0xFFF4C66A);
-  static const Color goldSoft = Color(0xFFFDF4E1);
+  static const Color goldSoft = Color(0xFFFDF3D9);
 
   static const Color success = Color(0xFF1F9D6B);
   static const Color successSoft = Color(0xFFE5F7EF);
@@ -42,15 +44,15 @@ abstract final class AppColors {
   static const Color gray900 = Color(0xFF102F50);
 
   static const Color surface = Colors.white;
-  static const Color surfaceMuted = Color(0xFFF0F7FA);
-  static const Color background = Color(0xFFF5FAFC);
-  static const Color darkSurface = Color(0xFF132E48);
-  static const Color darkBackground = Color(0xFF0A1C2D);
+  static const Color surfaceMuted = Color(0xFFF0F7F7);
+  static const Color background = Color(0xFFF4F9FA);
+  static const Color darkSurface = Color(0xFF18354E);
+  static const Color darkBackground = Color(0xFF0B1E2E);
 
-  static const Color border = Color(0xFFE4EEF4);
+  static const Color border = Color(0xFFE8EEF2);
   static const Color onPrimary = Colors.white;
   static const Color onSurface = navy;
-  static const Color onSurfaceMuted = Color(0xFF61778A);
+  static const Color onSurfaceMuted = Color(0xFF5D7389);
 
   static const Color statusPending = warning;
   static const Color statusInfo = info;
@@ -62,34 +64,34 @@ abstract final class AppColors {
   static const LinearGradient tealGradient = LinearGradient(
     begin: AlignmentDirectional.centerStart,
     end: AlignmentDirectional.centerEnd,
-    colors: <Color>[Color(0xFF078B8B), Color(0xFF43BFCB)],
+    colors: <Color>[primary, primaryMint],
   );
 
   static const LinearGradient deepGradient = LinearGradient(
     begin: AlignmentDirectional.topStart,
     end: AlignmentDirectional.bottomEnd,
-    colors: <Color>[Color(0xFF102F50), Color(0xFF0A6C78), Color(0xFF58C7D5)],
+    colors: <Color>[navy, primary, primaryMint],
   );
 
   static const LinearGradient softHeroGradient = LinearGradient(
     begin: AlignmentDirectional.topStart,
     end: AlignmentDirectional.bottomEnd,
-    colors: <Color>[Color(0xFFF5FAFC), Color(0xFFE2F5F8), Color(0xFFD5EFF4)],
+    colors: <Color>[background, primarySoft, accentSoft],
   );
 
   static const MaterialColor tealSwatch = MaterialColor(
     0xFF078B8B,
     <int, Color>{
-      50: Color(0xFFEAF8F8),
+      50: Color(0xFFF1FAF9),
       100: primarySoft,
-      200: Color(0xFFBEEBEB),
-      300: primaryMint,
-      400: Color(0xFF4FC4C4),
-      500: Color(0xFF1BA3A3),
+      200: Color(0xFFBFE8E4),
+      300: Color(0xFF8BD3CE),
+      400: Color(0xFF55B9B3),
+      500: primary,
       600: primary,
       700: primaryDeep,
-      800: Color(0xFF045454),
-      900: Color(0xFF033F3F),
+      800: Color(0xFF075257),
+      900: navy,
     },
   );
 
@@ -127,10 +129,10 @@ abstract final class AppColors {
     seedColor: primary,
     brightness: Brightness.dark,
     primary: primaryMint,
-    onPrimary: Color(0xFF033F3F),
+    onPrimary: navy,
     primaryContainer: primaryDeep,
     onPrimaryContainer: primarySoft,
-    secondary: Color(0xFF9CC8F0),
+    secondary: primaryMint,
     onSecondary: navy,
     secondaryContainer: navyLight,
     onSecondaryContainer: Colors.white,

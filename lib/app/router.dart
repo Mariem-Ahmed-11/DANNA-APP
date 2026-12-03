@@ -32,6 +32,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'shell.dart';
+import '../features/showcase/presentation/showcase_pages.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = _RouterRefresh();
@@ -54,16 +55,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       }
       if (location == '/onboarding') return '/';
 
-      // Main tabs are public. Only the personal care flows require a session.
+      // Browsing is public. Ask visitors to create an account only when they
+      // enter a booking flow.
       final protected = const <String>[
         '/bookings',
         '/booking',
-        '/messages',
-        '/notifications',
-        '/newborns',
-        '/newborn',
-        '/settings',
-        '/patient-profile',
       ].any((prefix) => location == prefix || location.startsWith('$prefix/'));
 
       if (!auth.authenticated && protected) {
@@ -139,6 +135,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/settings/password',
         builder: (_, _) => const ChangePasswordPage(),
       ),
+      GoRoute(path: '/nearby', builder: (_, _) => const NearbyPage()),
+      GoRoute(path: '/saved', builder: (_, _) => const SavedPage()),
+      GoRoute(path: '/doctors', builder: (_, _) => const DoctorsPage()),
+      GoRoute(
+        path: '/health-library',
+        builder: (_, _) => const HealthLibraryPage(),
+      ),
       GoRoute(path: '/search', redirect: (_, _) => '/explore'),
       GoRoute(path: '/map', redirect: (_, _) => '/nearby'),
       StatefulShellRoute.indexedStack(
@@ -154,12 +157,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/nearby', builder: (_, _) => const NearbyPage()),
+              GoRoute(
+                path: '/community',
+                builder: (_, _) => const CommunityPage(),
+              ),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/saved', builder: (_, _) => const SavedPage()),
+              GoRoute(path: '/store', builder: (_, _) => const StorePage()),
             ],
           ),
           StatefulShellBranch(

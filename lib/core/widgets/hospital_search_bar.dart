@@ -17,6 +17,7 @@ class HospitalSearchBar extends StatelessWidget {
     this.onClear,
     this.autofocus = false,
     this.filterTooltip,
+    this.prominentFilter = false,
   });
 
   final TextEditingController? controller;
@@ -27,6 +28,7 @@ class HospitalSearchBar extends StatelessWidget {
   final VoidCallback? onClear;
   final bool autofocus;
   final String? filterTooltip;
+  final bool prominentFilter;
 
   @override
   Widget build(BuildContext context) {
@@ -82,14 +84,42 @@ class HospitalSearchBar extends StatelessWidget {
             ),
           if (onFilterTap != null) ...<Widget>[
             Container(width: 1, height: 24, color: AppColors.border),
-            IconButton(
-              tooltip: filterTooltip,
-              onPressed: onFilterTap,
-              icon: const Icon(Icons.tune_rounded, size: 21),
-              color: AppColors.primary,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            ),
+            if (prominentFilter)
+              Padding(
+                padding: const EdgeInsets.all(6),
+                child: Tooltip(
+                  message: filterTooltip ?? '',
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      onTap: onFilterTap,
+                      borderRadius: BorderRadius.circular(16),
+                      child: Ink(
+                        width: 42,
+                        height: 42,
+                        decoration: BoxDecoration(
+                          gradient: AppColors.tealGradient,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: const Icon(
+                          Icons.tune_rounded,
+                          size: 21,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            else
+              IconButton(
+                tooltip: filterTooltip,
+                onPressed: onFilterTap,
+                icon: const Icon(Icons.tune_rounded, size: 21),
+                color: AppColors.primary,
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+              ),
           ] else
             const SizedBox(width: AppSpacing.md),
         ],

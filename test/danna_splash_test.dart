@@ -20,7 +20,7 @@ void main() {
       Colors.white,
     );
 
-    await tester.pump(const Duration(milliseconds: 1100));
+    await tester.pump(const Duration(milliseconds: 1500));
     expect(tester.takeException(), isNull);
   });
 }

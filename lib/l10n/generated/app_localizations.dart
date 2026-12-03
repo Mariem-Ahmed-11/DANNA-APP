@@ -395,38 +395,44 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingTitle1.
   ///
   /// In en, this message translates to:
-  /// **'Care when it matters most'**
+  /// **'Find the Right Nursery'**
   String get onboardingTitle1;
 
   /// No description provided for @onboardingBody1.
   ///
   /// In en, this message translates to:
-  /// **'Find neonatal intensive care beds and request a booking in minutes.'**
+  /// **'See nearby hospitals and nurseries on the map, with equipment, prices, and the latest availability update.'**
   String get onboardingBody1;
 
   /// No description provided for @onboardingTitle2.
   ///
   /// In en, this message translates to:
-  /// **'Compare with confidence'**
+  /// **'Trusted Doctors and Services'**
   String get onboardingTitle2;
 
   /// No description provided for @onboardingBody2.
   ///
   /// In en, this message translates to:
-  /// **'Review hospital-reported capacity, services and costs before you request.'**
+  /// **'Learn about doctors and specialties, and easily send a booking or contact request.'**
   String get onboardingBody2;
 
   /// No description provided for @onboardingTitle3.
   ///
   /// In en, this message translates to:
-  /// **'Stay updated'**
+  /// **'Community and Education'**
   String get onboardingTitle3;
 
   /// No description provided for @onboardingBody3.
   ///
   /// In en, this message translates to:
-  /// **'Track your requests and messages from one place.'**
+  /// **'Share your experience with other parents and read medical content reviewed by specialists.'**
   String get onboardingBody3;
+
+  /// No description provided for @onboardingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinue;
 
   /// No description provided for @getStarted.
   ///
@@ -455,7 +461,7 @@ abstract class AppLocalizations {
   /// No description provided for @authSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to manage your care requests'**
+  /// **'Sign in to continue with Danna'**
   String get authSubtitle;
 
   /// No description provided for @loginTitle.
@@ -614,6 +620,18 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get navProfile;
 
+  /// No description provided for @navCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get navCommunity;
+
+  /// No description provided for @navStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get navStore;
+
   /// No description provided for @navMap.
   ///
   /// In en, this message translates to:
@@ -641,7 +659,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeSearchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search hospitals or cities'**
+  /// **'Search a hospital or nursery'**
   String get homeSearchHint;
 
   /// No description provided for @homeAvailableOnly.
@@ -719,7 +737,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeAllHospitals.
   ///
   /// In en, this message translates to:
-  /// **'All hospitals'**
+  /// **'Nearby hospitals'**
   String get homeAllHospitals;
 
   /// No description provided for @homeSeeAll.
@@ -731,7 +749,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeFindNearMe.
   ///
   /// In en, this message translates to:
-  /// **'Find hospitals near me'**
+  /// **'Set my location'**
   String get homeFindNearMe;
 
   /// No description provided for @homeNoHospitalsBody.
@@ -739,6 +757,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pull to refresh or check your connection.'**
   String get homeNoHospitalsBody;
+
+  /// No description provided for @homeQuickAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick access'**
+  String get homeQuickAccess;
+
+  /// No description provided for @homeHospitalsNurseries.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospitals'**
+  String get homeHospitalsNurseries;
+
+  /// No description provided for @homeDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors'**
+  String get homeDoctors;
+
+  /// No description provided for @homeFeaturedDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured doctors'**
+  String get homeFeaturedDoctors;
+
+  /// No description provided for @homeStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get homeStore;
+
+  /// No description provided for @homeHealthLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get homeHealthLibrary;
+
+  /// No description provided for @homeCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get homeCommunity;
+
+  /// No description provided for @homeGoodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGoodMorning;
+
+  /// No description provided for @homeLocationHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'To show hospitals closest to you'**
+  String get homeLocationHelp;
+
+  /// No description provided for @homeLocationPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your location'**
+  String get homeLocationPrompt;
+
+  /// No description provided for @homeLocationSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Location selected'**
+  String get homeLocationSelected;
+
+  /// No description provided for @homeLocationSelectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location is used only to calculate distance.'**
+  String get homeLocationSelectedBody;
+
+  /// No description provided for @homeLocationMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get homeLocationMap;
+
+  /// No description provided for @homeHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The right nursery for your baby, sooner'**
+  String get homeHeroTitle;
+
+  /// No description provided for @homeReportedData.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported information and latest visible update'**
+  String get homeReportedData;
+
+  /// No description provided for @homeDailyTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily tip'**
+  String get homeDailyTip;
+
+  /// No description provided for @homeDailyTipBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Early breastfeeding supports a newborn\'s immune system. Always consult your doctor.'**
+  String get homeDailyTipBody;
+
+  /// No description provided for @homePhotoDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrative design data only'**
+  String get homePhotoDisclaimer;
 
   /// No description provided for @searchTitle.
   ///

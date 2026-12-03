@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/network/api_failure.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_fields.dart';
@@ -172,28 +173,26 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Align(
-                      alignment: rtl
-                          ? Alignment.centerRight
-                          : Alignment.centerLeft,
-                      child: IconActionButton(
-                        icon: Icons.language_rounded,
-                        tooltip: l10n.language,
-                        onPressed: () =>
-                            ref.read(localeProvider.notifier).toggle(),
+                    Center(
+                      child: SizedBox(
+                        width: 120,
+                        height: 120,
+                        child: Image.asset(
+                          'assets/images/danna_logo.png',
+                          fit: BoxFit.contain,
+                          semanticLabel: l10n.appName,
+                        ),
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.md),
-                    Icon(
-                      Icons.health_and_safety_outlined,
-                      size: 56,
-                      color: theme.colorScheme.primary,
-                    ),
-                    const SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: AppSpacing.xs),
                     Text(
-                      _registering ? l10n.registerTitle : l10n.loginTitle,
+                      _registering ? l10n.registerTitle : l10n.authWelcome,
                       textAlign: TextAlign.center,
-                      style: theme.textTheme.displaySmall,
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                        color: AppColors.navy,
+                        fontSize: 28,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
@@ -204,17 +203,11 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xl),
-                    _SegmentedControl(
-                      labels: <String>[l10n.loginTitle, l10n.registerTitle],
-                      selectedIndex: _registering ? 1 : 0,
-                      onChanged: (index) => _switchTab(index == 1),
-                    ),
-                    const SizedBox(height: AppSpacing.xl),
+                    const SizedBox(height: AppSpacing.sm),
                     if (_registering) ...[
                       AppTextField(
                         label: l10n.fullName,
                         controller: _nameController,
-                        prefixIcon: Icons.person_outline_rounded,
                         capitalization: TextCapitalization.words,
                         validator: (value) => _validateName(value, l10n),
                         enabled: !busy,
@@ -226,7 +219,6 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                       label: l10n.email,
                       controller: _emailController,
                       hint: l10n.emailHint,
-                      prefixIcon: Icons.email_outlined,
                       keyboardType: TextInputType.emailAddress,
                       validator: (value) => _validateEmail(value, l10n),
                       enabled: !busy,
@@ -237,7 +229,6 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                       AppTextField(
                         label: l10n.phone,
                         controller: _phoneController,
-                        prefixIcon: Icons.phone_outlined,
                         keyboardType: TextInputType.phone,
                         validator: (value) => _validatePhone(value, l10n),
                         enabled: !busy,
@@ -248,20 +239,19 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                     AppTextField(
                       label: l10n.password,
                       controller: _passwordController,
-                      prefixIcon: Icons.lock_outline_rounded,
                       obscureText: true,
                       validator: (value) => _validatePassword(value, l10n),
                       enabled: !busy,
                     ),
                     _fieldError('password'),
                     const SizedBox(height: AppSpacing.xs),
-                    Text(l10n.passwordMin, style: theme.textTheme.bodySmall),
+                    if (_registering)
+                      Text(l10n.passwordMin, style: theme.textTheme.bodySmall),
                     if (_registering) ...[
                       const SizedBox(height: AppSpacing.md),
                       AppTextField(
                         label: l10n.confirmPassword,
                         controller: _confirmController,
-                        prefixIcon: Icons.lock_reset_outlined,
                         obscureText: true,
                         validator: (value) => _validateConfirm(value, l10n),
                         enabled: !busy,
@@ -383,64 +373,6 @@ class _AuthPageState extends ConsumerState<AuthPage> {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _SegmentedControl extends StatelessWidget {
-  const _SegmentedControl({
-    required this.labels,
-    required this.selectedIndex,
-    required this.onChanged,
-  });
-
-  final List<String> labels;
-  final int selectedIndex;
-  final void Function(int index) onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final labelStyle =
-        theme.textTheme.labelLarge ??
-        const TextStyle(fontSize: 14, fontWeight: FontWeight.w600);
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.xs),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-      ),
-      child: Row(
-        children: List<Widget>.generate(labels.length, (index) {
-          final selected = index == selectedIndex;
-          return Expanded(
-            child: SizedBox(
-              height: 48,
-              child: Material(
-                color: selected
-                    ? theme.colorScheme.primary
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-                child: InkWell(
-                  onTap: () => onChanged(index),
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-                  child: Center(
-                    child: AnimatedDefaultTextStyle(
-                      duration: const Duration(milliseconds: 200),
-                      style: labelStyle.copyWith(
-                        color: selected
-                            ? theme.colorScheme.onPrimary
-                            : theme.colorScheme.onSurfaceVariant,
-                      ),
-                      child: Text(labels[index]),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          );
-        }),
       ),
     );
   }

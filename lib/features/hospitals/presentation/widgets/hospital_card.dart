@@ -30,7 +30,7 @@ class HospitalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final imageSize = compact ? 78.0 : 92.0;
+    final imageSize = compact ? 84.0 : 108.0;
     final location = hospital.locationLabel;
 
     return Semantics(
@@ -43,18 +43,18 @@ class HospitalCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-          border: Border.all(color: AppColors.border),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+          border: Border.all(color: AppColors.border.withValues(alpha: 0.8)),
           boxShadow: AppDecorations.cardShadow,
         ),
         child: Material(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
             child: Padding(
-              padding: EdgeInsets.all(compact ? AppSpacing.md : 14),
+              padding: EdgeInsets.all(compact ? AppSpacing.md : AppSpacing.lg),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -75,8 +75,8 @@ class HospitalCard extends StatelessWidget {
                           style: theme.textTheme.titleMedium?.copyWith(
                             color: AppColors.navy,
                             fontWeight: FontWeight.w700,
-                            height: 1.25,
-                            fontSize: compact ? 15 : 16,
+                            height: 1.3,
+                            fontSize: compact ? 15 : 17,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -168,26 +168,34 @@ class _Rating extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final countValue = count ?? 0;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        const Icon(Icons.star_rounded, size: 15, color: AppColors.gold),
-        const SizedBox(width: 2),
-        Flexible(
-          child: Text(
-            countValue > 0
-                ? '${rating.toStringAsFixed(1)} ($countValue)'
-                : rating.toStringAsFixed(1),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: AppColors.navy,
-              fontWeight: FontWeight.w700,
-              fontSize: 10.5,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.goldSoft,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+        border: Border.all(color: AppColors.gold.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          const Icon(Icons.star_rounded, size: 14, color: AppColors.gold),
+          const SizedBox(width: 3),
+          Flexible(
+            child: Text(
+              countValue > 0
+                  ? '${rating.toStringAsFixed(1)} ($countValue)'
+                  : rating.toStringAsFixed(1),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: AppColors.navy,
+                fontWeight: FontWeight.w700,
+                fontSize: 11,
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

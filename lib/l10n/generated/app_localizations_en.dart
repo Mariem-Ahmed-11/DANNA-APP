@@ -158,25 +158,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionExpired => 'Your session expired. Please sign in again.';
 
   @override
-  String get onboardingTitle1 => 'Care when it matters most';
+  String get onboardingTitle1 => 'Find the Right Nursery';
 
   @override
   String get onboardingBody1 =>
-      'Find neonatal intensive care beds and request a booking in minutes.';
+      'See nearby hospitals and nurseries on the map, with equipment, prices, and the latest availability update.';
 
   @override
-  String get onboardingTitle2 => 'Compare with confidence';
+  String get onboardingTitle2 => 'Trusted Doctors and Services';
 
   @override
   String get onboardingBody2 =>
-      'Review hospital-reported capacity, services and costs before you request.';
+      'Learn about doctors and specialties, and easily send a booking or contact request.';
 
   @override
-  String get onboardingTitle3 => 'Stay updated';
+  String get onboardingTitle3 => 'Community and Education';
 
   @override
   String get onboardingBody3 =>
-      'Track your requests and messages from one place.';
+      'Share your experience with other parents and read medical content reviewed by specialists.';
+
+  @override
+  String get onboardingContinue => 'Continue';
 
   @override
   String get getStarted => 'Get started';
@@ -192,7 +195,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authWelcome => 'Welcome back';
 
   @override
-  String get authSubtitle => 'Sign in to manage your care requests';
+  String get authSubtitle => 'Sign in to continue with Danna';
 
   @override
   String get loginTitle => 'Sign in';
@@ -274,6 +277,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navProfile => 'Profile';
 
   @override
+  String get navCommunity => 'Community';
+
+  @override
+  String get navStore => 'Store';
+
+  @override
   String get navMap => 'Map';
 
   @override
@@ -288,7 +297,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSubtitle => 'Find the right neonatal care for your baby';
 
   @override
-  String get homeSearchHint => 'Search hospitals or cities';
+  String get homeSearchHint => 'Search a hospital or nursery';
 
   @override
   String get homeAvailableOnly => 'Available now';
@@ -334,16 +343,73 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homePhotoAlt => 'A real neonatal care photo';
 
   @override
-  String get homeAllHospitals => 'All hospitals';
+  String get homeAllHospitals => 'Nearby hospitals';
 
   @override
   String get homeSeeAll => 'See all';
 
   @override
-  String get homeFindNearMe => 'Find hospitals near me';
+  String get homeFindNearMe => 'Set my location';
 
   @override
   String get homeNoHospitalsBody => 'Pull to refresh or check your connection.';
+
+  @override
+  String get homeQuickAccess => 'Quick access';
+
+  @override
+  String get homeHospitalsNurseries => 'Hospitals';
+
+  @override
+  String get homeDoctors => 'Doctors';
+
+  @override
+  String get homeFeaturedDoctors => 'Featured doctors';
+
+  @override
+  String get homeStore => 'Store';
+
+  @override
+  String get homeHealthLibrary => 'Library';
+
+  @override
+  String get homeCommunity => 'Community';
+
+  @override
+  String get homeGoodMorning => 'Good morning';
+
+  @override
+  String get homeLocationHelp => 'To show hospitals closest to you';
+
+  @override
+  String get homeLocationPrompt => 'Set your location';
+
+  @override
+  String get homeLocationSelected => 'Location selected';
+
+  @override
+  String get homeLocationSelectedBody =>
+      'Your location is used only to calculate distance.';
+
+  @override
+  String get homeLocationMap => 'Map';
+
+  @override
+  String get homeHeroTitle => 'The right nursery for your baby, sooner';
+
+  @override
+  String get homeReportedData =>
+      'Reported information and latest visible update';
+
+  @override
+  String get homeDailyTip => 'Daily tip';
+
+  @override
+  String get homeDailyTipBody =>
+      'Early breastfeeding supports a newborn\'s immune system. Always consult your doctor.';
+
+  @override
+  String get homePhotoDisclaimer => 'Illustrative design data only';
 
   @override
   String get searchTitle => 'Search hospitals';

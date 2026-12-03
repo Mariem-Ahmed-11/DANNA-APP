@@ -1,9 +1,12 @@
+import 'dart:ui';
+
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_decorations.dart';
+import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
-import 'glass_container.dart';
 
 class NavItemData {
   const NavItemData({
@@ -19,7 +22,6 @@ class NavItemData {
   final String? iconAsset;
 }
 
-/// Floating, iOS-inspired glass navigation used on every main tab.
 class CustomBottomNavigationBar extends StatelessWidget {
   const CustomBottomNavigationBar({
     super.key,
@@ -34,36 +36,57 @@ class CustomBottomNavigationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    if (items.isEmpty) return const SizedBox.shrink();
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final duration = AppMotion.effective(context, AppMotion.standard);
 
     return SafeArea(
       top: false,
-      minimum: const EdgeInsets.only(bottom: 8),
+      minimum: const EdgeInsets.only(bottom: AppSpacing.navigationBottomGap),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-        child: GlassContainer(
-          radius: 30,
-          blur: 18,
-          color: isDark
-              ? AppColors.darkSurface.withValues(alpha: 0.84)
-              : Colors.white.withValues(alpha: 0.9),
-          borderColor: isDark
-              ? Colors.white.withValues(alpha: 0.2)
-              : Colors.white.withValues(alpha: 0.96),
-          child: SizedBox(
-            height: 72,
-            child: Row(
-              children: <Widget>[
-                for (var index = 0; index < items.length; index++)
-                  Expanded(
-                    child: _NavItem(
-                      data: items[index],
-                      selected: index == currentIndex,
-                      onTap: () => onTap(index),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: AppSpacing.navigationMaxWidth,
+            ),
+            child: SizedBox(
+              height: AppSpacing.navigationBarHeight,
+              width: double.infinity,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(26),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(
+                    sigmaX: reduceMotion ? 0 : 22,
+                    sigmaY: reduceMotion ? 0 : 22,
+                  ),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.5),
+                      borderRadius: BorderRadius.circular(26),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.85),
+                      ),
+                      boxShadow: AppDecorations.floatingShadow,
+                    ),
+                    padding: const EdgeInsets.all(6),
+                    child: Row(
+                      children: <Widget>[
+                        for (var index = 0; index < items.length; index++)
+                          Expanded(
+                            child: _NavItem(
+                              data: items[index],
+                              selected: index == currentIndex,
+                              duration: duration,
+                              onTap: () => onTap(index),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-              ],
+                ),
+              ),
             ),
           ),
         ),
@@ -76,96 +99,99 @@ class _NavItem extends StatelessWidget {
   const _NavItem({
     required this.data,
     required this.selected,
+    required this.duration,
     required this.onTap,
   });
 
   final NavItemData data;
   final bool selected;
+  final Duration duration;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final reduceMotion =
-        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    final duration = Duration(milliseconds: reduceMotion ? 0 : 220);
+    final iconColor = selected
+        ? AppColors.primary
+        : AppColors.navy.withValues(alpha: 0.62);
+    final labelColor = selected
+        ? AppColors.primary
+        : AppColors.navy.withValues(alpha: 0.68);
 
     return Semantics(
       selected: selected,
       button: true,
       label: data.label,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            AnimatedContainer(
-              duration: duration,
-              curve: Curves.easeOutCubic,
-              width: 46,
-              height: 34,
-              decoration: BoxDecoration(
-                color: selected
-                    ? theme.colorScheme.primary.withValues(alpha: 0.1)
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-                border: selected
-                    ? Border.all(
-                        color: theme.colorScheme.primary.withValues(
-                          alpha: 0.12,
-                        ),
-                      )
-                    : null,
-              ),
-              child: AnimatedSwitcher(
-                duration: duration,
-                child: data.iconAsset == null
-                    ? Icon(
-                        selected ? data.selectedIcon : data.icon,
-                        key: ValueKey<bool>(selected),
-                        size: selected ? 23 : 21,
-                        color: selected
-                            ? theme.colorScheme.primary
-                            : (isDark ? Colors.white : AppColors.navy)
-                                  .withValues(alpha: 0.68),
-                      )
-                    : Image.asset(
-                        data.iconAsset!,
-                        key: ValueKey<String>(data.iconAsset!),
-                        width: 25,
-                        height: 25,
-                        fit: BoxFit.contain,
-                      ),
-              ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(20),
+          child: AnimatedContainer(
+            duration: duration,
+            curve: Curves.easeOutCubic,
+            decoration: BoxDecoration(
+              color: selected
+                  ? AppColors.primary.withValues(alpha: 0.12)
+                  : Colors.transparent,
+              borderRadius: BorderRadius.circular(20),
             ),
-            const SizedBox(height: 3),
-            SizedBox(
-              height: 14,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: AnimatedDefaultTextStyle(
-                  duration: duration,
-                  style:
-                      (theme.textTheme.labelSmall ??
-                              const TextStyle(fontSize: 11))
-                          .copyWith(
-                            color: selected
-                                ? theme.colorScheme.primary
-                                : (isDark ? Colors.white : AppColors.navy)
-                                      .withValues(alpha: 0.68),
-                            fontWeight: selected
-                                ? FontWeight.w700
-                                : FontWeight.w600,
-                            fontSize: 10.5,
-                            height: 1,
+            padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 3),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                SizedBox(
+                  height: 24,
+                  child: AnimatedSwitcher(
+                    duration: duration,
+                    switchInCurve: Curves.easeOutBack,
+                    switchOutCurve: Curves.easeIn,
+                    child: data.iconAsset == null
+                        ? Icon(
+                            selected ? data.selectedIcon : data.icon,
+                            key: ValueKey<bool>(selected),
+                            size: 22,
+                            color: iconColor,
+                          )
+                        : Image.asset(
+                            data.iconAsset!,
+                            key: ValueKey<String>(data.iconAsset!),
+                            width: 23,
+                            height: 23,
+                            fit: BoxFit.contain,
                           ),
-                  child: Text(data.label, maxLines: 1),
+                  ),
                 ),
-              ),
+                const SizedBox(height: 3),
+                SizedBox(
+                  height: 16,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: AnimatedDefaultTextStyle(
+                      duration: duration,
+                      style:
+                          (theme.textTheme.labelSmall ??
+                                  const TextStyle(fontSize: 10.5))
+                              .copyWith(
+                                color: labelColor,
+                                fontWeight: selected
+                                    ? FontWeight.w700
+                                    : FontWeight.w600,
+                                fontSize: 10.5,
+                                height: 1,
+                                letterSpacing:
+                                    Directionality.of(context) ==
+                                        TextDirection.rtl
+                                    ? 0
+                                    : null,
+                              ),
+                      child: Text(data.label, maxLines: 1),
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

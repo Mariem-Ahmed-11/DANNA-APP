@@ -309,17 +309,20 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                       ],
                     ),
                   ),
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: AppColors.primarySoft,
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                  IconButton(
+                    tooltip: l10n.nearbyTitle,
+                    onPressed: () => context.push('/nearby'),
+                    style: IconButton.styleFrom(
+                      fixedSize: const Size(44, 44),
+                      backgroundColor: AppColors.primarySoft,
+                      foregroundColor: AppColors.primary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radiusMd,
+                        ),
+                      ),
                     ),
-                    child: const Icon(
-                      Icons.travel_explore_rounded,
-                      color: AppColors.primary,
-                    ),
+                    icon: const Icon(Icons.travel_explore_rounded),
                   ),
                 ],
               ),
@@ -527,11 +530,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
 
   Widget _loadingResults() {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(
+      padding: EdgeInsets.fromLTRB(
         AppSpacing.lg,
         AppSpacing.sm,
         AppSpacing.lg,
-        AppSpacing.floatingNavSpace,
+        AppSpacing.floatingNavSpace(context),
       ),
       children: const <Widget>[HospitalListSkeleton(itemCount: 4)],
     );
@@ -596,11 +599,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       physics: const AlwaysScrollableScrollPhysics(
         parent: BouncingScrollPhysics(),
       ),
-      padding: const EdgeInsets.fromLTRB(
+      padding: EdgeInsets.fromLTRB(
         AppSpacing.lg,
         0,
         AppSpacing.lg,
-        AppSpacing.floatingNavSpace,
+        AppSpacing.floatingNavSpace(context),
       ),
       itemCount: items.length + 1,
       separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),

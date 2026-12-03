@@ -1,6 +1,8 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../theme/app_colors.dart';
+import '../theme/app_decorations.dart';
 import '../theme/app_spacing.dart';
 
 class PrimaryButton extends StatelessWidget {
@@ -12,6 +14,9 @@ class PrimaryButton extends StatelessWidget {
     this.icon,
     this.width,
     this.margin,
+    this.gradient = true,
+    this.backgroundColor,
+    this.foregroundColor,
   });
 
   final String label;
@@ -20,41 +25,66 @@ class PrimaryButton extends StatelessWidget {
   final IconData? icon;
   final double? width;
   final EdgeInsets? margin;
+  final bool gradient;
+  final Color? backgroundColor;
+  final Color? foregroundColor;
 
   @override
   Widget build(BuildContext context) {
-    final foreground = Theme.of(context).colorScheme.onPrimary;
-    Widget button = FilledButton(
-      onPressed: loading ? null : onPressed,
-      style: FilledButton.styleFrom(
-        minimumSize: const Size(0, 48),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+    final theme = Theme.of(context);
+    final foreground = foregroundColor ?? theme.colorScheme.onPrimary;
+    final enabled = !loading && onPressed != null;
+    Widget button = DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: gradient && enabled ? AppColors.tealGradient : null,
+        color: gradient && enabled
+            ? null
+            : backgroundColor ??
+                  (enabled
+                      ? theme.colorScheme.primary
+                      : theme.colorScheme.onSurface.withValues(alpha: 0.12)),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+        boxShadow: enabled ? AppDecorations.softShadow : null,
       ),
-      child: loading
-          ? SizedBox(
-              height: 20,
-              width: 20,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: foreground,
+      child: FilledButton(
+        onPressed: loading ? null : onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: Colors.transparent,
+          disabledBackgroundColor: Colors.transparent,
+          foregroundColor: foreground,
+          disabledForegroundColor: foreground.withValues(alpha: 0.62),
+          elevation: 0,
+          shadowColor: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
+          minimumSize: const Size(0, 48),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+        ),
+        child: loading
+            ? SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: foreground,
+                ),
+              )
+            : icon == null
+            ? Text(label)
+            : IconTheme(
+                data: IconThemeData(size: 18, color: foreground),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(icon),
+                    const SizedBox(width: AppSpacing.sm),
+                    Text(label),
+                  ],
+                ),
               ),
-            )
-          : icon == null
-          ? Text(label)
-          : IconTheme(
-              data: IconThemeData(size: 18, color: foreground),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(icon),
-                  const SizedBox(width: AppSpacing.sm),
-                  Text(label),
-                ],
-              ),
-            ),
+      ),
     );
     if (width != null) {
       button = SizedBox(width: width, child: button);

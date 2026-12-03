@@ -158,27 +158,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sessionExpired => 'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.';
 
   @override
-  String get onboardingTitle1 => 'رعاية في أهم الأوقات';
+  String get onboardingTitle1 => 'لاقي الحضّانة المناسبة';
 
   @override
   String get onboardingBody1 =>
-      'ابحث عن أسرّة العناية المركزة لحديثي الولادة واطلب حجزاً خلال دقائق.';
+      'شوفي المستشفيات والحضّانات القريبة منك على الخريطة، مع التجهيزات والأسعار وآخر تحديث للتوافر.';
 
   @override
-  String get onboardingTitle2 => 'قارن بثقة';
+  String get onboardingTitle2 => 'أطباء وخدمات موثوقة';
 
   @override
   String get onboardingBody2 =>
-      'راجع السعة والخدمات والتكاليف التي تعلن عنها المستشفيات قبل تقديم الطلب.';
+      'اتعرفي على الأطباء والتخصصات، وابعتي طلب حجز أو تواصل بسهولة.';
 
   @override
-  String get onboardingTitle3 => 'ابقَ على اطلاع';
+  String get onboardingTitle3 => 'مجتمع ومحتوى توعوي';
 
   @override
-  String get onboardingBody3 => 'تابع طلباتك ورسائلك من مكان واحد.';
+  String get onboardingBody3 =>
+      'شاركي تجربتك مع أولياء أمور تانيين واقري محتوى طبي مراجَع من مختصين.';
 
   @override
-  String get getStarted => 'البدء';
+  String get onboardingContinue => 'متابعة';
+
+  @override
+  String get getStarted => 'ابدئي الآن';
 
   @override
   String get skip => 'تخطي';
@@ -188,10 +192,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تُعلن المستشفيات عن التوافر، ولا يُعدّ حجزاً مؤكداً.';
 
   @override
-  String get authWelcome => 'مرحباً بعودتك';
+  String get authWelcome => 'أهلاً بيكي';
 
   @override
-  String get authSubtitle => 'سجّل الدخول لإدارة طلبات الرعاية';
+  String get authSubtitle => 'سجّلي دخولك علشان تكملي مع ضُنى';
 
   @override
   String get loginTitle => 'تسجيل الدخول';
@@ -274,6 +278,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navProfile => 'الملف الشخصي';
 
   @override
+  String get navCommunity => 'المجتمع';
+
+  @override
+  String get navStore => 'المتجر';
+
+  @override
   String get navMap => 'الخريطة';
 
   @override
@@ -281,14 +291,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String homeGreeting(String name) {
-    return 'مرحباً، $name';
+    return 'أهلاً $name';
   }
 
   @override
   String get homeSubtitle => 'ابحث عن الرعاية المناسبة لطفلك حديث الولادة';
 
   @override
-  String get homeSearchHint => 'ابحث عن مستشفيات أو مدن';
+  String get homeSearchHint => 'ابحثي عن مستشفى أو حضّانة';
 
   @override
   String get homeAvailableOnly => 'المتاح الآن';
@@ -333,16 +343,71 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homePhotoAlt => 'صورة حقيقية لرعاية حديثي الولادة';
 
   @override
-  String get homeAllHospitals => 'كل المستشفيات';
+  String get homeAllHospitals => 'مستشفيات قريبة';
 
   @override
   String get homeSeeAll => 'عرض الكل';
 
   @override
-  String get homeFindNearMe => 'ابحث عن مستشفيات قريبة مني';
+  String get homeFindNearMe => 'تحديد موقعي';
 
   @override
   String get homeNoHospitalsBody => 'اسحب للتحديث أو تحقق من اتصالك.';
+
+  @override
+  String get homeQuickAccess => 'الوصول السريع';
+
+  @override
+  String get homeHospitalsNurseries => 'مستشفيات';
+
+  @override
+  String get homeDoctors => 'الأطباء';
+
+  @override
+  String get homeFeaturedDoctors => 'أطباء مميزون';
+
+  @override
+  String get homeStore => 'المتجر';
+
+  @override
+  String get homeHealthLibrary => 'المكتبة';
+
+  @override
+  String get homeCommunity => 'المجتمع';
+
+  @override
+  String get homeGoodMorning => 'صباح الخير';
+
+  @override
+  String get homeLocationHelp => 'علشان نعرض أقرب المستشفيات ليكي';
+
+  @override
+  String get homeLocationPrompt => 'حدّدي موقعك';
+
+  @override
+  String get homeLocationSelected => 'تم تحديد موقعك';
+
+  @override
+  String get homeLocationSelectedBody => 'سيُستخدم موقعك لحساب المسافة فقط.';
+
+  @override
+  String get homeLocationMap => 'الخريطة';
+
+  @override
+  String get homeHeroTitle => 'حضّانة مناسبة لطفلك، في أسرع وقت';
+
+  @override
+  String get homeReportedData => 'بيانات مُبلَّغ عنها وآخر تحديث ظاهر';
+
+  @override
+  String get homeDailyTip => 'نصيحة اليوم';
+
+  @override
+  String get homeDailyTipBody =>
+      'الرضاعة الطبيعية المبكرة تدعم مناعة المولود. استشيري طبيبك دائمًا.';
+
+  @override
+  String get homePhotoDisclaimer => 'بيانات عرض تصميمية فقط وليست حقيقية';
 
   @override
   String get searchTitle => 'البحث عن مستشفيات';

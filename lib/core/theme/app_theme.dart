@@ -56,7 +56,7 @@ abstract final class AppTheme {
         titleTextStyle: textTheme.titleLarge?.copyWith(
           fontSize: 20,
           fontWeight: FontWeight.w700,
-          letterSpacing: -0.2,
+          letterSpacing: locale.languageCode == 'ar' ? 0 : -0.2,
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -257,47 +257,47 @@ abstract final class AppTheme {
     final arabic = locale.languageCode == 'ar';
 
     return base.copyWith(
-      displayLarge: const TextStyle(
+      displayLarge: TextStyle(
         fontSize: 40,
         fontWeight: FontWeight.w800,
         height: 1.08,
-        letterSpacing: -1.2,
+        letterSpacing: arabic ? 0 : -1.2,
       ),
-      displayMedium: const TextStyle(
+      displayMedium: TextStyle(
         fontSize: 34,
         fontWeight: FontWeight.w800,
         height: 1.12,
-        letterSpacing: -0.8,
+        letterSpacing: arabic ? 0 : -0.8,
       ),
-      displaySmall: const TextStyle(
+      displaySmall: TextStyle(
         fontSize: 30,
         fontWeight: FontWeight.w800,
         height: 1.15,
-        letterSpacing: -0.6,
+        letterSpacing: arabic ? 0 : -0.6,
       ),
-      headlineMedium: const TextStyle(
+      headlineMedium: TextStyle(
         fontSize: 26,
         fontWeight: FontWeight.w700,
-        height: 1.2,
-        letterSpacing: -0.4,
+        height: arabic ? 1.35 : 1.2,
+        letterSpacing: arabic ? 0 : -0.4,
       ),
-      headlineSmall: const TextStyle(
+      headlineSmall: TextStyle(
         fontSize: 22,
         fontWeight: FontWeight.w700,
-        height: 1.25,
-        letterSpacing: -0.3,
+        height: arabic ? 1.4 : 1.25,
+        letterSpacing: arabic ? 0 : -0.3,
       ),
-      titleLarge: const TextStyle(
+      titleLarge: TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.w700,
-        height: 1.3,
-        letterSpacing: -0.2,
+        height: arabic ? 1.45 : 1.3,
+        letterSpacing: arabic ? 0 : -0.2,
       ),
-      titleMedium: const TextStyle(
+      titleMedium: TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.w700,
-        height: 1.35,
-        letterSpacing: -0.1,
+        height: arabic ? 1.5 : 1.35,
+        letterSpacing: arabic ? 0 : -0.1,
       ),
       titleSmall: const TextStyle(
         fontSize: 14,
@@ -319,21 +319,21 @@ abstract final class AppTheme {
         height: arabic ? 1.6 : 1.45,
         color: colorScheme.onSurfaceVariant,
       ),
-      labelLarge: const TextStyle(
+      labelLarge: TextStyle(
         fontSize: 14.5,
         fontWeight: FontWeight.w700,
         height: 1.3,
-        letterSpacing: 0.1,
+        letterSpacing: arabic ? 0 : 0.1,
       ),
-      labelMedium: const TextStyle(
+      labelMedium: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w600,
-        letterSpacing: 0.1,
+        letterSpacing: arabic ? 0 : 0.1,
       ),
-      labelSmall: const TextStyle(
+      labelSmall: TextStyle(
         fontSize: 11,
         fontWeight: FontWeight.w600,
-        letterSpacing: 0.15,
+        letterSpacing: arabic ? 0 : 0.15,
       ),
     );
   }

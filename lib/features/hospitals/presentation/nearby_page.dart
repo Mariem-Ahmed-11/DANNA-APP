@@ -1045,8 +1045,8 @@ class _NearbyPanel extends StatelessWidget {
                 }, childCount: hospitals.length),
               ),
             ),
-          const SliverToBoxAdapter(
-            child: SizedBox(height: AppSpacing.floatingNavSpace),
+          SliverToBoxAdapter(
+            child: SizedBox(height: AppSpacing.floatingNavSpace(context)),
           ),
         ],
       ),

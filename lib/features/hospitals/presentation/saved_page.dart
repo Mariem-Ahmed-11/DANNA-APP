@@ -167,11 +167,11 @@ class _SavedPageState extends ConsumerState<SavedPage> {
                         physics: const AlwaysScrollableScrollPhysics(
                           parent: BouncingScrollPhysics(),
                         ),
-                        padding: const EdgeInsets.fromLTRB(
+                        padding: EdgeInsets.fromLTRB(
                           AppSpacing.lg,
                           AppSpacing.xs,
                           AppSpacing.lg,
-                          AppSpacing.floatingNavSpace,
+                          AppSpacing.floatingNavSpace(context),
                         ),
                         itemCount: hospitals.length,
                         separatorBuilder: (_, _) =>
