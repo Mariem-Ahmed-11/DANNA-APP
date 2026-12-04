@@ -38,6 +38,9 @@ class AvailabilityBadge extends StatelessWidget {
         l10n.availabilityUnknown,
       ),
     };
+    final displayLabel = status == HospitalAvailability.unknown
+        ? label
+        : '$label ${l10n.availabilityReportedSuffix}';
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -63,7 +66,7 @@ class AvailabilityBadge extends StatelessWidget {
           const SizedBox(width: 6),
           Flexible(
             child: Text(
-              label,
+              displayLabel,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style:

@@ -839,7 +839,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeHeroTitle.
   ///
   /// In en, this message translates to:
-  /// **'The right nursery for your baby, sooner'**
+  /// **'Find the Right Nursery for Your Baby'**
   String get homeHeroTitle;
 
   /// No description provided for @homeReportedData.
@@ -847,6 +847,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reported information and latest visible update'**
   String get homeReportedData;
+
+  /// No description provided for @homeBrandKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Newborn care'**
+  String get homeBrandKicker;
+
+  /// No description provided for @homeHeroSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search hospitals'**
+  String get homeHeroSearchHint;
+
+  /// No description provided for @homeExploreCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore care'**
+  String get homeExploreCare;
+
+  /// No description provided for @homeReportedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by hospitals'**
+  String get homeReportedShort;
+
+  /// No description provided for @homeHospitalBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'NICU directory'**
+  String get homeHospitalBadge;
+
+  /// No description provided for @homeStoreBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Newborn essentials'**
+  String get homeStoreBadge;
+
+  /// No description provided for @homeTrustNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability is reported by hospitals and can change. A booking request is not a confirmed booking.'**
+  String get homeTrustNote;
 
   /// No description provided for @homeDailyTip.
   ///
@@ -865,6 +907,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Illustrative design data only'**
   String get homePhotoDisclaimer;
+
+  /// No description provided for @homeNearbyLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby hospitals appear after you set your location'**
+  String get homeNearbyLockedTitle;
+
+  /// No description provided for @homeNearbyLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your location so we can sort hospitals by distance.'**
+  String get homeNearbyLockedBody;
+
+  /// No description provided for @homeCommunityPreviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your experience and read stories from other parents.'**
+  String get homeCommunityPreviewBody;
+
+  /// No description provided for @homeCommunityPreviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open community'**
+  String get homeCommunityPreviewAction;
+
+  /// No description provided for @homeDoctorPreviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Design preview. Hospital-managed profiles will replace these names.'**
+  String get homeDoctorPreviewNote;
+
+  /// No description provided for @homeDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability is reported by hospitals. A booking request is not a confirmed booking and does not guarantee medical acceptance.'**
+  String get homeDisclaimer;
 
   /// No description provided for @searchTitle.
   ///
@@ -1004,6 +1082,30 @@ abstract class AppLocalizations {
   /// **'Turn on location to sort hospitals by distance.'**
   String get exploreDistanceNeedsLocation;
 
+  /// No description provided for @exploreMapMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get exploreMapMode;
+
+  /// No description provided for @exploreListMode.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get exploreListMode;
+
+  /// No description provided for @exploreOpenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open full map'**
+  String get exploreOpenMap;
+
+  /// No description provided for @exploreMapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a pin to open the hospital details'**
+  String get exploreMapHint;
+
   /// No description provided for @hospitalDetails.
   ///
   /// In en, this message translates to:
@@ -1093,6 +1195,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reported by the hospital; confirm after your request is reviewed.'**
   String get hospitalAvailabilityNote;
+
+  /// No description provided for @hospitalBookingRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking request'**
+  String get hospitalBookingRequest;
+
+  /// No description provided for @hospitalReportedWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability is reported information and is not a guarantee of a place or medical acceptance. Sending a request does not confirm a booking.'**
+  String get hospitalReportedWarning;
 
   /// No description provided for @hospitalUpdated.
   ///
@@ -1286,6 +1400,18 @@ abstract class AppLocalizations {
   /// **'Hospital coordinates have not been published yet, so they cannot be placed on the map.'**
   String get nearbyNoCoordinates;
 
+  /// No description provided for @nearbyLocationNeededTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We need your location'**
+  String get nearbyLocationNeededTitle;
+
+  /// No description provided for @nearbyLocationNeededBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location access to see the nearest hospitals and place you on the map.'**
+  String get nearbyLocationNeededBody;
+
   /// No description provided for @yourLocation.
   ///
   /// In en, this message translates to:
@@ -1436,6 +1562,12 @@ abstract class AppLocalizations {
   /// **'Not reported'**
   String get availabilityUnknown;
 
+  /// No description provided for @availabilityReportedSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'(reported)'**
+  String get availabilityReportedSuffix;
+
   /// No description provided for @savedTitle.
   ///
   /// In en, this message translates to:
@@ -1567,6 +1699,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Medical information'**
   String get bookingMedicalInfo;
+
+  /// No description provided for @bookingSectionRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request details'**
+  String get bookingSectionRequest;
+
+  /// No description provided for @bookingSectionGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian details'**
+  String get bookingSectionGuardian;
 
   /// No description provided for @bookingCareDetails.
   ///
@@ -2180,6 +2324,300 @@ abstract class AppLocalizations {
   /// **'I have read and agree to the privacy policy and terms of service.'**
   String get legalAccept;
 
+  /// No description provided for @legalPrivacySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How DANNA handles your information'**
+  String get legalPrivacySubtitle;
+
+  /// No description provided for @legalTermsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The rules that apply when you use DANNA'**
+  String get legalTermsSubtitle;
+
+  /// No description provided for @legalUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft for review · December 2026'**
+  String get legalUpdated;
+
+  /// No description provided for @legalPrivacyLead.
+  ///
+  /// In en, this message translates to:
+  /// **'DANNA helps families find newborn care, send booking requests, connect with other parents, and browse a demo store. This policy explains what the app actually handles and the choices available to you.'**
+  String get legalPrivacyLead;
+
+  /// No description provided for @legalTermsLead.
+  ///
+  /// In en, this message translates to:
+  /// **'These terms explain how DANNA works, what to expect from hospital information and booking requests, and the rules for the community and store previews.'**
+  String get legalTermsLead;
+
+  /// No description provided for @legalPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before publication'**
+  String get legalPendingTitle;
+
+  /// No description provided for @legalPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These items are not configured in this build and must be confirmed before publishing:\n• Official support contact and legal entity name.\n• Server-side password hashing, data-retention periods, and backup policy.\n• Account deletion and data-export process.\n• Any security certifications or audit reports.'**
+  String get legalPendingBody;
+
+  /// No description provided for @privacyIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduction'**
+  String get privacyIntroTitle;
+
+  /// No description provided for @privacyIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'DANNA is a discovery and request app for newborn care. You can browse hospitals and doctors, send a booking request to a hospital, use an in-app message thread, read and write community posts in a preview space, and explore a demo store.\n\nThis policy describes the information the mobile app handles to provide those features. It applies to the DANNA mobile app and not to hospitals, clinics, or other websites that have their own policies.'**
+  String get privacyIntroBody;
+
+  /// No description provided for @privacyCollectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Information we collect'**
+  String get privacyCollectTitle;
+
+  /// No description provided for @privacyCollectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'DANNA handles the following categories of information:\n\n• Account details: name, email address, phone number, preferred language, and the fact that you accepted the privacy policy and terms when you registered.\n• Patient profile: address, city, governorate, and an emergency contact name and phone number that you choose to add.\n• Newborn details: name, date of birth, gender, medical notes, required care details, and current location that you enter for a newborn.\n• Booking details: the selected hospital, requested dates, number of places, guardian name and phone, relationship, medical information, required care, and current location. Documents you choose to upload are also handled.\n• Messages: the subject and content of threads you create with a hospital.\n• Device preferences: language, onboarding completion, and the last time you viewed booking or message updates. These are stored on your device.\n• Location: approximate or precise coordinates, only when you choose to use location features.'**
+  String get privacyCollectBody;
+
+  /// No description provided for @privacyUseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How we use information'**
+  String get privacyUseTitle;
+
+  /// No description provided for @privacyUseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We use information to:\n\n• create and secure your account and keep you signed in;\n• show hospitals, doctors, and availability information;\n• sort hospitals by distance when you allow location access;\n• send your booking request and documents to the hospital you selected;\n• support in-app messaging about a booking;\n• remember your language and onboarding choices;\n• show booking and message updates in the app; and\n• protect the service, prevent abuse, and troubleshoot errors.\n\nDANNA does not use your information for advertising, and this build does not include third-party advertising or analytics SDKs.'**
+  String get privacyUseBody;
+
+  /// No description provided for @privacyLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location information'**
+  String get privacyLocationTitle;
+
+  /// No description provided for @privacyLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Location access is optional. If you allow it, the app reads your device\'s current position and may ask the platform geocoder for a readable place name. Coordinates are used to calculate distance to hospitals and to centre the nearby map. You can also search for a place by name or pick a point on the map instead.\n\nDANNA does not track your location in the background and does not keep a location history. The selected location is held in memory while the app is running. Map tiles are loaded from OpenStreetMap, which receives the technical request needed to display the map.'**
+  String get privacyLocationBody;
+
+  /// No description provided for @privacyAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account information'**
+  String get privacyAccountTitle;
+
+  /// No description provided for @privacyAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration requires your name, email address, phone number, password, and preferred language. Your password is sent to the DANNA backend and is not stored by the mobile app; the app stores only an authentication token in the device\'s secure storage. The token is used to keep you signed in and is removed when you sign out or when the server rejects the session.\n\nYou can review your account details in Profile and update your patient profile and newborn records where the app offers editing.'**
+  String get privacyAccountBody;
+
+  /// No description provided for @privacyBookingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital and booking information'**
+  String get privacyBookingTitle;
+
+  /// No description provided for @privacyBookingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability shown in DANNA is reported by hospitals and may change. A booking request is not a confirmed reservation. When you submit a request, the selected hospital receives the details you entered and any documents you upload so it can review the request. The hospital decides whether to accept, decline, or otherwise respond. You should not rely on a request until the app shows a confirmed status.\n\nUploaded documents are sent to the backend and are available to the hospital handling the request. The app can request a time-limited download link for a document.'**
+  String get privacyBookingBody;
+
+  /// No description provided for @privacySecurityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data protection and security'**
+  String get privacySecurityTitle;
+
+  /// No description provided for @privacySecurityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'DANNA sends API traffic over HTTPS and keeps the session token in the platform\'s secure storage. Access to account data requires an authenticated session, and the app signs you out if the server rejects the token.\n\nThis build does not claim independent security certifications. Server-side encryption at rest, audit logging, retention periods, and backup handling are determined by the backend operator and must be confirmed before publication.'**
+  String get privacySecurityBody;
+
+  /// No description provided for @privacySharingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Information sharing'**
+  String get privacySharingTitle;
+
+  /// No description provided for @privacySharingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'DANNA shares information only as needed for the features above:\n\n• with the hospital you select, including your booking details, guardian contact information, and uploaded documents;\n• with the hosting and infrastructure provider that runs the DANNA backend and API;\n• with OpenStreetMap when map tiles are loaded; and\n• with the platform geocoder when you request a place name.\n\nDANNA does not sell your information, and this build contains no advertising networks or third-party analytics SDKs. Information may be disclosed if required by law or to protect the safety and rights of users.'**
+  String get privacySharingBody;
+
+  /// No description provided for @privacyRightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rights'**
+  String get privacyRightsTitle;
+
+  /// No description provided for @privacyRightsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Depending on the law that applies to you, you may have the right to access, correct, or delete your information, object to certain processing, or request a copy of your data.\n\nIn the app, you can review your account details and update your patient profile and newborn records where editing is offered. Account deletion and data export are not available in this build. Until those flows are implemented, requests must be handled by the DANNA support team once an official contact is configured.'**
+  String get privacyRightsBody;
+
+  /// No description provided for @privacyContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us'**
+  String get privacyContactTitle;
+
+  /// No description provided for @privacyContactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For privacy questions, account requests, or data concerns, contact the DANNA support team using the official address that will be published with this policy.\n\nThe official privacy contact is not configured in this build. Add the support email and legal entity name before publishing.'**
+  String get privacyContactBody;
+
+  /// No description provided for @termsIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduction and acceptance'**
+  String get termsIntroTitle;
+
+  /// No description provided for @termsIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These terms govern your use of the DANNA mobile app. By creating an account or using the app, you agree to these terms and to the privacy policy. If you do not agree, do not use the app.\n\nDANNA is a discovery and request tool for newborn-care services. It is not a hospital, clinic, medical provider, or emergency service.'**
+  String get termsIntroBody;
+
+  /// No description provided for @termsAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account responsibilities'**
+  String get termsAccountTitle;
+
+  /// No description provided for @termsAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are responsible for the accuracy of the information you provide and for keeping your login credentials secure. Do not share your account or use another person\'s account. You must be legally able to accept these terms; if you are using DANNA for a child, you confirm that you are their parent or legal guardian.\n\nTell the DANNA team promptly if you believe your account has been accessed without permission. A support contact is not configured in this build; see the contact section.'**
+  String get termsAccountBody;
+
+  /// No description provided for @termsDiscoveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Using hospital discovery'**
+  String get termsDiscoveryTitle;
+
+  /// No description provided for @termsDiscoveryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'DANNA lets you browse hospitals and doctors, view reported availability, search by name or area, and use a map. Listings and distance results depend on the information returned by the backend and on the location you choose. You are responsible for confirming that a hospital or doctor is suitable for your needs.'**
+  String get termsDiscoveryBody;
+
+  /// No description provided for @termsAvailabilityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability information'**
+  String get termsAvailabilityTitle;
+
+  /// No description provided for @termsAvailabilityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability, incubator counts, and nursery information are reported by hospitals and can change at any time. DANNA does not guarantee that a place is available, that a hospital will accept a request, or that the information is complete or current. Always confirm directly with the hospital before travelling or making decisions about care.\n\nDANNA is not an emergency service. If you or your baby need urgent help, contact your local emergency number or the nearest hospital immediately.'**
+  String get termsAvailabilityBody;
+
+  /// No description provided for @termsBookingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking requests and confirmation'**
+  String get termsBookingTitle;
+
+  /// No description provided for @termsBookingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting a booking request does not reserve a place and does not create a confirmed booking. The hospital must review the request and respond. A request may be declined, may be limited by reported capacity, or may require additional information or documents.\n\nA booking is confirmed only when the app or the hospital tells you it is confirmed. You are responsible for the accuracy of the dates, contact details, medical information, and documents you submit.'**
+  String get termsBookingBody;
+
+  /// No description provided for @termsCommunityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community guidelines'**
+  String get termsCommunityTitle;
+
+  /// No description provided for @termsCommunityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The community area in this build is a preview. Posts and comments are held in memory, are not sent to the backend, and reset when the session ends. Do not rely on the community for medical advice.\n\nWhen you use community features, be respectful, do not post another person\'s private information, do not impersonate anyone, and do not post harmful, misleading, or unlawful content. Content that violates these rules may be removed once moderation tools are available.'**
+  String get termsCommunityBody;
+
+  /// No description provided for @termsStoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Store and demo transactions'**
+  String get termsStoreTitle;
+
+  /// No description provided for @termsStoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The Store in this build is a demonstration. Products, prices, carts, checkout, and orders are sample data handled in memory. No payment is taken, no order is sent to a seller, and no delivery is arranged.\n\nDo not enter real payment card details or rely on the Store for a real purchase. Any future real store will be covered by separate terms and payment information.'**
+  String get termsStoreBody;
+
+  /// No description provided for @termsMedicalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical disclaimer'**
+  String get termsMedicalTitle;
+
+  /// No description provided for @termsMedicalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'DANNA does not provide medical advice, diagnosis, or treatment. Information in the app, including hospital listings, doctor profiles, availability notes, and community posts, is for general information only and is not a substitute for advice from a qualified healthcare professional.\n\nAlways seek the guidance of a doctor or other qualified provider for questions about your or your baby\'s health. Never delay care because of something you read in the app.'**
+  String get termsMedicalBody;
+
+  /// No description provided for @termsLiabilityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Limitation of responsibility'**
+  String get termsLiabilityTitle;
+
+  /// No description provided for @termsLiabilityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'DANNA is provided on an \'as is\' basis to the extent permitted by law. We do not promise that the app will always be available or error-free, or that reported availability will be accurate. Hospitals, doctors, and other providers are independent; DANNA is not responsible for their services or decisions.\n\nTo the extent permitted by law, DANNA is not liable for indirect or consequential loss arising from reliance on reported availability, a booking request, community content, or demo store information. Nothing in these terms excludes liability that cannot be excluded by law.'**
+  String get termsLiabilityBody;
+
+  /// No description provided for @termsChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to these terms'**
+  String get termsChangesTitle;
+
+  /// No description provided for @termsChangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We may update these terms as the app changes. The current version will be shown on this page, and the effective date will be updated. If you continue to use DANNA after a change, you accept the updated terms. If you do not agree, you should stop using the app.'**
+  String get termsChangesBody;
+
+  /// No description provided for @termsContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us'**
+  String get termsContactTitle;
+
+  /// No description provided for @termsContactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions about these terms can be sent to the DANNA team once an official support contact is published.\n\nThe contact address and legal entity name are not configured in this build and must be added before release.'**
+  String get termsContactBody;
+
   /// No description provided for @mapTitle.
   ///
   /// In en, this message translates to:
@@ -2215,6 +2653,852 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Zoom out'**
   String get mapZoomOut;
+
+  /// No description provided for @doctorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors'**
+  String get doctorsTitle;
+
+  /// No description provided for @doctorsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} doctors'**
+  String doctorsCount(int count);
+
+  /// No description provided for @doctorSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by doctor or hospital'**
+  String get doctorSearchHint;
+
+  /// No description provided for @doctorSpecialtyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get doctorSpecialtyAll;
+
+  /// No description provided for @doctorSpecialtyNeonatology.
+  ///
+  /// In en, this message translates to:
+  /// **'Neonatology'**
+  String get doctorSpecialtyNeonatology;
+
+  /// No description provided for @doctorSpecialtyPediatrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Pediatrics'**
+  String get doctorSpecialtyPediatrics;
+
+  /// No description provided for @doctorSpecialtyPreterm.
+  ///
+  /// In en, this message translates to:
+  /// **'Preterm care'**
+  String get doctorSpecialtyPreterm;
+
+  /// No description provided for @doctorVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get doctorVerified;
+
+  /// No description provided for @doctorExperienceYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} years experience'**
+  String doctorExperienceYears(int count);
+
+  /// No description provided for @doctorAvailableToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Available today'**
+  String get doctorAvailableToday;
+
+  /// No description provided for @doctorAvailableTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Available tomorrow'**
+  String get doctorAvailableTomorrow;
+
+  /// No description provided for @doctorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get doctorUnavailable;
+
+  /// No description provided for @doctorNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctors found'**
+  String get doctorNoResults;
+
+  /// No description provided for @doctorNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different name, hospital or specialty.'**
+  String get doctorNoResultsBody;
+
+  /// No description provided for @doctorClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get doctorClearFilters;
+
+  /// No description provided for @doctorDemoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample data. Verified hospitals provide doctors’ details and photos.'**
+  String get doctorDemoNote;
+
+  /// No description provided for @doctorDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor details'**
+  String get doctorDetails;
+
+  /// No description provided for @doctorAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get doctorAbout;
+
+  /// No description provided for @doctorQualifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualifications'**
+  String get doctorQualifications;
+
+  /// No description provided for @doctorWorkplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Workplace'**
+  String get doctorWorkplace;
+
+  /// No description provided for @doctorContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get doctorContact;
+
+  /// No description provided for @doctorFindHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a hospital'**
+  String get doctorFindHospital;
+
+  /// No description provided for @doctorBookingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor appointments are arranged through the hospital. Search hospitals to send a request.'**
+  String get doctorBookingNote;
+
+  /// No description provided for @doctorCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get doctorCall;
+
+  /// No description provided for @doctorEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get doctorEmail;
+
+  /// No description provided for @doctorContactSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact doctor'**
+  String get doctorContactSheetTitle;
+
+  /// No description provided for @doctorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor not found'**
+  String get doctorNotFound;
+
+  /// No description provided for @doctorNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This doctor profile is no longer available.'**
+  String get doctorNotFoundBody;
+
+  /// No description provided for @doctorDemoContactNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo contact details for this design preview.'**
+  String get doctorDemoContactNote;
+
+  /// No description provided for @storeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Store'**
+  String get storeTitle;
+
+  /// No description provided for @storeDemoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo catalog — not a live shop yet.'**
+  String get storeDemoSubtitle;
+
+  /// No description provided for @storeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products'**
+  String get storeSearchHint;
+
+  /// No description provided for @storeCategoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get storeCategoryAll;
+
+  /// No description provided for @storeCategoryClothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Clothing'**
+  String get storeCategoryClothing;
+
+  /// No description provided for @storeCategoryFeeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeding'**
+  String get storeCategoryFeeding;
+
+  /// No description provided for @storeCategoryCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Care'**
+  String get storeCategoryCare;
+
+  /// No description provided for @storeCategoryHygiene.
+  ///
+  /// In en, this message translates to:
+  /// **'Hygiene'**
+  String get storeCategoryHygiene;
+
+  /// No description provided for @storeCategorySleeping.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleeping'**
+  String get storeCategorySleeping;
+
+  /// No description provided for @storeCategoryToys.
+  ///
+  /// In en, this message translates to:
+  /// **'Toys'**
+  String get storeCategoryToys;
+
+  /// No description provided for @storeCategoryEssentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Newborn Essentials'**
+  String get storeCategoryEssentials;
+
+  /// No description provided for @storeProductDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Product details'**
+  String get storeProductDetails;
+
+  /// No description provided for @storeAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get storeAddToCart;
+
+  /// No description provided for @storeAddedToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to cart'**
+  String get storeAddedToCart;
+
+  /// No description provided for @storeCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get storeCart;
+
+  /// No description provided for @storeCartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get storeCartEmpty;
+
+  /// No description provided for @storeCartEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a few essentials to get started.'**
+  String get storeCartEmptyBody;
+
+  /// No description provided for @storeBrowseStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse store'**
+  String get storeBrowseStore;
+
+  /// No description provided for @storeSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get storeSubtotal;
+
+  /// No description provided for @storeCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get storeCheckout;
+
+  /// No description provided for @storeClearCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cart'**
+  String get storeClearCart;
+
+  /// No description provided for @storeQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get storeQuantity;
+
+  /// No description provided for @storeIncreaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity'**
+  String get storeIncreaseQuantity;
+
+  /// No description provided for @storeDecreaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity'**
+  String get storeDecreaseQuantity;
+
+  /// No description provided for @storeRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get storeRemove;
+
+  /// No description provided for @storeCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP'**
+  String get storeCurrency;
+
+  /// No description provided for @storeDemoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo catalog. Products, prices and orders are for design preview only.'**
+  String get storeDemoNote;
+
+  /// No description provided for @storeCheckoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get storeCheckoutTitle;
+
+  /// No description provided for @storeCustomerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get storeCustomerName;
+
+  /// No description provided for @storePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get storePhone;
+
+  /// No description provided for @storeAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address'**
+  String get storeAddress;
+
+  /// No description provided for @storeNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Order notes'**
+  String get storeNotes;
+
+  /// No description provided for @storeOrderSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Order summary'**
+  String get storeOrderSummary;
+
+  /// No description provided for @storeItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String storeItemsCount(int count);
+
+  /// No description provided for @storePaymentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo checkout. No payment is collected.'**
+  String get storePaymentNote;
+
+  /// No description provided for @storePlaceOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Place demo order'**
+  String get storePlaceOrder;
+
+  /// No description provided for @storeOrderPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo order placed'**
+  String get storeOrderPlaced;
+
+  /// No description provided for @storeOrdersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get storeOrdersTitle;
+
+  /// No description provided for @storeOrdersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders yet'**
+  String get storeOrdersEmpty;
+
+  /// No description provided for @storeOrdersEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your demo orders will appear here.'**
+  String get storeOrdersEmptyBody;
+
+  /// No description provided for @storeOrderReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference {reference}'**
+  String storeOrderReference(String reference);
+
+  /// No description provided for @storeOrderStatusDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo order'**
+  String get storeOrderStatusDemo;
+
+  /// No description provided for @storeOrderTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get storeOrderTotal;
+
+  /// No description provided for @storeViewOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'View orders'**
+  String get storeViewOrders;
+
+  /// No description provided for @storeContinueShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue shopping'**
+  String get storeContinueShopping;
+
+  /// No description provided for @storeSearchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No products found'**
+  String get storeSearchNoResults;
+
+  /// No description provided for @storeSearchNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another search or category.'**
+  String get storeSearchNoResultsBody;
+
+  /// No description provided for @storeClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get storeClearFilters;
+
+  /// No description provided for @storeProductNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Product not found'**
+  String get storeProductNotFound;
+
+  /// No description provided for @storeProductNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This product is no longer in the demo catalog.'**
+  String get storeProductNotFoundBody;
+
+  /// No description provided for @storeOrderPlacedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a demo order and was not sent to a real store.'**
+  String get storeOrderPlacedBody;
+
+  /// No description provided for @communityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get communityTitle;
+
+  /// No description provided for @communityDemoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo community preview — posts are sample content.'**
+  String get communityDemoSubtitle;
+
+  /// No description provided for @communityDemoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a demo community. Posts and comments stay on this device for this session.'**
+  String get communityDemoNote;
+
+  /// No description provided for @communityWritePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a question or experience'**
+  String get communityWritePost;
+
+  /// No description provided for @communityComposerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New post'**
+  String get communityComposerTitle;
+
+  /// No description provided for @communityComposerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a question or experience with other parents…'**
+  String get communityComposerHint;
+
+  /// No description provided for @communityComposerTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get communityComposerTopic;
+
+  /// No description provided for @communityComposerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only. Posts are saved for this session and are not sent to a server.'**
+  String get communityComposerNote;
+
+  /// No description provided for @communityPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish demo post'**
+  String get communityPublish;
+
+  /// No description provided for @communityCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get communityCancel;
+
+  /// No description provided for @communityComposerEmptyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something before publishing.'**
+  String get communityComposerEmptyError;
+
+  /// No description provided for @communityAllTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get communityAllTopics;
+
+  /// No description provided for @communityTopicNewbornCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Newborn care'**
+  String get communityTopicNewbornCare;
+
+  /// No description provided for @communityTopicFeeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeding'**
+  String get communityTopicFeeding;
+
+  /// No description provided for @communityTopicSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get communityTopicSleep;
+
+  /// No description provided for @communityTopicHospitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospitals'**
+  String get communityTopicHospitals;
+
+  /// No description provided for @communityTopicTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get communityTopicTips;
+
+  /// No description provided for @communityLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get communityLike;
+
+  /// No description provided for @communityUnlike.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlike'**
+  String get communityUnlike;
+
+  /// No description provided for @communityComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get communityComment;
+
+  /// No description provided for @communityShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get communityShare;
+
+  /// No description provided for @communityCommentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get communityCommentsTitle;
+
+  /// No description provided for @communityCommentsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} comments'**
+  String communityCommentsCount(int count);
+
+  /// No description provided for @communityNoComments.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet'**
+  String get communityNoComments;
+
+  /// No description provided for @communityNoCommentsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to reply.'**
+  String get communityNoCommentsBody;
+
+  /// No description provided for @communityAddCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a comment…'**
+  String get communityAddCommentHint;
+
+  /// No description provided for @communitySend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get communitySend;
+
+  /// No description provided for @communityPostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get communityPostTitle;
+
+  /// No description provided for @communityPostNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Post not found'**
+  String get communityPostNotFound;
+
+  /// No description provided for @communityPostNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This post is no longer available.'**
+  String get communityPostNotFoundBody;
+
+  /// No description provided for @communityBackToFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to community'**
+  String get communityBackToFeed;
+
+  /// No description provided for @communitySampleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample post'**
+  String get communitySampleLabel;
+
+  /// No description provided for @communityJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get communityJustNow;
+
+  /// No description provided for @communityYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get communityYou;
+
+  /// No description provided for @communityNoPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts yet'**
+  String get communityNoPosts;
+
+  /// No description provided for @communityNoPostsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the first conversation in this topic.'**
+  String get communityNoPostsBody;
+
+  /// No description provided for @communityStartPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a post'**
+  String get communityStartPost;
+
+  /// No description provided for @communityDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'The community does not replace medical advice.'**
+  String get communityDisclaimer;
+
+  /// No description provided for @communityShareDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is a demo action in this preview.'**
+  String get communityShareDemo;
+
+  /// No description provided for @communityPostPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo post published'**
+  String get communityPostPublished;
+
+  /// No description provided for @homeCardHospitalsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Find NICUs and reported nursery availability near you'**
+  String get homeCardHospitalsBody;
+
+  /// No description provided for @homeCardDoctorsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse newborn and pediatric specialists'**
+  String get homeCardDoctorsBody;
+
+  /// No description provided for @homeCardCommunityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask questions and share experiences'**
+  String get homeCardCommunityBody;
+
+  /// No description provided for @homeCardStoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday essentials for your newborn'**
+  String get homeCardStoreBody;
+
+  /// No description provided for @hospitalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospitals'**
+  String get hospitalsTitle;
+
+  /// No description provided for @hospitalsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported nursery availability from the hospital directory'**
+  String get hospitalsSubtitle;
+
+  /// No description provided for @hospitalsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search hospitals by name or area'**
+  String get hospitalsSearchHint;
+
+  /// No description provided for @hospitalsSearchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No hospitals match your search'**
+  String get hospitalsSearchNoResults;
+
+  /// No description provided for @hospitalsSearchNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different hospital name, city or area.'**
+  String get hospitalsSearchNoResultsBody;
+
+  /// No description provided for @hospitalsClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get hospitalsClearSearch;
+
+  /// No description provided for @hospitalsListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All hospitals'**
+  String get hospitalsListTitle;
+
+  /// No description provided for @hospitalsResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search results'**
+  String get hospitalsResultsTitle;
+
+  /// No description provided for @hospitalsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No hospitals to show'**
+  String get hospitalsEmpty;
+
+  /// No description provided for @hospitalsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull to refresh or check your connection.'**
+  String get hospitalsEmptyBody;
+
+  /// No description provided for @hospitalsLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a location to see nearby hospitals and real distances.'**
+  String get hospitalsLocationBody;
+
+  /// No description provided for @hospitalsSetLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your location'**
+  String get hospitalsSetLocation;
+
+  /// No description provided for @hospitalsSortedByDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest first, based on your selected location'**
+  String get hospitalsSortedByDistance;
+
+  /// No description provided for @chooseLocationOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose location on the map'**
+  String get chooseLocationOnMap;
+
+  /// No description provided for @pickLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a location'**
+  String get pickLocationTitle;
+
+  /// No description provided for @pickLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the map so the pin sits on the area you want.'**
+  String get pickLocationBody;
+
+  /// No description provided for @useThisLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this location'**
+  String get useThisLocation;
 
   /// No description provided for @errorValidation.
   ///

@@ -85,6 +85,31 @@ class LocationService {
     }
   }
 
+  /// Builds a manual location from coordinates chosen on the map. The label
+  /// comes from the platform reverse geocoder; when that service is
+  /// unavailable the coordinates are still returned with an empty label.
+  Future<UserLocation> fromCoordinates(
+    double latitude,
+    double longitude, {
+    String languageCode = 'en',
+  }) async {
+    if (!latitude.isFinite ||
+        !longitude.isFinite ||
+        latitude < -90 ||
+        latitude > 90 ||
+        longitude < -180 ||
+        longitude > 180) {
+      throw const LocationFailure(LocationFailureKind.unavailable);
+    }
+    final label = await _reverseGeocode(latitude, longitude, languageCode);
+    return UserLocation(
+      latitude: latitude,
+      longitude: longitude,
+      label: label,
+      isManual: true,
+    );
+  }
+
   Future<UserLocation> fromAddress(
     String query, {
     String languageCode = 'en',

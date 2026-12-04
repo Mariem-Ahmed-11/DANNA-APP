@@ -109,6 +109,36 @@ class CurrentLocationNotifier extends Notifier<LocationState> {
     }
   }
 
+  /// Applies a location chosen on the map and resolves a human-readable label
+  /// from the platform geocoder. The coordinates are never invented; they are
+  /// the map camera centre at the moment of confirmation.
+  Future<bool> useCoordinates({
+    required double latitude,
+    required double longitude,
+    required String languageCode,
+  }) async {
+    state = state.copyWith(status: LocationStatus.loading, clearFailure: true);
+    try {
+      final location = await ref
+          .read(locationServiceProvider)
+          .fromCoordinates(latitude, longitude, languageCode: languageCode);
+      state = LocationState(status: LocationStatus.ready, location: location);
+      return true;
+    } on LocationFailure catch (failure) {
+      state = state.copyWith(
+        status: LocationStatus.error,
+        failure: failure.kind,
+      );
+      return false;
+    } catch (_) {
+      state = state.copyWith(
+        status: LocationStatus.error,
+        failure: LocationFailureKind.unavailable,
+      );
+      return false;
+    }
+  }
+
   void clear() => state = const LocationState();
 
   Future<void> openSettings() async {

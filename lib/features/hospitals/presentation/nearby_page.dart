@@ -11,13 +11,13 @@ import '../../../core/models/hospital.dart';
 import '../../../core/models/paginated.dart';
 import '../../../core/network/api_error_text.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_decorations.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/geo.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_fields.dart';
 import '../../../core/widgets/app_sheet.dart';
 import '../../../core/widgets/async_states.dart';
-import '../../../core/widgets/availability_badge.dart';
 import '../../../core/widgets/glass_container.dart';
 import '../../../core/widgets/loading_widget.dart';
 import '../../../core/widgets/open_street_map.dart';
@@ -27,9 +27,14 @@ import '../../nearby/presentation/location_providers.dart';
 import 'hospital_map_actions.dart';
 import 'hospitals_providers.dart';
 import 'widgets/hospital_card.dart';
+import 'widgets/hospital_map_pin.dart';
 
 class NearbyPage extends ConsumerStatefulWidget {
-  const NearbyPage({super.key});
+  const NearbyPage({super.key, this.selectMode = false});
+
+  /// When true the screen acts as a location picker: a pin stays in the map
+  /// centre and confirming returns the chosen coordinates to the caller.
+  final bool selectMode;
 
   @override
   ConsumerState<NearbyPage> createState() => _NearbyPageState();
@@ -39,7 +44,7 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
   final MapController _mapController = MapController();
   bool _mapReady = false;
   bool _autoLocated = false;
-  int? _selectedId;
+  bool _confirmingSelection = false;
 
   @override
   void initState() {
@@ -77,17 +82,51 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
     _mapController.move(LatLng(location.latitude, location.longitude), 13.5);
   }
 
-  Future<void> _selectHospital(HospitalSummary hospital) async {
-    setState(() => _selectedId = hospital.id);
-    if (!hospital.hasCoordinates || !_mapReady) return;
-    _mapController.move(LatLng(hospital.latitude!, hospital.longitude!), 14.5);
-  }
-
   void _changeZoom(double delta) {
     if (!_mapReady) return;
     final camera = _mapController.camera;
     final zoom = (camera.zoom + delta).clamp(3.0, 19.0).toDouble();
     _mapController.move(camera.center, zoom);
+  }
+
+  void _goBack() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(widget.selectMode ? '/hospitals' : '/explore');
+    }
+  }
+
+  /// Confirms the map camera centre as the selected location, reverse-geocodes
+  /// its label through the existing service, then returns to the caller. The
+  /// hospitals list reacts to the shared location provider immediately.
+  Future<void> _confirmSelection() async {
+    if (_confirmingSelection) return;
+    final fallback = ref.read(currentLocationProvider).location;
+    if (!_mapReady && fallback == null) return;
+    final center = _mapReady
+        ? _mapController.camera.center
+        : LatLng(fallback!.latitude, fallback.longitude);
+
+    setState(() => _confirmingSelection = true);
+    final ok = await ref
+        .read(currentLocationProvider.notifier)
+        .useCoordinates(
+          latitude: center.latitude,
+          longitude: center.longitude,
+          languageCode: AppLocalizations.of(context).localeName,
+        );
+    if (!mounted) return;
+    setState(() => _confirmingSelection = false);
+    if (!ok) {
+      _showLocationError(ref.read(currentLocationProvider).failure);
+      return;
+    }
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/hospitals');
+    }
   }
 
   double? _distanceFor(HospitalSummary hospital) {
@@ -209,6 +248,7 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final locationState = ref.watch(currentLocationProvider);
     final hospitalsAsync = ref.watch(allHospitalsProvider);
     final allHospitals =
@@ -229,16 +269,8 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
       if (db == null) return -1;
       return da.compareTo(db);
     });
-    HospitalSummary? selected;
-    if (_selectedId != null) {
-      for (final hospital in allHospitals) {
-        if (hospital.id == _selectedId) {
-          selected = hospital;
-          break;
-        }
-      }
-    }
-    final selectedHospital = selected;
+
+    final needsPermission = _needsLocationPermission(locationState);
 
     ref.listen<LocationState>(currentLocationProvider, (previous, next) {
       if (next.hasLocation && previous?.hasLocation != true) {
@@ -254,7 +286,6 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
               controller: _mapController,
               location: location,
               hospitals: allHospitals,
-              selectedId: _selectedId,
               onMapReady: () {
                 if (!mounted) return;
                 setState(() => _mapReady = true);
@@ -268,7 +299,8 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
                   );
                 }
               },
-              onMarkerTap: _selectHospital,
+              onMarkerTap: (hospital) =>
+                  context.push('/hospital/${hospital.id}'),
             ),
           ),
           Positioned(
@@ -284,91 +316,468 @@ class _NearbyPageState extends ConsumerState<NearbyPage> {
                   AppSpacing.lg,
                   0,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    _NearbyHeader(
-                      locationState: locationState,
-                      onRefresh: () => unawaited(_locate()),
-                      onChange: () => unawaited(_openChangeLocation()),
-                      onOpenSettings: () => unawaited(
-                        ref
-                            .read(currentLocationProvider.notifier)
-                            .openSettings(),
-                      ),
-                    ),
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 220),
-                      child: selectedHospital == null
-                          ? const SizedBox.shrink()
-                          : Padding(
-                              key: ValueKey<int>(selectedHospital.id),
-                              padding: const EdgeInsets.only(
-                                top: AppSpacing.sm,
-                              ),
-                              child: _MarkerPreview(
-                                hospital: selectedHospital,
-                                distanceKm: _distanceFor(selectedHospital),
-                                onClose: () =>
-                                    setState(() => _selectedId = null),
-                                onDetails: () => context.push(
-                                  '/hospital/${selectedHospital.id}',
-                                ),
-                                onDirections: () => unawaited(
-                                  _openDirections(selectedHospital),
-                                ),
-                              ),
-                            ),
-                    ),
-                  ],
+                child: _MapTopBar(
+                  locationState: locationState,
+                  onBack: _goBack,
+                  onRefresh: () => unawaited(_locate()),
+                  onChange: () => unawaited(_openChangeLocation()),
+                  onOpenSettings: () => unawaited(
+                    ref.read(currentLocationProvider.notifier).openSettings(),
+                  ),
                 ),
               ),
             ),
           ),
-          Positioned(
-            right: AppSpacing.lg,
-            bottom: MediaQuery.sizeOf(context).height * 0.38,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+          if (needsPermission && !widget.selectMode)
+            Positioned(
+              top: 150,
+              left: AppSpacing.lg,
+              right: AppSpacing.lg,
+              child: _PermissionPanel(
+                errorText: _locationErrorText(l10n, locationState.failure),
+                busy: locationState.isLoading,
+                onRetry: () => unawaited(_locate()),
+                onOpenSettings: () => unawaited(
+                  ref.read(currentLocationProvider.notifier).openSettings(),
+                ),
+              ),
+            ),
+          if (!needsPermission || widget.selectMode)
+            Positioned(
+              right: AppSpacing.lg,
+              top: widget.selectMode ? 150 : null,
+              bottom: widget.selectMode
+                  ? null
+                  : MediaQuery.sizeOf(context).height * 0.38,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  _MapZoomControls(
+                    onZoomIn: () => _changeZoom(1),
+                    onZoomOut: () => _changeZoom(-1),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  _LocateOnMapButton(
+                    loading: locationState.isLoading,
+                    label: l10n.useCurrentLocation,
+                    onPressed: () => unawaited(_locate()),
+                  ),
+                ],
+              ),
+            ),
+          if (widget.selectMode) const _MapCenterPin(),
+          if (widget.selectMode)
+            Positioned(
+              left: AppSpacing.lg,
+              right: AppSpacing.lg,
+              bottom: 0,
+              child: SafeArea(
+                top: false,
+                minimum: const EdgeInsets.only(bottom: AppSpacing.lg),
+                child: _MapSelectionPanel(
+                  title: l10n.pickLocationTitle,
+                  body: l10n.pickLocationBody,
+                  confirmLabel: l10n.useThisLocation,
+                  busy: _confirmingSelection,
+                  onConfirm: () => unawaited(_confirmSelection()),
+                ),
+              ),
+            ),
+          if (!widget.selectMode)
+            DraggableScrollableSheet(
+              initialChildSize: 0.36,
+              minChildSize: 0.26,
+              maxChildSize: 0.8,
+              snap: true,
+              snapSizes: const <double>[0.36, 0.8],
+              builder: (context, scrollController) {
+                return _NearbyPanel(
+                  scrollController: scrollController,
+                  hospitals: sorted,
+                  hospitalsAsync: hospitalsAsync,
+                  locationState: locationState,
+                  distanceFor: _distanceFor,
+                  onRetry: () =>
+                      ref.read(allHospitalsProvider.notifier).refresh(),
+                  onRefreshLocation: () => unawaited(_locate()),
+                  onOpenDetails: (hospital) =>
+                      context.push('/hospital/${hospital.id}'),
+                  onOpenDirections: (hospital) =>
+                      unawaited(_openDirections(hospital)),
+                  missingCoordinates:
+                      allHospitals.isNotEmpty &&
+                      allHospitals.every(
+                        (hospital) => !hospital.hasCoordinates,
+                      ),
+                );
+              },
+            ),
+        ],
+      ),
+    );
+  }
+
+  bool _needsLocationPermission(LocationState state) {
+    if (state.status != LocationStatus.error) return false;
+    return switch (state.failure) {
+      LocationFailureKind.permissionDenied ||
+      LocationFailureKind.permissionPermanentlyDenied ||
+      LocationFailureKind.servicesDisabled => true,
+      _ => false,
+    };
+  }
+}
+
+class _MapCenterPin extends StatelessWidget {
+  const _MapCenterPin();
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Center(
+        child: Stack(
+          alignment: Alignment.center,
+          children: <Widget>[
+            Transform.translate(
+              offset: const Offset(0, -26),
+              child: Icon(
+                Icons.location_on_rounded,
+                size: 52,
+                color: AppColors.primary,
+                shadows: const <Shadow>[
+                  Shadow(
+                    color: Color(0x55102F50),
+                    blurRadius: 16,
+                    offset: Offset(0, 8),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(
+                color: AppColors.navy.withValues(alpha: 0.18),
+                shape: BoxShape.circle,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MapSelectionPanel extends StatelessWidget {
+  const _MapSelectionPanel({
+    required this.title,
+    required this.body,
+    required this.confirmLabel,
+    required this.busy,
+    required this.onConfirm,
+  });
+
+  final String title;
+  final String body;
+  final String confirmLabel;
+  final bool busy;
+  final VoidCallback onConfirm;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.97),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+        border: Border.all(color: Colors.white),
+        boxShadow: AppDecorations.floatingShadow,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: AppColors.primarySoft,
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: const Icon(
+                  Icons.my_location_rounded,
+                  color: AppColors.primary,
+                  size: 21,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: AppColors.navy,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      body,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: AppColors.onSurfaceMuted,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          PrimaryButton(
+            label: confirmLabel,
+            icon: Icons.check_rounded,
+            loading: busy,
+            onPressed: busy ? null : onConfirm,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          const Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OpenStreetMapAttribution(),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MapTopBar extends StatelessWidget {
+  const _MapTopBar({
+    required this.locationState,
+    required this.onBack,
+    required this.onRefresh,
+    required this.onChange,
+    required this.onOpenSettings,
+  });
+
+  final LocationState locationState;
+  final VoidCallback onBack;
+  final VoidCallback onRefresh;
+  final VoidCallback onChange;
+  final VoidCallback onOpenSettings;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final location = locationState.location;
+    final hasError = locationState.status == LocationStatus.error;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final label = location == null
+        ? l10n.yourLocation
+        : (location.isManual ? location.label : l10n.yourLocation);
+    final detail = switch (locationState.status) {
+      LocationStatus.loading => l10n.locating,
+      LocationStatus.error => _locationErrorText(l10n, locationState.failure),
+      _ =>
+        location == null
+            ? l10n.locationNotShared
+            : (location.isManual
+                  ? l10n.selectedLocation
+                  : (location.label.isEmpty
+                        ? l10n.yourLocation
+                        : location.label)),
+    };
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        GlassIconButton(
+          icon: isRtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded,
+          tooltip: l10n.back,
+          onPressed: onBack,
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: GlassContainer(
+            radius: AppSpacing.radiusLg,
+            blur: 16,
+            color: const Color(0xE6FFFFFF),
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Row(
               children: <Widget>[
-                _MapZoomControls(
-                  onZoomIn: () => _changeZoom(1),
-                  onZoomOut: () => _changeZoom(-1),
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: hasError
+                        ? AppColors.goldSoft
+                        : AppColors.primarySoft,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    hasError
+                        ? Icons.location_off_outlined
+                        : Icons.my_location_rounded,
+                    size: 20,
+                    color: hasError ? AppColors.warning : AppColors.primary,
+                  ),
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                _LocateOnMapButton(
-                  loading: locationState.isLoading,
-                  label: AppLocalizations.of(context).useCurrentLocation,
-                  onPressed: () => unawaited(_locate()),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          color: AppColors.navy,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 1),
+                      Text(
+                        detail,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: hasError
+                              ? AppColors.warning
+                              : AppColors.onSurfaceMuted,
+                          height: 1.25,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
+                const SizedBox(width: AppSpacing.xs),
+                if (hasError)
+                  IconButton(
+                    tooltip: l10n.openSettings,
+                    onPressed: onOpenSettings,
+                    icon: const Icon(Icons.settings_rounded, size: 20),
+                    color: AppColors.warning,
+                  )
+                else
+                  TextButton(
+                    onPressed: onChange,
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(0, 38),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.sm,
+                      ),
+                      foregroundColor: AppColors.primary,
+                    ),
+                    child: Text(l10n.change),
+                  ),
               ],
             ),
           ),
-          DraggableScrollableSheet(
-            initialChildSize: 0.36,
-            minChildSize: 0.26,
-            maxChildSize: 0.8,
-            snap: true,
-            snapSizes: const <double>[0.36, 0.8],
-            builder: (context, scrollController) {
-              return _NearbyPanel(
-                scrollController: scrollController,
-                hospitals: sorted,
-                hospitalsAsync: hospitalsAsync,
-                locationState: locationState,
-                distanceFor: _distanceFor,
-                onRetry: () =>
-                    ref.read(allHospitalsProvider.notifier).refresh(),
-                onRefreshLocation: () => unawaited(_locate()),
-                onOpenDetails: (hospital) =>
-                    context.push('/hospital/${hospital.id}'),
-                onOpenDirections: (hospital) =>
-                    unawaited(_openDirections(hospital)),
-                missingCoordinates:
-                    allHospitals.isNotEmpty &&
-                    allHospitals.every((hospital) => !hospital.hasCoordinates),
-              );
-            },
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        GlassIconButton(
+          icon: Icons.refresh_rounded,
+          tooltip: l10n.refreshLocation,
+          onPressed: onRefresh,
+        ),
+      ],
+    );
+  }
+}
+
+class _PermissionPanel extends StatelessWidget {
+  const _PermissionPanel({
+    required this.errorText,
+    required this.busy,
+    required this.onRetry,
+    required this.onOpenSettings,
+  });
+
+  final String errorText;
+  final bool busy;
+  final VoidCallback onRetry;
+  final VoidCallback onOpenSettings;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: AppColors.border),
+        boxShadow: AppDecorations.floatingShadow,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              color: AppColors.goldSoft,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Icon(
+              Icons.location_off_rounded,
+              color: AppColors.warning,
+              size: 26,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            l10n.nearbyLocationNeededTitle,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: AppColors.navy,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            l10n.nearbyLocationNeededBody,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: AppColors.onSurfaceMuted,
+              height: 1.6,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            errorText,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: AppColors.warning,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          SizedBox(
+            width: double.infinity,
+            child: PrimaryButton(
+              label: l10n.retry,
+              icon: Icons.my_location_rounded,
+              loading: busy,
+              onPressed: busy ? null : onRetry,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          TextButton.icon(
+            onPressed: onOpenSettings,
+            icon: const Icon(Icons.settings_rounded, size: 18),
+            label: Text(l10n.openSettings),
           ),
         ],
       ),
@@ -458,7 +867,6 @@ class _NearbyMap extends StatelessWidget {
     required this.controller,
     required this.location,
     required this.hospitals,
-    required this.selectedId,
     required this.onMapReady,
     required this.onMarkerTap,
   });
@@ -466,7 +874,6 @@ class _NearbyMap extends StatelessWidget {
   final MapController controller;
   final UserLocation? location;
   final List<HospitalSummary> hospitals;
-  final int? selectedId;
   final VoidCallback onMapReady;
   final ValueChanged<HospitalSummary> onMarkerTap;
 
@@ -478,12 +885,13 @@ class _NearbyMap extends StatelessWidget {
         if (hospital.hasCoordinates)
           Marker(
             point: LatLng(hospital.latitude!, hospital.longitude!),
-            width: 48,
-            height: 56,
+            width: 46,
+            height: 58,
             alignment: Alignment.topCenter,
             child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
               onTap: () => onMarkerTap(hospital),
-              child: _HospitalLocationPin(selected: selectedId == hospital.id),
+              child: HospitalMapPin(hospital: hospital),
             ),
           ),
       if (current != null)
@@ -491,7 +899,7 @@ class _NearbyMap extends StatelessWidget {
           point: LatLng(current.latitude, current.longitude),
           width: 40,
           height: 40,
-          child: const _UserLocationPin(),
+          child: const UserMapDot(),
         ),
     ];
 
@@ -532,299 +940,6 @@ class _NearbyMap extends StatelessWidget {
   }
 }
 
-class _HospitalLocationPin extends StatelessWidget {
-  const _HospitalLocationPin({required this.selected});
-
-  final bool selected;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = selected ? AppColors.warning : AppColors.primary;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-            border: Border.all(color: Colors.white, width: 2),
-            boxShadow: const <BoxShadow>[
-              BoxShadow(
-                color: Color(0x33000000),
-                blurRadius: 6,
-                offset: Offset(0, 2),
-              ),
-            ],
-          ),
-          child: const SizedBox(
-            width: 38,
-            height: 38,
-            child: Icon(
-              Icons.local_hospital_rounded,
-              color: Colors.white,
-              size: 21,
-            ),
-          ),
-        ),
-        Icon(Icons.arrow_drop_down_rounded, color: color, size: 18),
-      ],
-    );
-  }
-}
-
-class _UserLocationPin extends StatelessWidget {
-  const _UserLocationPin();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.18),
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.white, width: 2),
-      ),
-      alignment: Alignment.center,
-      child: Container(
-        width: 16,
-        height: 16,
-        decoration: BoxDecoration(
-          color: AppColors.primary,
-          shape: BoxShape.circle,
-          border: Border.all(color: Colors.white, width: 2),
-        ),
-      ),
-    );
-  }
-}
-
-class _NearbyHeader extends StatelessWidget {
-  const _NearbyHeader({
-    required this.locationState,
-    required this.onRefresh,
-    required this.onChange,
-    required this.onOpenSettings,
-  });
-
-  final LocationState locationState;
-  final VoidCallback onRefresh;
-  final VoidCallback onChange;
-  final VoidCallback onOpenSettings;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final location = locationState.location;
-    final hasError = locationState.status == LocationStatus.error;
-    final label = location == null
-        ? l10n.yourLocation
-        : (location.isManual ? location.label : l10n.yourLocation);
-    final detail = switch (locationState.status) {
-      LocationStatus.loading => l10n.locating,
-      LocationStatus.error => _locationErrorText(l10n, locationState.failure),
-      _ =>
-        location == null
-            ? l10n.locationNotShared
-            : (location.isManual
-                  ? l10n.selectedLocation
-                  : (location.label.isEmpty
-                        ? l10n.yourLocation
-                        : location.label)),
-    };
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Expanded(
-          child: GlassContainer(
-            radius: AppSpacing.radiusLg,
-            blur: 16,
-            color: const Color(0xE6FFFFFF),
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Row(
-              children: <Widget>[
-                Container(
-                  width: 38,
-                  height: 38,
-                  decoration: BoxDecoration(
-                    color: AppColors.primarySoft,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                    hasError
-                        ? Icons.location_off_outlined
-                        : Icons.my_location_rounded,
-                    size: 20,
-                    color: hasError ? AppColors.warning : AppColors.primary,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          color: AppColors.navy,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 1),
-                      Text(
-                        detail,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: hasError
-                              ? AppColors.warning
-                              : AppColors.onSurfaceMuted,
-                          height: 1.25,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.xs),
-                if (hasError)
-                  IconButton(
-                    tooltip: l10n.openSettings,
-                    onPressed: onOpenSettings,
-                    icon: const Icon(Icons.settings_rounded, size: 20),
-                    color: AppColors.warning,
-                  )
-                else
-                  TextButton(
-                    onPressed: onChange,
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size(0, 38),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.sm,
-                      ),
-                      foregroundColor: AppColors.primary,
-                    ),
-                    child: Text(l10n.change),
-                  ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(width: AppSpacing.sm),
-        Column(
-          children: <Widget>[
-            GlassIconButton(
-              icon: Icons.refresh_rounded,
-              tooltip: l10n.refreshLocation,
-              onPressed: onRefresh,
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-class _MarkerPreview extends StatelessWidget {
-  const _MarkerPreview({
-    required this.hospital,
-    required this.distanceKm,
-    required this.onClose,
-    required this.onDetails,
-    required this.onDirections,
-  });
-
-  final HospitalSummary hospital;
-  final double? distanceKm;
-  final VoidCallback onClose;
-  final VoidCallback onDetails;
-  final VoidCallback onDirections;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    return GlassContainer(
-      radius: AppSpacing.radiusLg,
-      blur: 18,
-      color: const Color(0xF2FFFFFF),
-      padding: const EdgeInsets.all(AppSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  hospital.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.navy,
-                  ),
-                ),
-              ),
-              IconButton(
-                onPressed: onClose,
-                icon: const Icon(Icons.close_rounded, size: 18),
-                visualDensity: VisualDensity.compact,
-                tooltip: l10n.close,
-              ),
-            ],
-          ),
-          Row(
-            children: <Widget>[
-              AvailabilityBadge(hospital: hospital, compact: true),
-              if (distanceKm != null) ...<Widget>[
-                const SizedBox(width: AppSpacing.sm),
-                Text(
-                  Geo.formatKm(distanceKm!),
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: AppColors.onSurfaceMuted,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ],
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: onDirections,
-                  icon: const Icon(Icons.near_me_rounded, size: 16),
-                  label: Text(l10n.getDirections),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 42),
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    textStyle: theme.textTheme.labelMedium,
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: onDetails,
-                  icon: const Icon(Icons.arrow_forward_rounded, size: 16),
-                  label: Text(l10n.viewDetails),
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size(0, 42),
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    textStyle: theme.textTheme.labelMedium,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _NearbyPanel extends StatelessWidget {
   const _NearbyPanel({
     required this.scrollController,
@@ -858,9 +973,7 @@ class _NearbyPanel extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppSpacing.radiusXl),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         boxShadow: <BoxShadow>[
           BoxShadow(
             color: Color(0x1F102F50),
@@ -899,7 +1012,10 @@ class _NearbyPanel extends StatelessWidget {
                           children: <Widget>[
                             Text(
                               l10n.nearbyTitle,
-                              style: theme.textTheme.titleLarge,
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                color: AppColors.navy,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                             const SizedBox(height: 2),
                             Text(

@@ -43,7 +43,7 @@ class PrimaryButton extends StatelessWidget {
                   (enabled
                       ? theme.colorScheme.primary
                       : theme.colorScheme.onSurface.withValues(alpha: 0.12)),
-        borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+        borderRadius: BorderRadius.circular(18),
         boxShadow: enabled ? AppDecorations.softShadow : null,
       ),
       child: FilledButton(
@@ -56,9 +56,9 @@ class PrimaryButton extends StatelessWidget {
           elevation: 0,
           shadowColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
-          minimumSize: const Size(0, 48),
+          minimumSize: const Size(0, 54),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+            borderRadius: BorderRadius.circular(18),
           ),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
         ),
@@ -80,7 +80,13 @@ class PrimaryButton extends StatelessWidget {
                   children: [
                     Icon(icon),
                     const SizedBox(width: AppSpacing.sm),
-                    Text(label),
+                    Flexible(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -92,7 +98,51 @@ class PrimaryButton extends StatelessWidget {
     if (margin != null) {
       button = Padding(padding: margin!, child: button);
     }
-    return button;
+    return PressableScale(enabled: enabled, child: button);
+  }
+}
+
+/// A restrained press-down response used by primary actions. Motion is
+/// disabled when the platform asks for reduced animation.
+class PressableScale extends StatefulWidget {
+  const PressableScale({
+    super.key,
+    required this.child,
+    this.enabled = true,
+    this.scale = 0.97,
+  });
+
+  final Widget child;
+  final bool enabled;
+  final double scale;
+
+  @override
+  State<PressableScale> createState() => _PressableScaleState();
+}
+
+class _PressableScaleState extends State<PressableScale> {
+  bool _pressed = false;
+
+  void _setPressed(bool value) {
+    if (!widget.enabled || _pressed == value) return;
+    setState(() => _pressed = value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    return Listener(
+      onPointerDown: (_) => _setPressed(true),
+      onPointerUp: (_) => _setPressed(false),
+      onPointerCancel: (_) => _setPressed(false),
+      child: AnimatedScale(
+        scale: _pressed && !reduceMotion ? widget.scale : 1,
+        duration: const Duration(milliseconds: 140),
+        curve: Curves.easeOut,
+        child: widget.child,
+      ),
+    );
   }
 }
 
@@ -120,10 +170,8 @@ class SecondaryButton extends StatelessWidget {
     Widget button = OutlinedButton(
       onPressed: loading ? null : onPressed,
       style: OutlinedButton.styleFrom(
-        minimumSize: const Size(0, 48),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-        ),
+        minimumSize: const Size(0, 54),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
       ),
       child: loading
@@ -144,7 +192,13 @@ class SecondaryButton extends StatelessWidget {
                 children: [
                   Icon(icon),
                   const SizedBox(width: AppSpacing.sm),
-                  Text(label),
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ],
               ),
             ),

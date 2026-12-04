@@ -49,7 +49,7 @@ abstract final class AppColors {
   static const Color darkSurface = Color(0xFF18354E);
   static const Color darkBackground = Color(0xFF0B1E2E);
 
-  static const Color border = Color(0xFFE8EEF2);
+  static const Color border = Color(0xFFEDF3F5);
   static const Color onPrimary = Colors.white;
   static const Color onSurface = navy;
   static const Color onSurfaceMuted = Color(0xFF5D7389);
@@ -62,8 +62,8 @@ abstract final class AppColors {
   static const Color statusCompleted = primary;
 
   static const LinearGradient tealGradient = LinearGradient(
-    begin: AlignmentDirectional.centerStart,
-    end: AlignmentDirectional.centerEnd,
+    begin: AlignmentDirectional.topStart,
+    end: AlignmentDirectional.bottomEnd,
     colors: <Color>[primary, primaryMint],
   );
 

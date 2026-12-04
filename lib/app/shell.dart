@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../core/widgets/glass_bottom_nav.dart';
 import '../l10n/generated/app_localizations.dart';
 
-/// Persistent main navigation. The five primary tabs mirror the product
-/// structure while secondary flows (bookings, messages, settings) open as
-/// focused full-screen routes.
+/// Persistent main navigation. The four primary tabs mirror the product
+/// structure while focused flows (hospitals, store, bookings, messages,
+/// settings) open as full-screen routes above the shell.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
 
@@ -44,19 +44,14 @@ class AppShell extends StatelessWidget {
                     selectedIcon: Icons.home_rounded,
                   ),
                   NavItemData(
-                    label: l10n.navExplore,
-                    icon: Icons.search_rounded,
-                    selectedIcon: Icons.search_rounded,
-                  ),
-                  NavItemData(
                     label: l10n.navCommunity,
                     icon: Icons.groups_outlined,
                     selectedIcon: Icons.groups_rounded,
                   ),
                   NavItemData(
-                    label: l10n.navStore,
-                    icon: Icons.shopping_bag_outlined,
-                    selectedIcon: Icons.shopping_bag_rounded,
+                    label: l10n.navExplore,
+                    icon: Icons.explore_outlined,
+                    selectedIcon: Icons.explore_rounded,
                   ),
                   NavItemData(
                     label: l10n.navProfile,

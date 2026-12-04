@@ -2,17 +2,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../../core/models/booking.dart';
 import '../../../core/models/hospital.dart';
 import '../../../core/models/newborn.dart';
 import '../../../core/network/api_failure.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_decorations.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_fields.dart';
 import '../../../core/widgets/async_states.dart';
+import '../../../core/widgets/availability_badge.dart';
+import '../../../core/widgets/glass_container.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../hospitals/presentation/hospitals_providers.dart';
@@ -141,38 +147,51 @@ class _BookingFormPageState extends ConsumerState<BookingFormPage> {
     final newbornsAsync = ref.watch(newbornsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.bookingNew)),
+      backgroundColor: AppColors.background,
       body: SafeArea(
-        child: hospitalId <= 0
-            ? _MissingHospital(l10n: l10n)
-            : ref
-                  .watch(hospitalDetailProvider(hospitalId))
-                  .when(
-                    loading: () => LoadingView(message: l10n.loading),
-                    error: (error, _) => ErrorView(
-                      message: bookingErrorMessage(error, l10n),
-                      retryLabel: l10n.retry,
-                      onRetry: () =>
-                          ref.invalidate(hospitalDetailProvider(hospitalId)),
-                    ),
-                    data: (hospital) => newbornsAsync.when(
-                      loading: () => LoadingView(message: l10n.loading),
-                      error: (error, _) => ErrorView(
-                        message: bookingErrorMessage(error, l10n),
-                        retryLabel: l10n.retry,
-                        onRetry: () => ref.invalidate(newbornsProvider),
-                      ),
-                      data: (newborns) {
-                        if (newborns.isEmpty) return _NoNewborns(l10n: l10n);
-                        return _form(
-                          hospital: hospital,
-                          newborns: newborns,
-                          queryUnitId: queryUnitId,
-                          l10n: l10n,
-                        );
-                      },
-                    ),
-                  ),
+        child: Column(
+          children: <Widget>[
+            _BookingHeader(
+              title: l10n.bookingNew,
+              subtitle: l10n.hospitalBookingRequest,
+            ),
+            Expanded(
+              child: hospitalId <= 0
+                  ? _MissingHospital(l10n: l10n)
+                  : ref
+                        .watch(hospitalDetailProvider(hospitalId))
+                        .when(
+                          loading: () => LoadingView(message: l10n.loading),
+                          error: (error, _) => ErrorView(
+                            message: bookingErrorMessage(error, l10n),
+                            retryLabel: l10n.retry,
+                            onRetry: () => ref.invalidate(
+                              hospitalDetailProvider(hospitalId),
+                            ),
+                          ),
+                          data: (hospital) => newbornsAsync.when(
+                            loading: () => LoadingView(message: l10n.loading),
+                            error: (error, _) => ErrorView(
+                              message: bookingErrorMessage(error, l10n),
+                              retryLabel: l10n.retry,
+                              onRetry: () => ref.invalidate(newbornsProvider),
+                            ),
+                            data: (newborns) {
+                              if (newborns.isEmpty) {
+                                return _NoNewborns(l10n: l10n);
+                              }
+                              return _form(
+                                hospital: hospital,
+                                newborns: newborns,
+                                queryUnitId: queryUnitId,
+                                l10n: l10n,
+                              );
+                            },
+                          ),
+                        ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -183,7 +202,6 @@ class _BookingFormPageState extends ConsumerState<BookingFormPage> {
     required int? queryUnitId,
     required AppLocalizations l10n,
   }) {
-    final theme = Theme.of(context);
     final units = hospital.incubatorUnits;
     final wantedUnitId = _unitId ?? queryUnitId;
 
@@ -212,182 +230,252 @@ class _BookingFormPageState extends ConsumerState<BookingFormPage> {
     final firstDate = DateTime(now.year, now.month, now.day);
     final lastDate = DateTime(now.year + 2, now.month, now.day);
 
-    return Form(
-      key: _formKey,
-      autovalidateMode: AutovalidateMode.onUserInteraction,
-      child: ListView(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          AppSpacing.lg,
-          AppSpacing.md,
-          AppSpacing.lg,
-          AppSpacing.xl,
-        ),
-        children: <Widget>[
-          Text(
-            hospital.name,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          _SectionLabel(text: l10n.bookingDetail),
-          AppDropdown<int>(
-            label: l10n.bookingNewborn,
-            prefixIcon: const Icon(Icons.child_care_outlined),
-            value: selectedNewbornId,
-            items: <DropdownMenuItem<int>>[
-              for (final newborn in newborns)
-                DropdownMenuItem<int>(
-                  value: newborn.id,
-                  child: Text(
-                    newborn.fullName.isNotEmpty
-                        ? newborn.fullName
-                        : l10n.bookingNewborn,
-                  ),
-                ),
-            ],
-            onChanged: (value) => setState(() => _newbornId = value),
-            validator: (value) => value == null ? l10n.errorValidation : null,
-          ),
-          if (units.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.md),
-            AppDropdown<int>(
-              label: l10n.bookingSelectUnit,
-              prefixIcon: const Icon(Icons.meeting_room_outlined),
-              value: selectedUnit?.id,
-              items: <DropdownMenuItem<int>>[
-                for (final unit in units)
-                  DropdownMenuItem<int>(
-                    value: unit.id,
-                    child: Text(
-                      unit.name.isNotEmpty ? unit.name : l10n.bookingUnit,
+    return Column(
+      children: <Widget>[
+        Expanded(
+          child: Form(
+            key: _formKey,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: ListView(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacing.lg,
+                AppSpacing.xs,
+                AppSpacing.lg,
+                AppSpacing.xl,
+              ),
+              children: <Widget>[
+                _HospitalSummaryCard(hospital: hospital),
+                const SizedBox(height: AppSpacing.md),
+                _ReportedNote(hospital: hospital, l10n: l10n),
+                const SizedBox(height: AppSpacing.xl),
+                _FormSection(
+                  icon: Icons.event_note_rounded,
+                  title: l10n.bookingSectionRequest,
+                  children: <Widget>[
+                    AppDropdown<int>(
+                      label: l10n.bookingNewborn,
+                      prefixIcon: const Icon(Icons.child_care_outlined),
+                      value: selectedNewbornId,
+                      items: <DropdownMenuItem<int>>[
+                        for (final newborn in newborns)
+                          DropdownMenuItem<int>(
+                            value: newborn.id,
+                            child: Text(
+                              newborn.fullName.isNotEmpty
+                                  ? newborn.fullName
+                                  : l10n.bookingNewborn,
+                            ),
+                          ),
+                      ],
+                      onChanged: (value) => setState(() => _newbornId = value),
+                      validator: (value) =>
+                          value == null ? l10n.errorValidation : null,
                     ),
-                  ),
+                    if (units.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: AppSpacing.md),
+                      AppDropdown<int>(
+                        label: l10n.bookingSelectUnit,
+                        prefixIcon: const Icon(Icons.meeting_room_outlined),
+                        value: selectedUnit?.id,
+                        items: <DropdownMenuItem<int>>[
+                          for (final unit in units)
+                            DropdownMenuItem<int>(
+                              value: unit.id,
+                              child: Text(
+                                unit.name.isNotEmpty
+                                    ? unit.name
+                                    : l10n.bookingUnit,
+                              ),
+                            ),
+                        ],
+                        onChanged: (value) => setState(() => _unitId = value),
+                      ),
+                    ],
+                    if (selectedUnit != null) ...<Widget>[
+                      const SizedBox(height: AppSpacing.sm),
+                      _SelectedUnitNote(unit: selectedUnit, l10n: l10n),
+                    ],
+                    const SizedBox(height: AppSpacing.md),
+                    AppTextField(
+                      label: l10n.bookingQuantity,
+                      controller: _quantityController,
+                      prefixIcon: Icons.numbers_outlined,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: <TextInputFormatter>[
+                        FilteringTextInputFormatter.digitsOnly,
+                      ],
+                      validator: (value) {
+                        final quantity = int.tryParse(value?.trim() ?? '');
+                        if (quantity == null || quantity < 1) {
+                          return l10n.errorValidation;
+                        }
+                        if (capacity <= 0) return l10n.bookingNoCapacity;
+                        if (quantity > capacity) {
+                          return l10n.bookingCapacityError;
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    AppDateField(
+                      label: l10n.bookingStartDate,
+                      controller: _startDateController,
+                      firstDate: firstDate,
+                      lastDate: lastDate,
+                      onPicked: (date) => setState(() => _startDate = date),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    AppDateField(
+                      label: l10n.bookingEndDate,
+                      controller: _endDateController,
+                      firstDate: firstDate,
+                      lastDate: lastDate,
+                      onPicked: (date) => setState(() => _endDate = date),
+                      validator: (_) {
+                        final start = _startDate;
+                        final end = _endDate;
+                        if (start != null &&
+                            end != null &&
+                            end.isBefore(start)) {
+                          return l10n.errorValidation;
+                        }
+                        return null;
+                      },
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.md),
+                _FormSection(
+                  icon: Icons.family_restroom_rounded,
+                  title: l10n.bookingSectionGuardian,
+                  children: <Widget>[
+                    AppTextField(
+                      label: l10n.bookingGuardianName,
+                      controller: _guardianNameController,
+                      prefixIcon: Icons.person_outline,
+                      capitalization: TextCapitalization.words,
+                      validator: (value) =>
+                          value == null || value.trim().isEmpty
+                          ? l10n.errorValidation
+                          : null,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    AppTextField(
+                      label: l10n.bookingGuardianPhone,
+                      controller: _guardianPhoneController,
+                      prefixIcon: Icons.phone_outlined,
+                      keyboardType: TextInputType.phone,
+                      validator: (value) =>
+                          value == null || value.trim().isEmpty
+                          ? l10n.errorValidation
+                          : null,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    AppTextField(
+                      label: l10n.bookingRelationship,
+                      controller: _relationshipController,
+                      prefixIcon: Icons.favorite_border_rounded,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.md),
+                _FormSection(
+                  icon: Icons.medical_information_outlined,
+                  title: l10n.bookingMedicalInfo,
+                  children: <Widget>[
+                    AppTextField(
+                      label: l10n.bookingMedicalInfo,
+                      controller: _medicalController,
+                      maxLines: 3,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    AppTextField(
+                      label: l10n.bookingCareDetails,
+                      controller: _careController,
+                      maxLines: 3,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    AppTextField(
+                      label: l10n.bookingCurrentLocation,
+                      controller: _locationController,
+                      prefixIcon: Icons.place_outlined,
+                      maxLines: 2,
+                    ),
+                  ],
+                ),
               ],
-              onChanged: (value) => setState(() => _unitId = value),
             ),
-          ],
-          const SizedBox(height: AppSpacing.md),
-          AppTextField(
-            label: l10n.bookingQuantity,
-            controller: _quantityController,
-            prefixIcon: Icons.numbers_outlined,
-            keyboardType: TextInputType.number,
-            inputFormatters: <TextInputFormatter>[
-              FilteringTextInputFormatter.digitsOnly,
-            ],
-            validator: (value) {
-              final quantity = int.tryParse(value?.trim() ?? '');
-              if (quantity == null || quantity < 1) {
-                return l10n.errorValidation;
+          ),
+        ),
+        _SubmitBar(
+          hint: l10n.bookingValidUntil,
+          submitting: _submitting,
+          onSubmit: () => _submit(
+            hospitalId: hospital.id,
+            newbornId: selectedNewbornId ?? 0,
+            unit: selectedUnit,
+            l10n: l10n,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _BookingHeader extends StatelessWidget {
+  const _BookingHeader({required this.title, required this.subtitle});
+
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.lg,
+        AppSpacing.sm,
+      ),
+      child: Row(
+        children: <Widget>[
+          GlassIconButton(
+            icon: Directionality.of(context) == TextDirection.rtl
+                ? Icons.arrow_forward_rounded
+                : Icons.arrow_back_rounded,
+            tooltip: AppLocalizations.of(context).back,
+            onPressed: () {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go('/');
               }
-              if (capacity <= 0) return l10n.bookingNoCapacity;
-              if (quantity > capacity) return l10n.bookingCapacityError;
-              return null;
             },
           ),
-          const SizedBox(height: AppSpacing.md),
-          AppDateField(
-            label: l10n.bookingStartDate,
-            controller: _startDateController,
-            firstDate: firstDate,
-            lastDate: lastDate,
-            onPicked: (date) => setState(() => _startDate = date),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          AppDateField(
-            label: l10n.bookingEndDate,
-            controller: _endDateController,
-            firstDate: firstDate,
-            lastDate: lastDate,
-            onPicked: (date) => setState(() => _endDate = date),
-            validator: (_) {
-              final start = _startDate;
-              final end = _endDate;
-              if (start != null && end != null && end.isBefore(start)) {
-                return l10n.errorValidation;
-              }
-              return null;
-            },
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          _SectionLabel(text: l10n.bookingGuardianName),
-          AppTextField(
-            label: l10n.bookingGuardianName,
-            controller: _guardianNameController,
-            prefixIcon: Icons.person_outline,
-            capitalization: TextCapitalization.words,
-            validator: (value) => value == null || value.trim().isEmpty
-                ? l10n.errorValidation
-                : null,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          AppTextField(
-            label: l10n.bookingGuardianPhone,
-            controller: _guardianPhoneController,
-            prefixIcon: Icons.phone_outlined,
-            keyboardType: TextInputType.phone,
-            validator: (value) => value == null || value.trim().isEmpty
-                ? l10n.errorValidation
-                : null,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          AppTextField(
-            label: l10n.bookingRelationship,
-            controller: _relationshipController,
-            prefixIcon: Icons.family_restroom_outlined,
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          _SectionLabel(text: l10n.bookingMedicalInfo),
-          AppTextField(
-            label: l10n.bookingMedicalInfo,
-            controller: _medicalController,
-            maxLines: 3,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          AppTextField(
-            label: l10n.bookingCareDetails,
-            controller: _careController,
-            maxLines: 3,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          AppTextField(
-            label: l10n.bookingCurrentLocation,
-            controller: _locationController,
-            maxLines: 2,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Icon(
-                Icons.info_outline,
-                size: 18,
-                color: theme.colorScheme.primary,
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    start: AppSpacing.xs,
-                  ),
-                  child: Text(
-                    l10n.bookingValidUntil,
-                    style: theme.textTheme.bodySmall,
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: AppColors.navy,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          PrimaryButton(
-            label: l10n.bookingSubmit,
-            width: double.infinity,
-            loading: _submitting,
-            onPressed: () => _submit(
-              hospitalId: hospital.id,
-              newbornId: selectedNewbornId ?? 0,
-              unit: selectedUnit,
-              l10n: l10n,
+                Text(
+                  subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: AppColors.gray500,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -396,21 +484,359 @@ class _BookingFormPageState extends ConsumerState<BookingFormPage> {
   }
 }
 
-class _SectionLabel extends StatelessWidget {
-  const _SectionLabel({required this.text});
+class _HospitalSummaryCard extends StatelessWidget {
+  const _HospitalSummaryCard({required this.hospital});
 
-  final String text;
+  final HospitalSummary hospital;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.md),
-      child: Text(
-        text,
-        style: theme.textTheme.titleSmall?.copyWith(
-          color: theme.colorScheme.primary,
-          fontWeight: FontWeight.w700,
+    final location = hospital.locationLabel;
+    final address = hospital.address.trim();
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: AppDecorations.card(radius: AppSpacing.radiusXl),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          _HospitalThumb(url: hospital.displayImageUrl),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  hospital.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: AppColors.navy,
+                    fontWeight: FontWeight.w800,
+                    height: 1.3,
+                  ),
+                ),
+                if (address.isNotEmpty || location.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 4),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      const Icon(
+                        Icons.location_on_rounded,
+                        size: 14,
+                        color: AppColors.primary,
+                      ),
+                      const SizedBox(width: 3),
+                      Expanded(
+                        child: Text(
+                          address.isNotEmpty && location.isNotEmpty
+                              ? '$address · $location'
+                              : address.isNotEmpty
+                              ? address
+                              : location,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: AppColors.onSurfaceMuted,
+                            height: 1.35,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: AppSpacing.sm),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: AvailabilityBadge(hospital: hospital, compact: true),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HospitalThumb extends StatelessWidget {
+  const _HospitalThumb({required this.url});
+
+  final String? url;
+
+  @override
+  Widget build(BuildContext context) {
+    final fallback = Container(
+      decoration: const BoxDecoration(gradient: AppColors.deepGradient),
+      child: const Icon(
+        Icons.local_hospital_rounded,
+        size: 26,
+        color: Colors.white,
+      ),
+    );
+    final imageUrl = url;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+      child: SizedBox(
+        width: 58,
+        height: 58,
+        child: imageUrl == null || imageUrl.isEmpty
+            ? fallback
+            : CachedNetworkImage(
+                imageUrl: imageUrl,
+                fit: BoxFit.cover,
+                memCacheWidth: 160,
+                placeholder: (context, url) => fallback,
+                errorWidget: (context, url, error) => fallback,
+              ),
+      ),
+    );
+  }
+}
+
+class _ReportedNote extends StatelessWidget {
+  const _ReportedNote({required this.hospital, required this.l10n});
+
+  final HospitalSummary hospital;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final updated = hospital.latestAvailabilityUpdatedAt;
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: AppColors.goldSoft,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+        border: Border.all(color: AppColors.gold.withValues(alpha: 0.55)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          const Icon(
+            Icons.verified_user_outlined,
+            size: 18,
+            color: AppColors.warning,
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  l10n.hospitalAvailabilityNote,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.warning,
+                    height: 1.45,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                if (updated != null) ...<Widget>[
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.hospitalUpdated(
+                      DateFormat.yMMMd(l10n.localeName)
+                          .add_Hm()
+                          .format(updated.toLocal()),
+                    ),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: AppColors.warning.withValues(alpha: 0.9),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SelectedUnitNote extends StatelessWidget {
+  const _SelectedUnitNote({required this.unit, required this.l10n});
+
+  final IncubatorUnit unit;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final price = unit.price > 0
+        ? NumberFormat.currency(
+            locale: l10n.localeName,
+            name: 'EGP',
+          ).format(unit.price)
+        : l10n.hospitalPriceUnavailable;
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceMuted,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              const Icon(
+                Icons.crib_rounded,
+                size: 17,
+                color: AppColors.primary,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  unit.availableCapacity > 0
+                      ? '${l10n.hospitalAvailableBeds(unit.availableCapacity)} '
+                            '${l10n.availabilityReportedSuffix}'
+                      : l10n.bookingNoCapacity,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: unit.availableCapacity > 0
+                        ? AppColors.success
+                        : AppColors.warning,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '${l10n.hospitalPrice}: $price',
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: AppColors.onSurfaceMuted,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FormSection extends StatelessWidget {
+  const _FormSection({
+    required this.icon,
+    required this.title,
+    required this.children,
+  });
+
+  final IconData icon;
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: AppDecorations.card(radius: AppSpacing.radiusXl),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  gradient: AppColors.tealGradient,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, size: 19, color: Colors.white),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: AppColors.navy,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          ...children,
+        ],
+      ),
+    );
+  }
+}
+
+class _SubmitBar extends StatelessWidget {
+  const _SubmitBar({
+    required this.hint,
+    required this.submitting,
+    required this.onSubmit,
+  });
+
+  final String hint;
+  final bool submitting;
+  final VoidCallback onSubmit;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: const Border(top: BorderSide(color: AppColors.border)),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: AppColors.navy.withValues(alpha: 0.08),
+            blurRadius: 18,
+            offset: const Offset(0, -6),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.md,
+          AppSpacing.lg,
+          AppSpacing.md,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                const Icon(
+                  Icons.info_outline_rounded,
+                  size: 15,
+                  color: AppColors.primary,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    hint,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: AppColors.onSurfaceMuted,
+                      height: 1.35,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            PrimaryButton(
+              label: AppLocalizations.of(context).bookingSubmit,
+              width: double.infinity,
+              icon: Icons.send_rounded,
+              loading: submitting,
+              onPressed: onSubmit,
+            ),
+          ],
         ),
       ),
     );

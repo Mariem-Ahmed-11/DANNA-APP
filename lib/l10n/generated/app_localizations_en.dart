@@ -395,11 +395,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeLocationMap => 'Map';
 
   @override
-  String get homeHeroTitle => 'The right nursery for your baby, sooner';
+  String get homeHeroTitle => 'Find the Right Nursery for Your Baby';
 
   @override
   String get homeReportedData =>
       'Reported information and latest visible update';
+
+  @override
+  String get homeBrandKicker => 'Newborn care';
+
+  @override
+  String get homeHeroSearchHint => 'Search hospitals';
+
+  @override
+  String get homeExploreCare => 'Explore care';
+
+  @override
+  String get homeReportedShort => 'Reported by hospitals';
+
+  @override
+  String get homeHospitalBadge => 'NICU directory';
+
+  @override
+  String get homeStoreBadge => 'Newborn essentials';
+
+  @override
+  String get homeTrustNote =>
+      'Availability is reported by hospitals and can change. A booking request is not a confirmed booking.';
 
   @override
   String get homeDailyTip => 'Daily tip';
@@ -410,6 +432,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homePhotoDisclaimer => 'Illustrative design data only';
+
+  @override
+  String get homeNearbyLockedTitle =>
+      'Nearby hospitals appear after you set your location';
+
+  @override
+  String get homeNearbyLockedBody =>
+      'Set your location so we can sort hospitals by distance.';
+
+  @override
+  String get homeCommunityPreviewBody =>
+      'Share your experience and read stories from other parents.';
+
+  @override
+  String get homeCommunityPreviewAction => 'Open community';
+
+  @override
+  String get homeDoctorPreviewNote =>
+      'Design preview. Hospital-managed profiles will replace these names.';
+
+  @override
+  String get homeDisclaimer =>
+      'Availability is reported by hospitals. A booking request is not a confirmed booking and does not guarantee medical acceptance.';
 
   @override
   String get searchTitle => 'Search hospitals';
@@ -485,6 +530,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Turn on location to sort hospitals by distance.';
 
   @override
+  String get exploreMapMode => 'Map';
+
+  @override
+  String get exploreListMode => 'List';
+
+  @override
+  String get exploreOpenMap => 'Open full map';
+
+  @override
+  String get exploreMapHint => 'Tap a pin to open the hospital details';
+
+  @override
   String get hospitalDetails => 'Hospital details';
 
   @override
@@ -533,6 +590,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hospitalAvailabilityNote =>
       'Reported by the hospital; confirm after your request is reviewed.';
+
+  @override
+  String get hospitalBookingRequest => 'Booking request';
+
+  @override
+  String get hospitalReportedWarning =>
+      'Availability is reported information and is not a guarantee of a place or medical acceptance. Sending a request does not confirm a booking.';
 
   @override
   String hospitalUpdated(String time) {
@@ -647,6 +711,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Hospital coordinates have not been published yet, so they cannot be placed on the map.';
 
   @override
+  String get nearbyLocationNeededTitle => 'We need your location';
+
+  @override
+  String get nearbyLocationNeededBody =>
+      'Allow location access to see the nearest hospitals and place you on the map.';
+
+  @override
   String get yourLocation => 'Your location';
 
   @override
@@ -727,6 +798,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get availabilityUnknown => 'Not reported';
 
   @override
+  String get availabilityReportedSuffix => '(reported)';
+
+  @override
   String get savedTitle => 'Saved hospitals';
 
   @override
@@ -795,6 +869,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingMedicalInfo => 'Medical information';
+
+  @override
+  String get bookingSectionRequest => 'Request details';
+
+  @override
+  String get bookingSectionGuardian => 'Guardian details';
 
   @override
   String get bookingCareDetails => 'Required care details';
@@ -1125,6 +1205,177 @@ class AppLocalizationsEn extends AppLocalizations {
       'I have read and agree to the privacy policy and terms of service.';
 
   @override
+  String get legalPrivacySubtitle => 'How DANNA handles your information';
+
+  @override
+  String get legalTermsSubtitle => 'The rules that apply when you use DANNA';
+
+  @override
+  String get legalUpdated => 'Draft for review · December 2026';
+
+  @override
+  String get legalPrivacyLead =>
+      'DANNA helps families find newborn care, send booking requests, connect with other parents, and browse a demo store. This policy explains what the app actually handles and the choices available to you.';
+
+  @override
+  String get legalTermsLead =>
+      'These terms explain how DANNA works, what to expect from hospital information and booking requests, and the rules for the community and store previews.';
+
+  @override
+  String get legalPendingTitle => 'Before publication';
+
+  @override
+  String get legalPendingBody =>
+      'These items are not configured in this build and must be confirmed before publishing:\n• Official support contact and legal entity name.\n• Server-side password hashing, data-retention periods, and backup policy.\n• Account deletion and data-export process.\n• Any security certifications or audit reports.';
+
+  @override
+  String get privacyIntroTitle => 'Introduction';
+
+  @override
+  String get privacyIntroBody =>
+      'DANNA is a discovery and request app for newborn care. You can browse hospitals and doctors, send a booking request to a hospital, use an in-app message thread, read and write community posts in a preview space, and explore a demo store.\n\nThis policy describes the information the mobile app handles to provide those features. It applies to the DANNA mobile app and not to hospitals, clinics, or other websites that have their own policies.';
+
+  @override
+  String get privacyCollectTitle => 'Information we collect';
+
+  @override
+  String get privacyCollectBody =>
+      'DANNA handles the following categories of information:\n\n• Account details: name, email address, phone number, preferred language, and the fact that you accepted the privacy policy and terms when you registered.\n• Patient profile: address, city, governorate, and an emergency contact name and phone number that you choose to add.\n• Newborn details: name, date of birth, gender, medical notes, required care details, and current location that you enter for a newborn.\n• Booking details: the selected hospital, requested dates, number of places, guardian name and phone, relationship, medical information, required care, and current location. Documents you choose to upload are also handled.\n• Messages: the subject and content of threads you create with a hospital.\n• Device preferences: language, onboarding completion, and the last time you viewed booking or message updates. These are stored on your device.\n• Location: approximate or precise coordinates, only when you choose to use location features.';
+
+  @override
+  String get privacyUseTitle => 'How we use information';
+
+  @override
+  String get privacyUseBody =>
+      'We use information to:\n\n• create and secure your account and keep you signed in;\n• show hospitals, doctors, and availability information;\n• sort hospitals by distance when you allow location access;\n• send your booking request and documents to the hospital you selected;\n• support in-app messaging about a booking;\n• remember your language and onboarding choices;\n• show booking and message updates in the app; and\n• protect the service, prevent abuse, and troubleshoot errors.\n\nDANNA does not use your information for advertising, and this build does not include third-party advertising or analytics SDKs.';
+
+  @override
+  String get privacyLocationTitle => 'Location information';
+
+  @override
+  String get privacyLocationBody =>
+      'Location access is optional. If you allow it, the app reads your device\'s current position and may ask the platform geocoder for a readable place name. Coordinates are used to calculate distance to hospitals and to centre the nearby map. You can also search for a place by name or pick a point on the map instead.\n\nDANNA does not track your location in the background and does not keep a location history. The selected location is held in memory while the app is running. Map tiles are loaded from OpenStreetMap, which receives the technical request needed to display the map.';
+
+  @override
+  String get privacyAccountTitle => 'Account information';
+
+  @override
+  String get privacyAccountBody =>
+      'Registration requires your name, email address, phone number, password, and preferred language. Your password is sent to the DANNA backend and is not stored by the mobile app; the app stores only an authentication token in the device\'s secure storage. The token is used to keep you signed in and is removed when you sign out or when the server rejects the session.\n\nYou can review your account details in Profile and update your patient profile and newborn records where the app offers editing.';
+
+  @override
+  String get privacyBookingTitle => 'Hospital and booking information';
+
+  @override
+  String get privacyBookingBody =>
+      'Availability shown in DANNA is reported by hospitals and may change. A booking request is not a confirmed reservation. When you submit a request, the selected hospital receives the details you entered and any documents you upload so it can review the request. The hospital decides whether to accept, decline, or otherwise respond. You should not rely on a request until the app shows a confirmed status.\n\nUploaded documents are sent to the backend and are available to the hospital handling the request. The app can request a time-limited download link for a document.';
+
+  @override
+  String get privacySecurityTitle => 'Data protection and security';
+
+  @override
+  String get privacySecurityBody =>
+      'DANNA sends API traffic over HTTPS and keeps the session token in the platform\'s secure storage. Access to account data requires an authenticated session, and the app signs you out if the server rejects the token.\n\nThis build does not claim independent security certifications. Server-side encryption at rest, audit logging, retention periods, and backup handling are determined by the backend operator and must be confirmed before publication.';
+
+  @override
+  String get privacySharingTitle => 'Information sharing';
+
+  @override
+  String get privacySharingBody =>
+      'DANNA shares information only as needed for the features above:\n\n• with the hospital you select, including your booking details, guardian contact information, and uploaded documents;\n• with the hosting and infrastructure provider that runs the DANNA backend and API;\n• with OpenStreetMap when map tiles are loaded; and\n• with the platform geocoder when you request a place name.\n\nDANNA does not sell your information, and this build contains no advertising networks or third-party analytics SDKs. Information may be disclosed if required by law or to protect the safety and rights of users.';
+
+  @override
+  String get privacyRightsTitle => 'Your rights';
+
+  @override
+  String get privacyRightsBody =>
+      'Depending on the law that applies to you, you may have the right to access, correct, or delete your information, object to certain processing, or request a copy of your data.\n\nIn the app, you can review your account details and update your patient profile and newborn records where editing is offered. Account deletion and data export are not available in this build. Until those flows are implemented, requests must be handled by the DANNA support team once an official contact is configured.';
+
+  @override
+  String get privacyContactTitle => 'Contact us';
+
+  @override
+  String get privacyContactBody =>
+      'For privacy questions, account requests, or data concerns, contact the DANNA support team using the official address that will be published with this policy.\n\nThe official privacy contact is not configured in this build. Add the support email and legal entity name before publishing.';
+
+  @override
+  String get termsIntroTitle => 'Introduction and acceptance';
+
+  @override
+  String get termsIntroBody =>
+      'These terms govern your use of the DANNA mobile app. By creating an account or using the app, you agree to these terms and to the privacy policy. If you do not agree, do not use the app.\n\nDANNA is a discovery and request tool for newborn-care services. It is not a hospital, clinic, medical provider, or emergency service.';
+
+  @override
+  String get termsAccountTitle => 'Account responsibilities';
+
+  @override
+  String get termsAccountBody =>
+      'You are responsible for the accuracy of the information you provide and for keeping your login credentials secure. Do not share your account or use another person\'s account. You must be legally able to accept these terms; if you are using DANNA for a child, you confirm that you are their parent or legal guardian.\n\nTell the DANNA team promptly if you believe your account has been accessed without permission. A support contact is not configured in this build; see the contact section.';
+
+  @override
+  String get termsDiscoveryTitle => 'Using hospital discovery';
+
+  @override
+  String get termsDiscoveryBody =>
+      'DANNA lets you browse hospitals and doctors, view reported availability, search by name or area, and use a map. Listings and distance results depend on the information returned by the backend and on the location you choose. You are responsible for confirming that a hospital or doctor is suitable for your needs.';
+
+  @override
+  String get termsAvailabilityTitle => 'Availability information';
+
+  @override
+  String get termsAvailabilityBody =>
+      'Availability, incubator counts, and nursery information are reported by hospitals and can change at any time. DANNA does not guarantee that a place is available, that a hospital will accept a request, or that the information is complete or current. Always confirm directly with the hospital before travelling or making decisions about care.\n\nDANNA is not an emergency service. If you or your baby need urgent help, contact your local emergency number or the nearest hospital immediately.';
+
+  @override
+  String get termsBookingTitle => 'Booking requests and confirmation';
+
+  @override
+  String get termsBookingBody =>
+      'Submitting a booking request does not reserve a place and does not create a confirmed booking. The hospital must review the request and respond. A request may be declined, may be limited by reported capacity, or may require additional information or documents.\n\nA booking is confirmed only when the app or the hospital tells you it is confirmed. You are responsible for the accuracy of the dates, contact details, medical information, and documents you submit.';
+
+  @override
+  String get termsCommunityTitle => 'Community guidelines';
+
+  @override
+  String get termsCommunityBody =>
+      'The community area in this build is a preview. Posts and comments are held in memory, are not sent to the backend, and reset when the session ends. Do not rely on the community for medical advice.\n\nWhen you use community features, be respectful, do not post another person\'s private information, do not impersonate anyone, and do not post harmful, misleading, or unlawful content. Content that violates these rules may be removed once moderation tools are available.';
+
+  @override
+  String get termsStoreTitle => 'Store and demo transactions';
+
+  @override
+  String get termsStoreBody =>
+      'The Store in this build is a demonstration. Products, prices, carts, checkout, and orders are sample data handled in memory. No payment is taken, no order is sent to a seller, and no delivery is arranged.\n\nDo not enter real payment card details or rely on the Store for a real purchase. Any future real store will be covered by separate terms and payment information.';
+
+  @override
+  String get termsMedicalTitle => 'Medical disclaimer';
+
+  @override
+  String get termsMedicalBody =>
+      'DANNA does not provide medical advice, diagnosis, or treatment. Information in the app, including hospital listings, doctor profiles, availability notes, and community posts, is for general information only and is not a substitute for advice from a qualified healthcare professional.\n\nAlways seek the guidance of a doctor or other qualified provider for questions about your or your baby\'s health. Never delay care because of something you read in the app.';
+
+  @override
+  String get termsLiabilityTitle => 'Limitation of responsibility';
+
+  @override
+  String get termsLiabilityBody =>
+      'DANNA is provided on an \'as is\' basis to the extent permitted by law. We do not promise that the app will always be available or error-free, or that reported availability will be accurate. Hospitals, doctors, and other providers are independent; DANNA is not responsible for their services or decisions.\n\nTo the extent permitted by law, DANNA is not liable for indirect or consequential loss arising from reliance on reported availability, a booking request, community content, or demo store information. Nothing in these terms excludes liability that cannot be excluded by law.';
+
+  @override
+  String get termsChangesTitle => 'Changes to these terms';
+
+  @override
+  String get termsChangesBody =>
+      'We may update these terms as the app changes. The current version will be shown on this page, and the effective date will be updated. If you continue to use DANNA after a change, you accept the updated terms. If you do not agree, you should stop using the app.';
+
+  @override
+  String get termsContactTitle => 'Contact us';
+
+  @override
+  String get termsContactBody =>
+      'Questions about these terms can be sent to the DANNA team once an official support contact is published.\n\nThe contact address and legal entity name are not configured in this build and must be added before release.';
+
+  @override
   String get mapTitle => 'Map';
 
   @override
@@ -1142,6 +1393,460 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapZoomOut => 'Zoom out';
+
+  @override
+  String get doctorsTitle => 'Doctors';
+
+  @override
+  String doctorsCount(int count) {
+    return '$count doctors';
+  }
+
+  @override
+  String get doctorSearchHint => 'Search by doctor or hospital';
+
+  @override
+  String get doctorSpecialtyAll => 'All';
+
+  @override
+  String get doctorSpecialtyNeonatology => 'Neonatology';
+
+  @override
+  String get doctorSpecialtyPediatrics => 'Pediatrics';
+
+  @override
+  String get doctorSpecialtyPreterm => 'Preterm care';
+
+  @override
+  String get doctorVerified => 'Verified';
+
+  @override
+  String doctorExperienceYears(int count) {
+    return '$count years experience';
+  }
+
+  @override
+  String get doctorAvailableToday => 'Available today';
+
+  @override
+  String get doctorAvailableTomorrow => 'Available tomorrow';
+
+  @override
+  String get doctorUnavailable => 'Unavailable';
+
+  @override
+  String get doctorNoResults => 'No doctors found';
+
+  @override
+  String get doctorNoResultsBody =>
+      'Try a different name, hospital or specialty.';
+
+  @override
+  String get doctorClearFilters => 'Clear filters';
+
+  @override
+  String get doctorDemoNote =>
+      'Sample data. Verified hospitals provide doctors’ details and photos.';
+
+  @override
+  String get doctorDetails => 'Doctor details';
+
+  @override
+  String get doctorAbout => 'About';
+
+  @override
+  String get doctorQualifications => 'Qualifications';
+
+  @override
+  String get doctorWorkplace => 'Workplace';
+
+  @override
+  String get doctorContact => 'Contact';
+
+  @override
+  String get doctorFindHospital => 'Find a hospital';
+
+  @override
+  String get doctorBookingNote =>
+      'Doctor appointments are arranged through the hospital. Search hospitals to send a request.';
+
+  @override
+  String get doctorCall => 'Call';
+
+  @override
+  String get doctorEmail => 'Email';
+
+  @override
+  String get doctorContactSheetTitle => 'Contact doctor';
+
+  @override
+  String get doctorNotFound => 'Doctor not found';
+
+  @override
+  String get doctorNotFoundBody =>
+      'This doctor profile is no longer available.';
+
+  @override
+  String get doctorDemoContactNote =>
+      'Demo contact details for this design preview.';
+
+  @override
+  String get storeTitle => 'Baby Store';
+
+  @override
+  String get storeDemoSubtitle => 'Demo catalog — not a live shop yet.';
+
+  @override
+  String get storeSearchHint => 'Search products';
+
+  @override
+  String get storeCategoryAll => 'All';
+
+  @override
+  String get storeCategoryClothing => 'Baby Clothing';
+
+  @override
+  String get storeCategoryFeeding => 'Feeding';
+
+  @override
+  String get storeCategoryCare => 'Baby Care';
+
+  @override
+  String get storeCategoryHygiene => 'Hygiene';
+
+  @override
+  String get storeCategorySleeping => 'Sleeping';
+
+  @override
+  String get storeCategoryToys => 'Toys';
+
+  @override
+  String get storeCategoryEssentials => 'Newborn Essentials';
+
+  @override
+  String get storeProductDetails => 'Product details';
+
+  @override
+  String get storeAddToCart => 'Add to cart';
+
+  @override
+  String get storeAddedToCart => 'Added to cart';
+
+  @override
+  String get storeCart => 'Cart';
+
+  @override
+  String get storeCartEmpty => 'Your cart is empty';
+
+  @override
+  String get storeCartEmptyBody => 'Add a few essentials to get started.';
+
+  @override
+  String get storeBrowseStore => 'Browse store';
+
+  @override
+  String get storeSubtotal => 'Subtotal';
+
+  @override
+  String get storeCheckout => 'Checkout';
+
+  @override
+  String get storeClearCart => 'Clear cart';
+
+  @override
+  String get storeQuantity => 'Quantity';
+
+  @override
+  String get storeIncreaseQuantity => 'Increase quantity';
+
+  @override
+  String get storeDecreaseQuantity => 'Decrease quantity';
+
+  @override
+  String get storeRemove => 'Remove';
+
+  @override
+  String get storeCurrency => 'EGP';
+
+  @override
+  String get storeDemoNote =>
+      'Demo catalog. Products, prices and orders are for design preview only.';
+
+  @override
+  String get storeCheckoutTitle => 'Checkout';
+
+  @override
+  String get storeCustomerName => 'Full name';
+
+  @override
+  String get storePhone => 'Phone';
+
+  @override
+  String get storeAddress => 'Delivery address';
+
+  @override
+  String get storeNotes => 'Order notes';
+
+  @override
+  String get storeOrderSummary => 'Order summary';
+
+  @override
+  String storeItemsCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get storePaymentNote => 'Demo checkout. No payment is collected.';
+
+  @override
+  String get storePlaceOrder => 'Place demo order';
+
+  @override
+  String get storeOrderPlaced => 'Demo order placed';
+
+  @override
+  String get storeOrdersTitle => 'Orders';
+
+  @override
+  String get storeOrdersEmpty => 'No orders yet';
+
+  @override
+  String get storeOrdersEmptyBody => 'Your demo orders will appear here.';
+
+  @override
+  String storeOrderReference(String reference) {
+    return 'Reference $reference';
+  }
+
+  @override
+  String get storeOrderStatusDemo => 'Demo order';
+
+  @override
+  String get storeOrderTotal => 'Total';
+
+  @override
+  String get storeViewOrders => 'View orders';
+
+  @override
+  String get storeContinueShopping => 'Continue shopping';
+
+  @override
+  String get storeSearchNoResults => 'No products found';
+
+  @override
+  String get storeSearchNoResultsBody => 'Try another search or category.';
+
+  @override
+  String get storeClearFilters => 'Clear filters';
+
+  @override
+  String get storeProductNotFound => 'Product not found';
+
+  @override
+  String get storeProductNotFoundBody =>
+      'This product is no longer in the demo catalog.';
+
+  @override
+  String get storeOrderPlacedBody =>
+      'This is a demo order and was not sent to a real store.';
+
+  @override
+  String get communityTitle => 'Community';
+
+  @override
+  String get communityDemoSubtitle =>
+      'Demo community preview — posts are sample content.';
+
+  @override
+  String get communityDemoNote =>
+      'This is a demo community. Posts and comments stay on this device for this session.';
+
+  @override
+  String get communityWritePost => 'Share a question or experience';
+
+  @override
+  String get communityComposerTitle => 'New post';
+
+  @override
+  String get communityComposerHint =>
+      'Share a question or experience with other parents…';
+
+  @override
+  String get communityComposerTopic => 'Topic';
+
+  @override
+  String get communityComposerNote =>
+      'Demo only. Posts are saved for this session and are not sent to a server.';
+
+  @override
+  String get communityPublish => 'Publish demo post';
+
+  @override
+  String get communityCancel => 'Cancel';
+
+  @override
+  String get communityComposerEmptyError =>
+      'Write something before publishing.';
+
+  @override
+  String get communityAllTopics => 'All';
+
+  @override
+  String get communityTopicNewbornCare => 'Newborn care';
+
+  @override
+  String get communityTopicFeeding => 'Feeding';
+
+  @override
+  String get communityTopicSleep => 'Sleep';
+
+  @override
+  String get communityTopicHospitals => 'Hospitals';
+
+  @override
+  String get communityTopicTips => 'Tips';
+
+  @override
+  String get communityLike => 'Like';
+
+  @override
+  String get communityUnlike => 'Unlike';
+
+  @override
+  String get communityComment => 'Comment';
+
+  @override
+  String get communityShare => 'Share';
+
+  @override
+  String get communityCommentsTitle => 'Comments';
+
+  @override
+  String communityCommentsCount(int count) {
+    return '$count comments';
+  }
+
+  @override
+  String get communityNoComments => 'No comments yet';
+
+  @override
+  String get communityNoCommentsBody => 'Be the first to reply.';
+
+  @override
+  String get communityAddCommentHint => 'Write a comment…';
+
+  @override
+  String get communitySend => 'Send';
+
+  @override
+  String get communityPostTitle => 'Post';
+
+  @override
+  String get communityPostNotFound => 'Post not found';
+
+  @override
+  String get communityPostNotFoundBody => 'This post is no longer available.';
+
+  @override
+  String get communityBackToFeed => 'Back to community';
+
+  @override
+  String get communitySampleLabel => 'Sample post';
+
+  @override
+  String get communityJustNow => 'Just now';
+
+  @override
+  String get communityYou => 'You';
+
+  @override
+  String get communityNoPosts => 'No posts yet';
+
+  @override
+  String get communityNoPostsBody =>
+      'Start the first conversation in this topic.';
+
+  @override
+  String get communityStartPost => 'Start a post';
+
+  @override
+  String get communityDisclaimer =>
+      'The community does not replace medical advice.';
+
+  @override
+  String get communityShareDemo => 'Sharing is a demo action in this preview.';
+
+  @override
+  String get communityPostPublished => 'Demo post published';
+
+  @override
+  String get homeCardHospitalsBody =>
+      'Find NICUs and reported nursery availability near you';
+
+  @override
+  String get homeCardDoctorsBody => 'Browse newborn and pediatric specialists';
+
+  @override
+  String get homeCardCommunityBody => 'Ask questions and share experiences';
+
+  @override
+  String get homeCardStoreBody => 'Everyday essentials for your newborn';
+
+  @override
+  String get hospitalsTitle => 'Hospitals';
+
+  @override
+  String get hospitalsSubtitle =>
+      'Reported nursery availability from the hospital directory';
+
+  @override
+  String get hospitalsSearchHint => 'Search hospitals by name or area';
+
+  @override
+  String get hospitalsSearchNoResults => 'No hospitals match your search';
+
+  @override
+  String get hospitalsSearchNoResultsBody =>
+      'Try a different hospital name, city or area.';
+
+  @override
+  String get hospitalsClearSearch => 'Clear search';
+
+  @override
+  String get hospitalsListTitle => 'All hospitals';
+
+  @override
+  String get hospitalsResultsTitle => 'Search results';
+
+  @override
+  String get hospitalsEmpty => 'No hospitals to show';
+
+  @override
+  String get hospitalsEmptyBody => 'Pull to refresh or check your connection.';
+
+  @override
+  String get hospitalsLocationBody =>
+      'Choose a location to see nearby hospitals and real distances.';
+
+  @override
+  String get hospitalsSetLocation => 'Set your location';
+
+  @override
+  String get hospitalsSortedByDistance =>
+      'Nearest first, based on your selected location';
+
+  @override
+  String get chooseLocationOnMap => 'Choose location on the map';
+
+  @override
+  String get pickLocationTitle => 'Pick a location';
+
+  @override
+  String get pickLocationBody =>
+      'Move the map so the pin sits on the area you want.';
+
+  @override
+  String get useThisLocation => 'Use this location';
 
   @override
   String get errorValidation => 'Please check the highlighted fields.';

@@ -9,6 +9,7 @@ import '../../../../core/theme/app_decorations.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/geo.dart';
 import '../../../../core/widgets/availability_badge.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
 /// Reusable hospital summary card used by Home, Explore, Nearby and Saved.
 class HospitalCard extends StatelessWidget {
@@ -30,8 +31,10 @@ class HospitalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final imageSize = compact ? 84.0 : 108.0;
     final location = hospital.locationLabel;
+    final updated = hospital.latestAvailabilityUpdatedAt;
 
     return Semantics(
       button: onTap != null,
@@ -124,6 +127,33 @@ class HospitalCard extends StatelessWidget {
                             distanceKm!.isFinite) ...<Widget>[
                           const SizedBox(height: 6),
                           _DistancePill(distance: Geo.formatKm(distanceKm!)),
+                        ],
+                        if (updated != null) ...<Widget>[
+                          const SizedBox(height: 6),
+                          Row(
+                            children: <Widget>[
+                              const Icon(
+                                Icons.schedule_rounded,
+                                size: 12,
+                                color: AppColors.gray400,
+                              ),
+                              const SizedBox(width: 4),
+                              Expanded(
+                                child: Text(
+                                  l10n.hospitalUpdated(
+                                    MaterialLocalizations.of(context)
+                                        .formatMediumDate(updated.toLocal()),
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: AppColors.onSurfaceMuted,
+                                    fontSize: 10,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ],
                       ],
                     ),

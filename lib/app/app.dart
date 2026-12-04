@@ -26,7 +26,7 @@ class _DannaAppState extends ConsumerState<DannaApp> {
   @override
   void initState() {
     super.initState();
-    _splashTimer = Timer(const Duration(milliseconds: 1500), () {
+    _splashTimer = Timer(const Duration(milliseconds: 2300), () {
       if (mounted) setState(() => _splashDurationElapsed = true);
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {

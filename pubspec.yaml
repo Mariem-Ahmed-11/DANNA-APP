@@ -55,6 +55,7 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
+    - assets/images/handoff/
     - assets/images/danna_logo.png
     - assets/images/mother_baby_hero.jpg
     - assets/images/baby_checkup.jpg
@@ -77,3 +78,14 @@ flutter:
     - assets/images/reference_store_product_5.jpg
     - assets/images/reference_store_product_6.jpg
     - assets/images/reference_store_banner.jpg
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Cairo-ExtraBold.ttf
+          weight: 800

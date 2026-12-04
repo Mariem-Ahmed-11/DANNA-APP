@@ -394,10 +394,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeLocationMap => 'الخريطة';
 
   @override
-  String get homeHeroTitle => 'حضّانة مناسبة لطفلك، في أسرع وقت';
+  String get homeHeroTitle => 'اعثري على الحضانة المناسبة لمولودك';
 
   @override
   String get homeReportedData => 'بيانات مُبلَّغ عنها وآخر تحديث ظاهر';
+
+  @override
+  String get homeBrandKicker => 'رعاية المواليد';
+
+  @override
+  String get homeHeroSearchHint => 'ابحثي عن مستشفى';
+
+  @override
+  String get homeExploreCare => 'اكتشفي الرعاية';
+
+  @override
+  String get homeReportedShort => 'بيانات مُبلَّغ عنها من المستشفيات';
+
+  @override
+  String get homeHospitalBadge => 'دليل الحضانات';
+
+  @override
+  String get homeStoreBadge => 'أساسيات المولود';
+
+  @override
+  String get homeTrustNote =>
+      'التوافر مُبلَّغ عنه من المستشفيات وقد يتغير. إرسال طلب الحجز لا يعني تأكيد الحجز.';
 
   @override
   String get homeDailyTip => 'نصيحة اليوم';
@@ -408,6 +430,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homePhotoDisclaimer => 'بيانات عرض تصميمية فقط وليست حقيقية';
+
+  @override
+  String get homeNearbyLockedTitle => 'أقرب المستشفيات تظهر بعد تحديد موقعك';
+
+  @override
+  String get homeNearbyLockedBody =>
+      'حدّدي موقعك علشان نرتّب المستشفيات حسب المسافة.';
+
+  @override
+  String get homeCommunityPreviewBody =>
+      'شاركي تجربتك واقري تجارب أولياء أمور تانيين.';
+
+  @override
+  String get homeCommunityPreviewAction => 'افتحي المجتمع';
+
+  @override
+  String get homeDoctorPreviewNote =>
+      'بيانات عرض تصميمية. ملفات الأطباء تُضاف من المستشفيات.';
+
+  @override
+  String get homeDisclaimer =>
+      'حالة التوافر معلومة مُبلَّغ عنها من المستشفيات. إرسال طلب الحجز لا يعني تأكيد الحجز ولا ضمان القبول الطبي.';
 
   @override
   String get searchTitle => 'البحث عن مستشفيات';
@@ -482,6 +526,18 @@ class AppLocalizationsAr extends AppLocalizations {
       'فعّل الموقع لترتيب المستشفيات حسب المسافة.';
 
   @override
+  String get exploreMapMode => 'الخريطة';
+
+  @override
+  String get exploreListMode => 'قائمة';
+
+  @override
+  String get exploreOpenMap => 'افتحي الخريطة';
+
+  @override
+  String get exploreMapHint => 'اضغطي على علامة لفتح تفاصيل المستشفى';
+
+  @override
   String get hospitalDetails => 'تفاصيل المستشفى';
 
   @override
@@ -530,6 +586,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get hospitalAvailabilityNote =>
       'معلن من المستشفى؛ يُؤكد بعد مراجعة طلبك.';
+
+  @override
+  String get hospitalBookingRequest => 'طلب حجز';
+
+  @override
+  String get hospitalReportedWarning =>
+      'حالة التوافر معلومة مُبلَّغ عنها وليست ضمانًا لوجود مكان أو قبول الحالة طبيًا. إرسال الطلب لا يعني تأكيد الحجز.';
 
   @override
   String hospitalUpdated(String time) {
@@ -643,6 +706,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'لم تُنشر إحداثيات المستشفيات بعد، لذا لا يمكن عرضها على الخريطة.';
 
   @override
+  String get nearbyLocationNeededTitle => 'محتاجين موقعك';
+
+  @override
+  String get nearbyLocationNeededBody =>
+      'اسمحي بالوصول للموقع علشان نعرض أقرب المستشفيات ونحدد مكانك على الخريطة.';
+
+  @override
   String get yourLocation => 'موقعك';
 
   @override
@@ -722,6 +792,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get availabilityUnknown => 'غير معلن';
 
   @override
+  String get availabilityReportedSuffix => '(مُبلَّغ)';
+
+  @override
   String get savedTitle => 'المستشفيات المحفوظة';
 
   @override
@@ -789,6 +862,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookingMedicalInfo => 'المعلومات الطبية';
+
+  @override
+  String get bookingSectionRequest => 'تفاصيل الطلب';
+
+  @override
+  String get bookingSectionGuardian => 'بيانات ولي الأمر';
 
   @override
   String get bookingCareDetails => 'تفاصيل الرعاية المطلوبة';
@@ -1112,6 +1191,177 @@ class AppLocalizationsAr extends AppLocalizations {
   String get legalAccept => 'قرأت وأوافق على سياسة الخصوصية وشروط الخدمة.';
 
   @override
+  String get legalPrivacySubtitle => 'كيف تجمع ضنى معلوماتك وتستخدمها وتحميها';
+
+  @override
+  String get legalTermsSubtitle => 'القواعد التي تنطبق عند استخدامك لتطبيق ضنى';
+
+  @override
+  String get legalUpdated => 'نسخة للمراجعة · ديسمبر 2026';
+
+  @override
+  String get legalPrivacyLead =>
+      'تساعدك ضنى على العثور على رعاية المواليد، وإرسال طلبات الحجز، والتواصل مع أولياء الأمور، وتصفح متجر تجريبي. توضح هذه السياسة البيانات التي يتعامل معها التطبيق فعلياً والخيارات المتاحة لك.';
+
+  @override
+  String get legalTermsLead =>
+      'توضح هذه الشروط طريقة عمل ضنى، وما يمكنك توقعه من معلومات المستشفيات وطلبات الحجز، وقواعد استخدام المجتمع ومعاينة المتجر.';
+
+  @override
+  String get legalPendingTitle => 'قبل النشر';
+
+  @override
+  String get legalPendingBody =>
+      'العناصر التالية غير مهيأة في هذه النسخة ويجب تأكيدها قبل النشر:\n• جهة الاتصال الرسمية للدعم واسم الكيان القانوني.\n• طريقة تشفير كلمات المرور على الخادم ومدد الاحتفاظ بالبيانات وسياسة النسخ الاحتياطي.\n• إجراء حذف الحساب وتصدير البيانات.\n• أي شهادات أمنية أو تقارير تدقيق.';
+
+  @override
+  String get privacyIntroTitle => 'مقدمة';
+
+  @override
+  String get privacyIntroBody =>
+      'ضنى تطبيق للاكتشاف وطلب رعاية المواليد. يمكنك تصفح المستشفيات والأطباء، وإرسال طلب حجز إلى مستشفى، واستخدام محادثة داخل التطبيق، وقراءة منشورات المجتمع وكتابتها في مساحة معاينة، واستكشاف متجر تجريبي.\n\nتصف هذه السياسة البيانات التي يتعامل معها تطبيق الهاتف لتقديم هذه الميزات. تنطبق على تطبيق ضنى ولا تنطبق على المستشفيات أو العيادات أو المواقع الأخرى التي لديها سياساتها الخاصة.';
+
+  @override
+  String get privacyCollectTitle => 'المعلومات التي نجمعها';
+
+  @override
+  String get privacyCollectBody =>
+      'يتعامل تطبيق ضنى مع الفئات التالية من المعلومات:\n\n• بيانات الحساب: الاسم والبريد الإلكتروني ورقم الهاتف واللغة المفضلة وموافقتك على سياسة الخصوصية والشروط عند التسجيل.\n• الملف الشخصي للمريض: العنوان والمدينة والمحافظة واسم جهة اتصال للطوارئ ورقم هاتفها إذا اخترت إضافتها.\n• بيانات المولود: الاسم وتاريخ الميلاد والجنس والملاحظات الطبية وتفاصيل الرعاية المطلوبة والموقع الحالي التي تدخلها للمولود.\n• تفاصيل الحجز: المستشفى المختار والتواريخ المطلوبة وعدد الأماكن واسم ولي الأمر وهاتفه وصلته بالمولود والمعلومات الطبية والرعاية المطلوبة والموقع الحالي. وتُعالج أيضاً المستندات التي تختار رفعها.\n• الرسائل: موضوع المحادثات التي تنشئها مع المستشفى ومحتواها.\n• تفضيلات الجهاز: اللغة وإتمام التعريف بالتطبيق وآخر وقت شاهدت فيه تحديثات الحجز أو الرسائل. تُخزَّن على جهازك.\n• الموقع: إحداثيات تقريبية أو دقيقة، فقط عندما تختار استخدام ميزات الموقع.';
+
+  @override
+  String get privacyUseTitle => 'كيف نستخدم المعلومات';
+
+  @override
+  String get privacyUseBody =>
+      'نستخدم المعلومات من أجل:\n\n• إنشاء حسابك وتأمينه وإبقائك مسجلاً للدخول؛\n• عرض المستشفيات والأطباء ومعلومات التوافر؛\n• ترتيب المستشفيات حسب المسافة عند السماح بالوصول إلى الموقع؛\n• إرسال طلب الحجز والمستندات إلى المستشفى الذي اخترته؛\n• دعم المحادثات داخل التطبيق حول الحجز؛\n• تذكّر لغتك واختياراتك في التعريف بالتطبيق؛\n• عرض تحديثات الحجز والرسائل في التطبيق؛ و\n• حماية الخدمة ومنع إساءة الاستخدام ومعالجة الأخطاء.\n\nلا تستخدم ضنى معلوماتك للإعلانات، ولا تتضمن هذه النسخة شبكات إعلان أو أدوات تحليلات تابعة لجهات خارجية.';
+
+  @override
+  String get privacyLocationTitle => 'معلومات الموقع';
+
+  @override
+  String get privacyLocationBody =>
+      'الوصول إلى الموقع اختياري. إذا سمحت به، يقرأ التطبيق موقع جهازك الحالي وقد يطلب من خدمة الترميز الجغرافي في النظام اسماً مقروءاً للمكان. تُستخدم الإحداثيات لحساب المسافة إلى المستشفيات وتوسيط خريطة الأماكن القريبة. يمكنك أيضاً البحث عن مكان بالاسم أو اختيار نقطة على الخريطة بدلاً من ذلك.\n\nلا تتعقب ضنى موقعك في الخلفية ولا تحتفظ بسجل للمواقع. يبقى الموقع المختار في الذاكرة أثناء تشغيل التطبيق. تُحمَّل بلاطات الخريطة من OpenStreetMap، التي تتلقى الطلب التقني اللازم لعرض الخريطة.';
+
+  @override
+  String get privacyAccountTitle => 'معلومات الحساب';
+
+  @override
+  String get privacyAccountBody =>
+      'يتطلب التسجيل اسمك وبريدك الإلكتروني ورقم هاتفك وكلمة المرور ولغتك المفضلة. تُرسَل كلمة المرور إلى خادم ضنى ولا يحتفظ بها تطبيق الهاتف؛ ويخزّن التطبيق رمز مصادقة فقط في التخزين الآمن للنظام. يُستخدم الرمز لإبقائك مسجلاً للدخول ويُحذف عند تسجيل الخروج أو عندما يرفض الخادم الجلسة.\n\nيمكنك مراجعة بيانات حسابك في الملف الشخصي وتحديث ملف المريض وبيانات المولود حيث يتيح التطبيق ذلك.';
+
+  @override
+  String get privacyBookingTitle => 'معلومات المستشفى والحجز';
+
+  @override
+  String get privacyBookingBody =>
+      'معلومات التوافر المعروضة في ضنى مُبلَّغ عنها من المستشفيات وقد تتغير. طلب الحجز ليس حجزاً مؤكداً. عند إرسال طلب، يتلقى المستشفى المختار التفاصيل التي أدخلتها وأي مستندات ترفعها لمراجعة الطلب. ويقرر المستشفى قبول الطلب أو رفضه أو الرد عليه. لا تعتمد على الطلب حتى يعرض التطبيق حالة مؤكدة.\n\nتُرسَل المستندات المرفوعة إلى الخادم وتكون متاحة للمستشفى المسؤول عن الطلب. ويمكن للتطبيق طلب رابط تنزيل مؤقت للمستند.';
+
+  @override
+  String get privacySecurityTitle => 'حماية البيانات والأمان';
+
+  @override
+  String get privacySecurityBody =>
+      'يرسل تطبيق ضنى حركة واجهة البرمجة عبر HTTPS ويحتفظ برمز الجلسة في التخزين الآمن للنظام. يتطلب الوصول إلى بيانات الحساب جلسة مصادقة، ويسجّل التطبيق خروجك إذا رفض الخادم الرمز.\n\nلا تعلن هذه النسخة عن شهادات أمان مستقلة. يحدد مشغّل الخادم تشفير البيانات المخزنة ومراجعة السجلات ومدد الاحتفاظ والنسخ الاحتياطي، ويجب تأكيد ذلك قبل النشر.';
+
+  @override
+  String get privacySharingTitle => 'مشاركة المعلومات';
+
+  @override
+  String get privacySharingBody =>
+      'تشارك ضنى المعلومات فقط بالقدر اللازم للميزات المذكورة أعلاه:\n\n• مع المستشفى الذي تختاره، بما في ذلك تفاصيل الحجز وبيانات اتصال ولي الأمر والمستندات المرفوعة؛\n• مع مزود الاستضافة والبنية التحتية الذي يشغّل خادم ضنى وواجهة البرمجة؛\n• مع OpenStreetMap عند تحميل بلاطات الخريطة؛ و\n• مع خدمة الترميز الجغرافي في النظام عند طلب اسم مكان.\n\nلا تبيع ضنى معلوماتك، ولا تحتوي هذه النسخة على شبكات إعلان أو أدوات تحليلات تابعة لجهات خارجية. قد تُكشف المعلومات إذا اقتضى القانون ذلك أو لحماية سلامة المستخدمين وحقوقهم.';
+
+  @override
+  String get privacyRightsTitle => 'حقوقك';
+
+  @override
+  String get privacyRightsBody =>
+      'بحسب القانون المطبق عليك، قد يكون لك الحق في الوصول إلى معلوماتك أو تصحيحها أو حذفها، أو الاعتراض على معالجة معينة، أو طلب نسخة من بياناتك.\n\nيمكنك في التطبيق مراجعة بيانات حسابك وتحديث ملف المريض وسجلات المولود حيث تتوفر خاصية التعديل. حذف الحساب وتصدير البيانات غير متاحين في هذه النسخة. وإلى أن تُنفَّذ هذه المسارات، يجب أن يتولى فريق دعم ضنى معالجة الطلبات بعد تهيئة جهة اتصال رسمية.';
+
+  @override
+  String get privacyContactTitle => 'تواصل معنا';
+
+  @override
+  String get privacyContactBody =>
+      'لأسئلة الخصوصية أو طلبات الحساب أو المخاوف المتعلقة بالبيانات، تواصل مع فريق دعم ضنى عبر العنوان الرسمي الذي سيُنشر مع هذه السياسة.\n\nجهة اتصال الدعم غير مهيأة في هذه النسخة. أضف بريد الخصوصية الرسمي وبيانات الكيان القانوني قبل النشر.';
+
+  @override
+  String get termsIntroTitle => 'مقدمة وقبول';
+
+  @override
+  String get termsIntroBody =>
+      'تحكم هذه الشروط استخدامك لتطبيق ضنى. بإنشاء حساب أو استخدام التطبيق، فإنك توافق على هذه الشروط وعلى سياسة الخصوصية. إذا لم توافق، فلا تستخدم التطبيق.\n\nضنى أداة للاكتشاف وطلب خدمات رعاية المواليد. وهي ليست مستشفى أو عيادة أو مقدم رعاية طبية أو خدمة طوارئ.';
+
+  @override
+  String get termsAccountTitle => 'مسؤوليات الحساب';
+
+  @override
+  String get termsAccountBody =>
+      'أنت مسؤول عن دقة المعلومات التي تقدمها وعن الحفاظ على سرية بيانات تسجيل الدخول. لا تشارك حسابك ولا تستخدم حساب شخص آخر. يجب أن تكون مؤهلاً قانونياً لقبول هذه الشروط؛ وإذا كنت تستخدم ضنى لطفل، فإنك تؤكد أنك والده أو وليه القانوني.\n\nأبلغ فريق ضنى فوراً إذا اعتقدت أنه تم الوصول إلى حسابك دون إذن. جهة اتصال الدعم غير مهيأة في هذه النسخة؛ راجع قسم التواصل.';
+
+  @override
+  String get termsDiscoveryTitle => 'استخدام اكتشاف المستشفيات';
+
+  @override
+  String get termsDiscoveryBody =>
+      'تتيح لك ضنى تصفح المستشفيات والأطباء وعرض التوافر المُبلَّغ عنه والبحث بالاسم أو المنطقة واستخدام الخريطة. تعتمد القوائم ونتائج المسافة على المعلومات التي يعيدها الخادم وعلى الموقع الذي تختاره. وأنت مسؤول عن التأكد من أن المستشفى أو الطبيب مناسب لاحتياجاتك.';
+
+  @override
+  String get termsAvailabilityTitle => 'معلومات التوافر';
+
+  @override
+  String get termsAvailabilityBody =>
+      'معلومات التوافر وأعداد الحضانات ومعلومات الحضانة مُبلَّغ عنها من المستشفيات وقد تتغير في أي وقت. لا تضمن ضنى توافر مكان أو قبول المستشفى لطلب أو اكتمال المعلومات أو حداثتها. تأكد دائماً مباشرة من المستشفى قبل السفر أو اتخاذ قرارات الرعاية.\n\nضنى ليست خدمة طوارئ. إذا كنت أنت أو مولودك بحاجة إلى مساعدة عاجلة، اتصل برقم الطوارئ المحلي أو بأقرب مستشفى فوراً.';
+
+  @override
+  String get termsBookingTitle => 'طلبات الحجز والتأكيد';
+
+  @override
+  String get termsBookingBody =>
+      'إرسال طلب حجز لا يحجز مكاناً ولا ينشئ حجزاً مؤكداً. يجب أن يراجع المستشفى الطلب ويرد عليه. قد يُرفض الطلب أو يُقيّد بالسعة المُبلَّغ عنها أو يتطلب معلومات أو مستندات إضافية.\n\nلا يُعد الحجز مؤكداً إلا عندما يخبرك التطبيق أو المستشفى بذلك. وأنت مسؤول عن دقة التواريخ وبيانات الاتصال والمعلومات الطبية والمستندات التي ترسلها.';
+
+  @override
+  String get termsCommunityTitle => 'إرشادات المجتمع';
+
+  @override
+  String get termsCommunityBody =>
+      'قسم المجتمع في هذه النسخة معاينة. تُحفظ المنشورات والتعليقات في الذاكرة، ولا تُرسَل إلى الخادم، وتُعاد إلى وضعها عند انتهاء الجلسة. لا تعتمد على المجتمع للحصول على نصيحة طبية.\n\nعند استخدام ميزات المجتمع، كن محترماً، ولا تنشر معلومات خاصة بشخص آخر، ولا تنتحل شخصية أحد، ولا تنشر محتوى ضاراً أو مضللاً أو غير قانوني. قد يُزال المحتوى المخالف لهذه القواعد عند توفر أدوات الإشراف.';
+
+  @override
+  String get termsStoreTitle => 'المتجر والمعاملات التجريبية';
+
+  @override
+  String get termsStoreBody =>
+      'المتجر في هذه النسخة عرض تجريبي. المنتجات والأسعار وسلال الشراء وإتمام الطلب والطلبات بيانات تجريبية تُعالج في الذاكرة. لا يتم تحصيل أي مبلغ، ولا يُرسَل أي طلب إلى بائع، ولا تُرتَّب أي عملية توصيل.\n\nلا تدخل بيانات بطاقة دفع حقيقية ولا تعتمد على المتجر لعملية شراء حقيقية. وأي متجر حقيقي مستقبلاً ستغطيه شروط ومعلومات دفع منفصلة.';
+
+  @override
+  String get termsMedicalTitle => 'إخلاء المسؤولية الطبية';
+
+  @override
+  String get termsMedicalBody =>
+      'لا تقدم ضنى نصيحة طبية أو تشخيصاً أو علاجاً. المعلومات في التطبيق، بما في ذلك قوائم المستشفيات وملفات الأطباء وملاحظات التوافر ومنشورات المجتمع، لأغراض معلوماتية عامة فقط وليست بديلاً عن استشارة مختص رعاية صحية مؤهل.\n\nاطلب دائماً إرشاد طبيب أو مقدم رعاية مؤهل بشأن صحة مولودك أو صحتك. لا تؤخر الرعاية بسبب شيء قرأته في التطبيق.';
+
+  @override
+  String get termsLiabilityTitle => 'حدود المسؤولية';
+
+  @override
+  String get termsLiabilityBody =>
+      'يُقدَّم تطبيق ضنى على أساس «كما هو» بالقدر الذي يسمح به القانون. لا نعد بأن التطبيق سيكون متاحاً دائماً أو خالياً من الأخطاء أو أن التوافر المُبلَّغ عنه سيكون دقيقاً. المستشفيات والأطباء ومقدمو الخدمة مستقلون؛ وضنى ليست مسؤولة عن خدماتهم أو قراراتهم.\n\nبالقدر الذي يسمح به القانون، لا تتحمل ضنى مسؤولية أي خسارة غير مباشرة أو تبعية تنشأ عن الاعتماد على معلومات التوافر أو طلب الحجز أو محتوى المجتمع أو معلومات المتجر التجريبي. ولا يستثني أي شيء في هذه الشروط المسؤولية التي لا يمكن استثناؤها قانوناً.';
+
+  @override
+  String get termsChangesTitle => 'التغييرات على هذه الشروط';
+
+  @override
+  String get termsChangesBody =>
+      'قد نحدّث هذه الشروط مع تغير التطبيق. ستُعرض النسخة الحالية في هذه الصفحة وسيُحدَّث تاريخ السريان. إذا واصلت استخدام ضنى بعد التغيير، فإنك تقبل الشروط المحدثة. وإذا لم توافق، يجب أن تتوقف عن استخدام التطبيق.';
+
+  @override
+  String get termsContactTitle => 'تواصل معنا';
+
+  @override
+  String get termsContactBody =>
+      'يمكن إرسال الأسئلة حول هذه الشروط إلى فريق ضنى بعد نشر جهة اتصال دعم رسمية.\n\nعنوان الاتصال واسم الكيان القانوني غير مهيأين في هذه النسخة ويجب إضافتهما قبل الإصدار.';
+
+  @override
   String get mapTitle => 'الخريطة';
 
   @override
@@ -1129,6 +1379,452 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapZoomOut => 'تصغير الخريطة';
+
+  @override
+  String get doctorsTitle => 'الأطباء';
+
+  @override
+  String doctorsCount(int count) {
+    return '$count أطباء';
+  }
+
+  @override
+  String get doctorSearchHint => 'ابحثي باسم الطبيب أو المستشفى';
+
+  @override
+  String get doctorSpecialtyAll => 'الكل';
+
+  @override
+  String get doctorSpecialtyNeonatology => 'حديثي الولادة';
+
+  @override
+  String get doctorSpecialtyPediatrics => 'أطفال';
+
+  @override
+  String get doctorSpecialtyPreterm => 'رعاية مبتسرين';
+
+  @override
+  String get doctorVerified => 'موثّق';
+
+  @override
+  String doctorExperienceYears(int count) {
+    return 'خبرة $count سنوات';
+  }
+
+  @override
+  String get doctorAvailableToday => 'متاح اليوم';
+
+  @override
+  String get doctorAvailableTomorrow => 'متاح غداً';
+
+  @override
+  String get doctorUnavailable => 'غير متاح';
+
+  @override
+  String get doctorNoResults => 'لا يوجد أطباء مطابقون';
+
+  @override
+  String get doctorNoResultsBody => 'جرّبي اسماً أو مستشفى أو تخصصاً آخر.';
+
+  @override
+  String get doctorClearFilters => 'مسح الفلاتر';
+
+  @override
+  String get doctorDemoNote =>
+      'بيانات تجريبية. ملفات الأطباء وصورهم تضيفها المستشفيات الموثقة.';
+
+  @override
+  String get doctorDetails => 'بيانات الطبيب';
+
+  @override
+  String get doctorAbout => 'نبذة';
+
+  @override
+  String get doctorQualifications => 'المؤهلات';
+
+  @override
+  String get doctorWorkplace => 'مكان العمل';
+
+  @override
+  String get doctorContact => 'تواصل';
+
+  @override
+  String get doctorFindHospital => 'ابحثي عن مستشفى';
+
+  @override
+  String get doctorBookingNote =>
+      'يتم ترتيب مواعيد الطبيب من خلال المستشفى. ابحثي عن مستشفى لإرسال طلب.';
+
+  @override
+  String get doctorCall => 'اتصال';
+
+  @override
+  String get doctorEmail => 'بريد إلكتروني';
+
+  @override
+  String get doctorContactSheetTitle => 'تواصل مع الطبيب';
+
+  @override
+  String get doctorNotFound => 'الطبيب غير موجود';
+
+  @override
+  String get doctorNotFoundBody => 'ملف هذا الطبيب لم يعد متاحاً.';
+
+  @override
+  String get doctorDemoContactNote =>
+      'بيانات تواصل تجريبية لهذا العرض التصميمي.';
+
+  @override
+  String get storeTitle => 'متجر المولود';
+
+  @override
+  String get storeDemoSubtitle => 'كتالوج تجريبي — ليس متجراً مباشراً بعد.';
+
+  @override
+  String get storeSearchHint => 'ابحثي عن منتج';
+
+  @override
+  String get storeCategoryAll => 'الكل';
+
+  @override
+  String get storeCategoryClothing => 'ملابس المولود';
+
+  @override
+  String get storeCategoryFeeding => 'التغذية';
+
+  @override
+  String get storeCategoryCare => 'عناية الطفل';
+
+  @override
+  String get storeCategoryHygiene => 'النظافة';
+
+  @override
+  String get storeCategorySleeping => 'النوم';
+
+  @override
+  String get storeCategoryToys => 'ألعاب';
+
+  @override
+  String get storeCategoryEssentials => 'أساسيات المولود';
+
+  @override
+  String get storeProductDetails => 'تفاصيل المنتج';
+
+  @override
+  String get storeAddToCart => 'أضيفي إلى السلة';
+
+  @override
+  String get storeAddedToCart => 'أُضيف إلى السلة';
+
+  @override
+  String get storeCart => 'السلة';
+
+  @override
+  String get storeCartEmpty => 'سلتك فارغة';
+
+  @override
+  String get storeCartEmptyBody => 'أضيفي بعض الأساسيات للبدء.';
+
+  @override
+  String get storeBrowseStore => 'تصفحي المتجر';
+
+  @override
+  String get storeSubtotal => 'المجموع الفرعي';
+
+  @override
+  String get storeCheckout => 'إتمام الطلب';
+
+  @override
+  String get storeClearCart => 'تفريغ السلة';
+
+  @override
+  String get storeQuantity => 'الكمية';
+
+  @override
+  String get storeIncreaseQuantity => 'زيادة الكمية';
+
+  @override
+  String get storeDecreaseQuantity => 'تقليل الكمية';
+
+  @override
+  String get storeRemove => 'إزالة';
+
+  @override
+  String get storeCurrency => 'ج.م';
+
+  @override
+  String get storeDemoNote =>
+      'كتالوج تجريبي. المنتجات والأسعار والطلبات للعرض التصميمي فقط.';
+
+  @override
+  String get storeCheckoutTitle => 'إتمام الطلب';
+
+  @override
+  String get storeCustomerName => 'الاسم الكامل';
+
+  @override
+  String get storePhone => 'الهاتف';
+
+  @override
+  String get storeAddress => 'عنوان التوصيل';
+
+  @override
+  String get storeNotes => 'ملاحظات الطلب';
+
+  @override
+  String get storeOrderSummary => 'ملخص الطلب';
+
+  @override
+  String storeItemsCount(int count) {
+    return '$count عناصر';
+  }
+
+  @override
+  String get storePaymentNote => 'دفع تجريبي. لا يتم تحصيل أي مبلغ.';
+
+  @override
+  String get storePlaceOrder => 'تأكيد طلب تجريبي';
+
+  @override
+  String get storeOrderPlaced => 'تم تسجيل طلب تجريبي';
+
+  @override
+  String get storeOrdersTitle => 'الطلبات';
+
+  @override
+  String get storeOrdersEmpty => 'لا توجد طلبات بعد';
+
+  @override
+  String get storeOrdersEmptyBody => 'ستظهر طلباتك التجريبية هنا.';
+
+  @override
+  String storeOrderReference(String reference) {
+    return 'المرجع $reference';
+  }
+
+  @override
+  String get storeOrderStatusDemo => 'طلب تجريبي';
+
+  @override
+  String get storeOrderTotal => 'الإجمالي';
+
+  @override
+  String get storeViewOrders => 'عرض الطلبات';
+
+  @override
+  String get storeContinueShopping => 'متابعة التسوق';
+
+  @override
+  String get storeSearchNoResults => 'لا توجد منتجات مطابقة';
+
+  @override
+  String get storeSearchNoResultsBody => 'جرّبي بحثاً أو تصنيفاً آخر.';
+
+  @override
+  String get storeClearFilters => 'مسح الفلاتر';
+
+  @override
+  String get storeProductNotFound => 'المنتج غير موجود';
+
+  @override
+  String get storeProductNotFoundBody =>
+      'هذا المنتج لم يعد ضمن الكتالوج التجريبي.';
+
+  @override
+  String get storeOrderPlacedBody => 'هذا طلب تجريبي ولم يُرسل إلى متجر حقيقي.';
+
+  @override
+  String get communityTitle => 'المجتمع';
+
+  @override
+  String get communityDemoSubtitle =>
+      'معاينة مجتمع تجريبية — المنشورات محتوى تجريبي.';
+
+  @override
+  String get communityDemoNote =>
+      'هذا مجتمع تجريبي. تُحفظ المنشورات والتعليقات على هذا الجهاز خلال الجلسة.';
+
+  @override
+  String get communityWritePost => 'شاركي سؤالاً أو تجربة';
+
+  @override
+  String get communityComposerTitle => 'منشور جديد';
+
+  @override
+  String get communityComposerHint => 'شاركي سؤالاً أو تجربة مع الأهل الآخرين…';
+
+  @override
+  String get communityComposerTopic => 'الموضوع';
+
+  @override
+  String get communityComposerNote =>
+      'للعرض فقط. تُحفظ المنشورات خلال الجلسة ولا تُرسل إلى خادم.';
+
+  @override
+  String get communityPublish => 'نشر منشور تجريبي';
+
+  @override
+  String get communityCancel => 'إلغاء';
+
+  @override
+  String get communityComposerEmptyError => 'اكتبي شيئاً قبل النشر.';
+
+  @override
+  String get communityAllTopics => 'الكل';
+
+  @override
+  String get communityTopicNewbornCare => 'رعاية المولود';
+
+  @override
+  String get communityTopicFeeding => 'التغذية';
+
+  @override
+  String get communityTopicSleep => 'النوم';
+
+  @override
+  String get communityTopicHospitals => 'المستشفيات';
+
+  @override
+  String get communityTopicTips => 'نصائح';
+
+  @override
+  String get communityLike => 'إعجاب';
+
+  @override
+  String get communityUnlike => 'إلغاء الإعجاب';
+
+  @override
+  String get communityComment => 'تعليق';
+
+  @override
+  String get communityShare => 'مشاركة';
+
+  @override
+  String get communityCommentsTitle => 'التعليقات';
+
+  @override
+  String communityCommentsCount(int count) {
+    return '$count تعليقات';
+  }
+
+  @override
+  String get communityNoComments => 'لا توجد تعليقات بعد';
+
+  @override
+  String get communityNoCommentsBody => 'كوني أول من يرد.';
+
+  @override
+  String get communityAddCommentHint => 'اكتبي تعليقاً…';
+
+  @override
+  String get communitySend => 'إرسال';
+
+  @override
+  String get communityPostTitle => 'منشور';
+
+  @override
+  String get communityPostNotFound => 'المنشور غير موجود';
+
+  @override
+  String get communityPostNotFoundBody => 'هذا المنشور لم يعد متاحاً.';
+
+  @override
+  String get communityBackToFeed => 'العودة للمجتمع';
+
+  @override
+  String get communitySampleLabel => 'منشور تجريبي';
+
+  @override
+  String get communityJustNow => 'الآن';
+
+  @override
+  String get communityYou => 'أنت';
+
+  @override
+  String get communityNoPosts => 'لا توجد منشورات بعد';
+
+  @override
+  String get communityNoPostsBody => 'ابدئي أول محادثة في هذا الموضوع.';
+
+  @override
+  String get communityStartPost => 'ابدئي منشوراً';
+
+  @override
+  String get communityDisclaimer => 'المجتمع لا يغني عن استشارة الطبيب.';
+
+  @override
+  String get communityShareDemo => 'المشاركة إجراء تجريبي في هذه المعاينة.';
+
+  @override
+  String get communityPostPublished => 'تم نشر منشور تجريبي';
+
+  @override
+  String get homeCardHospitalsBody =>
+      'اعثري على حضانات وتوافر أسرّة مولودين قريباً منك';
+
+  @override
+  String get homeCardDoctorsBody => 'تصفحي أطباء حديثي الولادة والأطفال';
+
+  @override
+  String get homeCardCommunityBody => 'اسألي وشاركي تجاربك مع الأهل';
+
+  @override
+  String get homeCardStoreBody => 'أساسيات يومية لمولودك';
+
+  @override
+  String get hospitalsTitle => 'المستشفيات';
+
+  @override
+  String get hospitalsSubtitle =>
+      'توافر الحضانات المبلّغ عنه من دليل المستشفيات';
+
+  @override
+  String get hospitalsSearchHint => 'ابحثي عن مستشفى بالاسم أو المنطقة';
+
+  @override
+  String get hospitalsSearchNoResults => 'لا توجد مستشفيات مطابقة لبحثك';
+
+  @override
+  String get hospitalsSearchNoResultsBody =>
+      'جرّبي اسم مستشفى أو مدينة أو منطقة أخرى.';
+
+  @override
+  String get hospitalsClearSearch => 'مسح البحث';
+
+  @override
+  String get hospitalsListTitle => 'كل المستشفيات';
+
+  @override
+  String get hospitalsResultsTitle => 'نتائج البحث';
+
+  @override
+  String get hospitalsEmpty => 'لا توجد مستشفيات لعرضها';
+
+  @override
+  String get hospitalsEmptyBody => 'اسحبي للتحديث أو تحققي من اتصالك.';
+
+  @override
+  String get hospitalsLocationBody =>
+      'حدّدي موقعاً لعرض المستشفيات القريبة والمسافات الفعلية.';
+
+  @override
+  String get hospitalsSetLocation => 'حدّدي موقعك';
+
+  @override
+  String get hospitalsSortedByDistance => 'الأقرب أولاً حسب موقعك المحدد';
+
+  @override
+  String get chooseLocationOnMap => 'اختيار الموقع على الخريطة';
+
+  @override
+  String get pickLocationTitle => 'حدّدي موقعاً';
+
+  @override
+  String get pickLocationBody =>
+      'حرّكي الخريطة حتى تستقر الدبوس على المنطقة المطلوبة.';
+
+  @override
+  String get useThisLocation => 'استخدام هذا الموقع';
 
   @override
   String get errorValidation => 'يرجى التحقق من الحقول المحددة.';

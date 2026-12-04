@@ -1,11 +1,10 @@
 import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
-// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 import 'app_decorations.dart';
+import 'app_motion.dart';
 import 'app_spacing.dart';
 
 abstract final class AppTheme {
@@ -31,13 +30,14 @@ abstract final class AppTheme {
   }) {
     final textTheme = _textTheme(colorScheme, locale);
     final buttonShape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+      borderRadius: BorderRadius.circular(18),
     );
     final cardColor = isDark ? AppColors.darkSurface : AppColors.surface;
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
+      fontFamily: 'Cairo',
       scaffoldBackgroundColor: isDark
           ? AppColors.darkBackground
           : AppColors.background,
@@ -54,6 +54,7 @@ abstract final class AppTheme {
         foregroundColor: colorScheme.onSurface,
         iconTheme: IconThemeData(color: colorScheme.onSurface, size: 24),
         titleTextStyle: textTheme.titleLarge?.copyWith(
+          color: colorScheme.onSurface,
           fontSize: 20,
           fontWeight: FontWeight.w700,
           letterSpacing: locale.languageCode == 'ar' ? 0 : -0.2,
@@ -61,10 +62,12 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: isDark ? colorScheme.surfaceContainerHigh : Colors.white,
+        fillColor: isDark
+            ? colorScheme.surfaceContainerHigh
+            : const Color(0xFFF8FBFC),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.lg,
-          vertical: AppSpacing.md + 2,
+          vertical: AppSpacing.lg,
         ),
         labelStyle: TextStyle(
           color: colorScheme.onSurfaceVariant,
@@ -223,12 +226,12 @@ abstract final class AppTheme {
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: <TargetPlatform, PageTransitionsBuilder>{
-          TargetPlatform.android: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.windows: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.linux: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.fuchsia: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.android: DannaPageTransitionsBuilder(),
+          TargetPlatform.iOS: DannaPageTransitionsBuilder(),
+          TargetPlatform.macOS: DannaPageTransitionsBuilder(),
+          TargetPlatform.windows: DannaPageTransitionsBuilder(),
+          TargetPlatform.linux: DannaPageTransitionsBuilder(),
+          TargetPlatform.fuchsia: DannaPageTransitionsBuilder(),
         },
       ),
       extensions: const <ThemeExtension<dynamic>>[
@@ -240,9 +243,9 @@ abstract final class AppTheme {
     );
   }
 
-  static OutlineInputBorder _fieldBorder(Color color, {double width = 1}) =>
+  static OutlineInputBorder _fieldBorder(Color color, {double width = 1.2}) =>
       OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+        borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide(color: color, width: width),
       );
 
@@ -276,32 +279,32 @@ abstract final class AppTheme {
         letterSpacing: arabic ? 0 : -0.6,
       ),
       headlineMedium: TextStyle(
-        fontSize: 26,
-        fontWeight: FontWeight.w700,
+        fontSize: 25,
+        fontWeight: FontWeight.w800,
         height: arabic ? 1.35 : 1.2,
         letterSpacing: arabic ? 0 : -0.4,
       ),
       headlineSmall: TextStyle(
         fontSize: 22,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w800,
         height: arabic ? 1.4 : 1.25,
         letterSpacing: arabic ? 0 : -0.3,
       ),
       titleLarge: TextStyle(
         fontSize: 20,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w800,
         height: arabic ? 1.45 : 1.3,
         letterSpacing: arabic ? 0 : -0.2,
       ),
       titleMedium: TextStyle(
         fontSize: 16,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w800,
         height: arabic ? 1.5 : 1.35,
         letterSpacing: arabic ? 0 : -0.1,
       ),
       titleSmall: const TextStyle(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
+        fontSize: 15,
+        fontWeight: FontWeight.w800,
         height: 1.4,
       ),
       bodyLarge: TextStyle(

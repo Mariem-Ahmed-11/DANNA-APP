@@ -12,7 +12,14 @@ import 'package:danna_app/features/bookings/presentation/booking_detail_page.dar
 import 'package:danna_app/features/bookings/presentation/booking_form_page.dart';
 import 'package:danna_app/features/bookings/presentation/bookings_page.dart';
 import 'package:danna_app/features/bookings/presentation/documents_page.dart';
+import 'package:danna_app/features/community/data/demo_community.dart';
+import 'package:danna_app/features/community/presentation/community_composer_page.dart';
+import 'package:danna_app/features/community/presentation/community_page.dart';
+import 'package:danna_app/features/community/presentation/community_post_page.dart';
+import 'package:danna_app/features/doctors/presentation/doctor_detail_page.dart';
+import 'package:danna_app/features/doctors/presentation/doctors_page.dart';
 import 'package:danna_app/features/hospitals/presentation/hospital_detail_page.dart';
+import 'package:danna_app/features/hospitals/presentation/hospitals_page.dart';
 import 'package:danna_app/features/hospitals/presentation/home_page.dart';
 import 'package:danna_app/features/hospitals/presentation/nearby_page.dart';
 import 'package:danna_app/features/hospitals/presentation/saved_page.dart';
@@ -26,6 +33,11 @@ import 'package:danna_app/features/profile/presentation/legal_page.dart';
 import 'package:danna_app/features/profile/presentation/patient_profile_page.dart';
 import 'package:danna_app/features/profile/presentation/profile_page.dart';
 import 'package:danna_app/features/profile/presentation/settings_page.dart';
+import 'package:danna_app/features/store/presentation/cart_page.dart';
+import 'package:danna_app/features/store/presentation/checkout_page.dart';
+import 'package:danna_app/features/store/presentation/orders_page.dart';
+import 'package:danna_app/features/store/presentation/product_detail_page.dart';
+import 'package:danna_app/features/store/presentation/store_page.dart';
 import 'package:danna_app/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -135,9 +147,43 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/settings/password',
         builder: (_, _) => const ChangePasswordPage(),
       ),
-      GoRoute(path: '/nearby', builder: (_, _) => const NearbyPage()),
+      GoRoute(
+        path: '/nearby',
+        builder: (_, state) =>
+            NearbyPage(selectMode: state.uri.queryParameters['select'] == '1'),
+      ),
+      GoRoute(path: '/hospitals', builder: (_, _) => const HospitalsPage()),
       GoRoute(path: '/saved', builder: (_, _) => const SavedPage()),
       GoRoute(path: '/doctors', builder: (_, _) => const DoctorsPage()),
+      GoRoute(
+        path: '/doctors/:id',
+        builder: (_, state) => DoctorDetailPage(
+          doctorId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(path: '/store', builder: (_, _) => const StorePage()),
+      GoRoute(
+        path: '/store/product/:id',
+        builder: (_, state) => ProductDetailPage(
+          productId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(path: '/store/cart', builder: (_, _) => const CartPage()),
+      GoRoute(path: '/store/checkout', builder: (_, _) => const CheckoutPage()),
+      GoRoute(path: '/store/orders', builder: (_, _) => const OrdersPage()),
+      GoRoute(
+        path: '/community/new',
+        builder: (_, state) => CommunityComposerPage(
+          initialTopic: CommunityTopic.values
+              .asNameMap()[state.uri.queryParameters['topic']],
+        ),
+      ),
+      GoRoute(
+        path: '/community/post/:id',
+        builder: (_, state) => CommunityPostPage(
+          postId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
       GoRoute(
         path: '/health-library',
         builder: (_, _) => const HealthLibraryPage(),
@@ -152,11 +198,6 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/explore', builder: (_, _) => const SearchPage()),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
               GoRoute(
                 path: '/community',
                 builder: (_, _) => const CommunityPage(),
@@ -165,7 +206,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/store', builder: (_, _) => const StorePage()),
+              GoRoute(path: '/explore', builder: (_, _) => const SearchPage()),
             ],
           ),
           StatefulShellBranch(

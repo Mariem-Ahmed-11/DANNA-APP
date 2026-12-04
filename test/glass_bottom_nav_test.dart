@@ -15,7 +15,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final paths = <String>['/', '/explore', '/community', '/store', '/profile'];
+    final paths = <String>['/', '/community', '/explore', '/profile'];
     final router = GoRouter(
       routes: <RouteBase>[
         StatefulShellRoute.indexedStack(
@@ -49,14 +49,24 @@ void main() {
 
     final bar = find.byType(CustomBottomNavigationBar);
     expect(tester.getSize(bar).width, lessThanOrEqualTo(390));
+    final barRect = tester.getRect(bar);
+    expect(
+      barRect.bottom,
+      closeTo(844, 0.5),
+      reason: 'The navigation bar must sit on the bottom edge.',
+    );
+    expect(
+      barRect.top,
+      greaterThan(844 ~/ 2),
+      reason: 'The navigation bar must not float mid-screen.',
+    );
     final localizations = AppLocalizations.of(
       tester.element(find.byType(AppShell)),
     );
     final labels = <String>[
       localizations.navHome,
-      localizations.navExplore,
       localizations.navCommunity,
-      localizations.navStore,
+      localizations.navExplore,
       localizations.navProfile,
     ];
 
@@ -89,7 +99,7 @@ void main() {
         child: MaterialApp(
           home: Scaffold(
             bottomNavigationBar: CustomBottomNavigationBar(
-              currentIndex: 2,
+              currentIndex: 1,
               onTap: _ignoreTap,
               items: <NavItemData>[
                 NavItemData(
@@ -98,19 +108,14 @@ void main() {
                   selectedIcon: Icons.home_rounded,
                 ),
                 NavItemData(
-                  label: 'البحث',
-                  icon: Icons.search_rounded,
-                  selectedIcon: Icons.search_rounded,
-                ),
-                NavItemData(
                   label: 'المجتمع',
                   icon: Icons.groups_outlined,
                   selectedIcon: Icons.groups_rounded,
                 ),
                 NavItemData(
-                  label: 'المتجر',
-                  icon: Icons.shopping_bag_outlined,
-                  selectedIcon: Icons.shopping_bag_rounded,
+                  label: 'استكشف',
+                  icon: Icons.explore_outlined,
+                  selectedIcon: Icons.explore_rounded,
                 ),
                 NavItemData(
                   label: 'الملف الشخصي',
