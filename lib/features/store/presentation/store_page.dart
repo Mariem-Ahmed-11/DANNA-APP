@@ -65,8 +65,10 @@ class _StorePageState extends ConsumerState<StorePage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final productsAsync = ref.watch(storeCatalogProvider);
+    final products = productsAsync.value ?? const <DemoProduct>[];
     final query = _search.text.trim();
-    final filtered = demoProducts
+    final filtered = products
         .where((product) {
           final matchesCategory =
               _category == null || product.category == _category;
@@ -114,7 +116,18 @@ class _StorePageState extends ConsumerState<StorePage> {
                   l10n: l10n,
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                if (filtered.isEmpty)
+                if (productsAsync.isLoading)
+                  const Padding(
+                    padding: EdgeInsets.all(AppSpacing.xxl),
+                    child: Center(child: CircularProgressIndicator()),
+                  )
+                else if (productsAsync.hasError)
+                  ErrorView(
+                    message: l10n.errorGeneric,
+                    retryLabel: l10n.retry,
+                    onRetry: () => ref.invalidate(storeCatalogProvider),
+                  )
+                else if (filtered.isEmpty)
                   EmptyView(
                     icon: Icons.shopping_bag_outlined,
                     title: l10n.storeSearchNoResults,
@@ -155,8 +168,6 @@ class _StorePageState extends ConsumerState<StorePage> {
                     },
                   ),
                 const SizedBox(height: AppSpacing.md),
-                StoreDemoNotice(text: l10n.storeDemoNote),
-                const SizedBox(height: AppSpacing.xs),
                 Center(
                   child: TextButton.icon(
                     onPressed: () => context.push('/store/orders'),
@@ -542,7 +553,7 @@ class _ProductCard extends StatelessWidget {
             SizedBox(
               height: 108,
               child: DannaImage(
-                assetPath: product.assetPath,
+                networkUrl: product.imageUrl,
                 semanticLabel: name,
                 borderRadius: AppSpacing.radiusMd,
               ),

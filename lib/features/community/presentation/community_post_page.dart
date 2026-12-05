@@ -130,8 +130,6 @@ class _CommunityPostPageState extends ConsumerState<CommunityPostPage> {
                                 const SizedBox(height: AppSpacing.sm),
                               ],
                             const SizedBox(height: AppSpacing.md),
-                            CommunityDemoNotice(text: l10n.communityDemoNote),
-                            const SizedBox(height: AppSpacing.sm),
                             Text(
                               l10n.communityDisclaimer,
                               textAlign: TextAlign.center,

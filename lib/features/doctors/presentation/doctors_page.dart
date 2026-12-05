@@ -1,7 +1,7 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_buttons.dart';
@@ -10,16 +10,17 @@ import '../../../core/widgets/async_states.dart';
 import '../../../core/widgets/premium_surface.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/demo_doctors.dart';
+import 'doctor_providers.dart';
 import 'doctor_widgets.dart';
 
-class DoctorsPage extends StatefulWidget {
+class DoctorsPage extends ConsumerStatefulWidget {
   const DoctorsPage({super.key});
 
   @override
-  State<DoctorsPage> createState() => _DoctorsPageState();
+  ConsumerState<DoctorsPage> createState() => _DoctorsPageState();
 }
 
-class _DoctorsPageState extends State<DoctorsPage> {
+class _DoctorsPageState extends ConsumerState<DoctorsPage> {
   final TextEditingController _search = TextEditingController();
   DoctorSpecialty? _specialty;
 
@@ -50,8 +51,10 @@ class _DoctorsPageState extends State<DoctorsPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final doctorsAsync = ref.watch(doctorsProvider);
+    final doctors = doctorsAsync.value ?? const <DemoDoctor>[];
     final query = _search.text.trim();
-    final filtered = demoDoctors
+    final filtered = doctors
         .where((doctor) {
           final matchesSpecialty =
               _specialty == null || doctor.specialty == _specialty;
@@ -67,7 +70,6 @@ class _DoctorsPageState extends State<DoctorsPage> {
           children: <Widget>[
             AppPageHeader(
               title: l10n.doctorsTitle,
-              subtitle: l10n.doctorDemoNote,
               trailing: _CountPill(label: l10n.doctorsCount(filtered.length)),
             ),
             Expanded(
@@ -101,7 +103,18 @@ class _DoctorsPageState extends State<DoctorsPage> {
                         l10n: l10n,
                       ),
                       const SizedBox(height: AppSpacing.lg),
-                      if (filtered.isEmpty)
+                      if (doctorsAsync.isLoading)
+                        const Padding(
+                          padding: EdgeInsets.all(AppSpacing.xxl),
+                          child: Center(child: CircularProgressIndicator()),
+                        )
+                      else if (doctorsAsync.hasError)
+                        ErrorView(
+                          message: l10n.errorGeneric,
+                          retryLabel: l10n.retry,
+                          onRetry: () => ref.invalidate(doctorsProvider),
+                        )
+                      else if (filtered.isEmpty)
                         EmptyView(
                           icon: Icons.person_search_outlined,
                           title: l10n.doctorNoResults,
@@ -121,8 +134,6 @@ class _DoctorsPageState extends State<DoctorsPage> {
                           ),
                           const SizedBox(height: AppSpacing.md),
                         ],
-                      const SizedBox(height: AppSpacing.sm),
-                      DoctorDemoNotice(text: l10n.doctorDemoNote),
                     ],
                   ),
                 ),

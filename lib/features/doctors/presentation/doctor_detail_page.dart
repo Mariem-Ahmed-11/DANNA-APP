@@ -2,6 +2,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -14,19 +15,13 @@ import '../../../core/widgets/async_states.dart';
 import '../../../core/widgets/premium_surface.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/demo_doctors.dart';
+import 'doctor_providers.dart';
 import 'doctor_widgets.dart';
 
-class DoctorDetailPage extends StatelessWidget {
+class DoctorDetailPage extends ConsumerWidget {
   const DoctorDetailPage({super.key, required this.doctorId});
 
   final int doctorId;
-
-  DemoDoctor? get _doctor {
-    for (final doctor in demoDoctors) {
-      if (doctor.id == doctorId) return doctor;
-    }
-    return null;
-  }
 
   Future<void> _launch(BuildContext context, Uri uri) async {
     try {
@@ -104,10 +99,10 @@ class DoctorDetailPage extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-    final doctor = _doctor;
+    final doctor = ref.watch(doctorDetailProvider(doctorId)).value;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -146,9 +141,6 @@ class DoctorDetailPage extends StatelessWidget {
                               isArabic: isArabic,
                               l10n: l10n,
                             ),
-                            const SizedBox(height: AppSpacing.md),
-                            DoctorDemoNotice(text: l10n.doctorDemoNote),
-                            const SizedBox(height: AppSpacing.md),
                             _InfoCard(
                               icon: Icons.info_outline_rounded,
                               title: l10n.doctorAbout,
@@ -250,13 +242,6 @@ class DoctorDetailPage extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                            ),
-                            const SizedBox(height: AppSpacing.md),
-                            DoctorDemoNotice(text: l10n.doctorDemoContactNote),
-                            const SizedBox(height: AppSpacing.sm),
-                            DoctorDemoNotice(
-                              text: l10n.doctorBookingNote,
-                              icon: Icons.event_available_outlined,
                             ),
                           ],
                         ),

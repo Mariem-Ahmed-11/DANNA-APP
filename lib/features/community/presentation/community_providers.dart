@@ -1,15 +1,30 @@
+import 'package:danna_app/core/providers/core_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/community_repository.dart';
 import '../data/demo_community.dart';
 
-/// In-memory community feed for the design preview. Nothing is persisted or
-/// sent to a backend; posts and comments reset with the session.
+final communityRepositoryProvider = Provider<CommunityRepository>((ref) {
+  return CommunityRepository(ref.watch(apiClientProvider));
+});
+
 class CommunityNotifier extends Notifier<List<CommunityPost>> {
-  int _nextPostId = 100;
-  int _nextCommentId = 1000;
+  CommunityRepository get _repository => ref.read(communityRepositoryProvider);
 
   @override
-  List<CommunityPost> build() => demoCommunityPosts;
+  List<CommunityPost> build() {
+    Future.microtask(_load);
+    return const <CommunityPost>[];
+  }
+
+  Future<void> _load() async {
+    try {
+      final page = await _repository.list();
+      state = page.items;
+    } on Object {
+      // The page remains usable and exposes retry through a fresh provider.
+    }
+  }
 
   CommunityPost? postById(int id) {
     for (final post in state) {
@@ -18,50 +33,27 @@ class CommunityNotifier extends Notifier<List<CommunityPost>> {
     return null;
   }
 
-  void toggleLike(int postId) {
-    state = <CommunityPost>[
-      for (final post in state)
-        if (post.id == postId)
-          post.copyWith(
-            liked: !post.liked,
-            likes: post.liked ? post.likes - 1 : post.likes + 1,
-          )
-        else
-          post,
-    ];
+  Future<void> toggleLike(int postId) async {
+    final post = await _repository.toggleLike(postId);
+    _replace(post);
   }
 
-  void addPost({required CommunityTopic topic, required CommunityText body}) {
-    final post = CommunityPost(
-      id: _nextPostId++,
-      author: const CommunityText(en: '', ar: ''),
-      topic: topic,
-      body: body,
-      timeLabel: const CommunityText(en: '', ar: ''),
-      likes: 0,
-      isSample: false,
-      isMine: true,
-    );
+  Future<void> addPost({
+    required CommunityTopic topic,
+    required CommunityText body,
+  }) async {
+    final post = await _repository.createPost(topic: topic, body: body.en);
     state = <CommunityPost>[post, ...state];
   }
 
-  void addComment(int postId, CommunityText body) {
+  Future<void> addComment(int postId, CommunityText body) async {
+    final post = await _repository.comment(postId, body.en);
+    _replace(post);
+  }
+
+  void _replace(CommunityPost updated) {
     state = <CommunityPost>[
-      for (final post in state)
-        if (post.id == postId)
-          post.copyWith(
-            comments: <CommunityComment>[
-              ...post.comments,
-              CommunityComment(
-                id: _nextCommentId++,
-                author: const CommunityText(en: '', ar: ''),
-                body: body,
-                isMine: true,
-              ),
-            ],
-          )
-        else
-          post,
+      for (final post in state) post.id == updated.id ? updated : post,
     ];
   }
 }

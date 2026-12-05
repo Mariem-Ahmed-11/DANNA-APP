@@ -12,6 +12,7 @@ import '../../../core/widgets/async_states.dart';
 import '../../../core/widgets/premium_surface.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/demo_store.dart';
+import '../data/store_repository.dart';
 import 'store_providers.dart';
 import 'store_widgets.dart';
 
@@ -48,15 +49,27 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     if (lines.isEmpty) return;
 
     setState(() => _submitting = true);
-    final order = ref
-        .read(ordersProvider.notifier)
-        .placeOrder(
-          lines: lines,
-          customerName: _name.text.trim(),
-          phone: _phone.text.trim(),
-          address: _address.text.trim(),
-          notes: _notes.text.trim(),
-        );
+    late final DemoOrder order;
+    try {
+      order = await ref.read(storeRepositoryProvider).createOrder(
+        items: [
+          for (final line in lines)
+            CartOrderLine(productId: line.productId, quantity: line.quantity),
+        ],
+        customerName: _name.text.trim(),
+        phone: _phone.text.trim(),
+        address: _address.text.trim(),
+        notes: _notes.text.trim(),
+      );
+    } on Object {
+      if (!mounted) return;
+      setState(() => _submitting = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.errorGeneric)),
+      );
+      return;
+    }
+    ref.invalidate(ordersProvider);
     ref.read(cartProvider.notifier).clear();
     if (!mounted) return;
 
@@ -96,13 +109,15 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final products = ref.watch(storeCatalogProvider).value ??
+        const <DemoProduct>[];
     final lines = ref.watch(cartProvider);
     final entries = <({CartLine line, DemoProduct product})>[
       for (final line in lines)
-        if (demoProductById(line.productId) != null)
-          (line: line, product: demoProductById(line.productId)!),
+        if (productById(products, line.productId) != null)
+          (line: line, product: productById(products, line.productId)!),
     ];
-    final subtotal = cartSubtotal(lines);
+    final subtotal = cartSubtotal(lines, products);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -190,10 +205,6 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                                 isArabic: isArabic,
                                 l10n: l10n,
                               ),
-                              const SizedBox(height: AppSpacing.md),
-                              StoreDemoNotice(text: l10n.storePaymentNote),
-                              const SizedBox(height: AppSpacing.sm),
-                              StoreDemoNotice(text: l10n.storeDemoNote),
                             ],
                           ),
                         ),
@@ -247,7 +258,7 @@ class _OrderSummary extends StatelessWidget {
   });
 
   final List<({CartLine line, DemoProduct product})> entries;
-  final int subtotal;
+  final double subtotal;
   final bool isArabic;
   final AppLocalizations l10n;
 

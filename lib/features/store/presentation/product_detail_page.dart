@@ -44,7 +44,9 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-    final product = demoProductById(widget.productId);
+    final products = ref.watch(storeCatalogProvider).value ??
+        const <DemoProduct>[];
+    final product = productById(products, widget.productId);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -81,7 +83,7 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
                             AspectRatio(
                               aspectRatio: 1.25,
                               child: DannaImage(
-                                assetPath: product.assetPath,
+                                networkUrl: product.imageUrl,
                                 semanticLabel: product.name.resolve(isArabic),
                                 borderRadius: AppSpacing.radiusXl,
                               ),
@@ -201,8 +203,6 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: AppSpacing.md),
-                            StoreDemoNotice(text: l10n.storeDemoNote),
                           ],
                         ),
                       ),

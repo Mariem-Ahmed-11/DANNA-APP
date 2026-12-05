@@ -15,10 +15,11 @@ String storeCategoryLabel(AppLocalizations l10n, StoreCategory category) =>
       StoreCategory.sleeping => l10n.storeCategorySleeping,
       StoreCategory.toys => l10n.storeCategoryToys,
       StoreCategory.essentials => l10n.storeCategoryEssentials,
+      StoreCategory.other => l10n.storeCategoryEssentials,
     };
 
-String storePriceLabel(AppLocalizations l10n, int price) =>
-    '$price ${l10n.storeCurrency}';
+String storePriceLabel(AppLocalizations l10n, num price) =>
+    '${price.toStringAsFixed(2)} ${l10n.storeCurrency}';
 
 class StoreDemoNotice extends StatelessWidget {
   const StoreDemoNotice({super.key, required this.text, this.icon});

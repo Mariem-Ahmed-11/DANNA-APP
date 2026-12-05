@@ -23,14 +23,15 @@ class CartPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final products = ref.watch(storeCatalogProvider).value ??
+        const <DemoProduct>[];
     final lines = ref.watch(cartProvider);
     final entries = <({CartLine line, DemoProduct product})>[
       for (final line in lines)
-        if (demoProductById(line.productId) != null)
-          (line: line, product: demoProductById(line.productId)!),
+        if (productById(products, line.productId) != null)
+          (line: line, product: productById(products, line.productId)!),
     ];
-    final subtotal = cartSubtotal(lines);
-
+    final subtotal = cartSubtotal(lines, products);
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -86,8 +87,6 @@ class CartPage extends ConsumerWidget {
                               itemCount: cartQuantity(lines),
                               l10n: l10n,
                             ),
-                            const SizedBox(height: AppSpacing.md),
-                            StoreDemoNotice(text: l10n.storeDemoNote),
                           ],
                         ),
                       ),
@@ -157,7 +156,7 @@ class _CartLineCard extends ConsumerWidget {
             width: 56,
             height: 56,
             child: DannaImage(
-              assetPath: product.assetPath,
+              networkUrl: product.imageUrl,
               semanticLabel: name,
               borderRadius: AppSpacing.radiusSm,
             ),
@@ -236,7 +235,7 @@ class _SummaryCard extends StatelessWidget {
     required this.l10n,
   });
 
-  final int subtotal;
+  final double subtotal;
   final int itemCount;
   final AppLocalizations l10n;
 

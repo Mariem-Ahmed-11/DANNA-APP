@@ -97,8 +97,6 @@ class _CommunityPageState extends ConsumerState<CommunityPage> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                   ],
-                const SizedBox(height: AppSpacing.xs),
-                CommunityDemoNotice(text: l10n.communityDemoNote),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
                   l10n.communityDisclaimer,
@@ -130,13 +128,6 @@ class _CommunityHeader extends StatelessWidget {
           style: theme.textTheme.headlineSmall?.copyWith(
             color: AppColors.navy,
             fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          l10n.communityDemoSubtitle,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: AppColors.onSurfaceMuted,
           ),
         ),
       ],

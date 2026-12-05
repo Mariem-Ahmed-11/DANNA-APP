@@ -158,6 +158,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionExpired => 'Your session expired. Please sign in again.';
 
   @override
+  String get pressBackAgainToExit => 'Press back again to exit';
+
+  @override
   String get onboardingTitle1 => 'Find the Right Nursery';
 
   @override
@@ -1654,12 +1657,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityTitle => 'Community';
 
   @override
-  String get communityDemoSubtitle =>
-      'Demo community preview — posts are sample content.';
+  String get communityDemoSubtitle => 'Community';
 
   @override
   String get communityDemoNote =>
-      'This is a demo community. Posts and comments stay on this device for this session.';
+      'Community posts are shared with other registered patients.';
 
   @override
   String get communityWritePost => 'Share a question or experience';
@@ -1676,10 +1678,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityComposerNote =>
-      'Demo only. Posts are saved for this session and are not sent to a server.';
+      'Posts are published to the DANNA community.';
 
   @override
-  String get communityPublish => 'Publish demo post';
+  String get communityPublish => 'Publish post';
 
   @override
   String get communityCancel => 'Cancel';
@@ -1777,7 +1779,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityShareDemo => 'Sharing is a demo action in this preview.';
 
   @override
-  String get communityPostPublished => 'Demo post published';
+  String get communityPostPublished => 'Post published';
 
   @override
   String get homeCardHospitalsBody =>

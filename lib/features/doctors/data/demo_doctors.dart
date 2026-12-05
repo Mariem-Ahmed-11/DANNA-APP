@@ -1,9 +1,5 @@
-/// Demo doctor directory data.
-///
-/// The current mobile API exposes doctors only inside a hospital detail
-/// payload, so there is no public doctor-directory endpoint yet. This data is
-/// used for the design preview and is clearly labelled as sample content in
-/// the UI. Hospital and doctor images still come from the API only.
+import 'dart:convert';
+
 class DemoText {
   const DemoText({required this.en, required this.ar});
 
@@ -41,153 +37,120 @@ class DemoDoctor {
   final List<DemoText> qualifications;
   final String phone;
   final String email;
+
+  factory DemoDoctor.fromJson(Map<String, dynamic> json) {
+    final rawSpecialty = (json['specialty'] ?? '').toString().toLowerCase();
+    final specialty =
+        rawSpecialty.contains('preterm') || rawSpecialty.contains('premature')
+        ? DoctorSpecialty.preterm
+        : rawSpecialty.contains('pediatric')
+        ? DoctorSpecialty.pediatrics
+        : DoctorSpecialty.neonatology;
+    final hospital = json['hospital'] is Map
+        ? Map<String, dynamic>.from(json['hospital'] as Map)
+        : const <String, dynamic>{};
+    final name = (json['name'] ?? '').toString();
+    final biography = (json['biography'] ?? '').toString();
+    final hospitalName = (hospital['name'] ?? '').toString();
+
+    return DemoDoctor(
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      name: DemoText(en: name, ar: name),
+      specialty: specialty,
+      hospital: DemoText(en: hospitalName, ar: hospitalName),
+      experienceYears: 0,
+      availability: DoctorAvailability.unavailable,
+      bio: DemoText(en: biography, ar: biography),
+      qualifications: parseQualifications(json['qualifications']),
+      phone: (json['phone'] ?? '').toString(),
+      email: (json['email'] ?? '').toString(),
+    );
+  }
 }
 
-const List<DemoDoctor> demoDoctors = <DemoDoctor>[
-  DemoDoctor(
-    id: 1,
-    name: DemoText(en: 'Dr. Sara Abdel Rahman', ar: 'د. سارة عبد الرحمن'),
-    specialty: DoctorSpecialty.neonatology,
-    hospital: DemoText(en: 'Al Nour Hospital', ar: 'مستشفى النور'),
-    experienceYears: 10,
-    availability: DoctorAvailability.today,
-    bio: DemoText(
-      en:
-          'Neonatologist focused on preterm follow-up, feeding plans and '
-          'parent counselling during the first weeks at home.',
-      ar:
-          'طبيبة حديثي الولادة متخصصة في متابعة المبتسرين وخطط التغذية '
-          'ودعم الأهل خلال الأسابيع الأولى في المنزل.',
-    ),
-    qualifications: <DemoText>[
-      DemoText(en: 'MD, Pediatrics', ar: 'دكتوراه في طب الأطفال'),
-      DemoText(
-        en: 'Neonatal intensive care fellowship',
-        ar: 'زمالة الرعاية المركزة لحديثي الولادة',
-      ),
-      DemoText(en: 'NRP certified', ar: 'معتمدة في إنعاش حديثي الولادة'),
-    ],
-    phone: '+20 100 000 0001',
-    email: 'sara@example.com',
-  ),
-  DemoDoctor(
-    id: 2,
-    name: DemoText(en: 'Dr. Karim Mostafa', ar: 'د. كريم مصطفى'),
-    specialty: DoctorSpecialty.pediatrics,
-    hospital: DemoText(en: 'Al Amal Nurseries', ar: 'حضّانات الأمل'),
-    experienceYears: 8,
-    availability: DoctorAvailability.tomorrow,
-    bio: DemoText(
-      en:
-          'Pediatrician supporting newborn check-ups, growth monitoring and '
-          'common feeding concerns.',
-      ar:
-          'طبيب أطفال يقدم فحوصات المولود ومتابعة النمو والتعامل مع '
-          'مشكلات التغذية الشائعة.',
-    ),
-    qualifications: <DemoText>[
-      DemoText(en: 'MD, Pediatrics', ar: 'دكتوراه في طب الأطفال'),
-      DemoText(en: 'Newborn care diploma', ar: 'دبلوم رعاية حديثي الولادة'),
-    ],
-    phone: '+20 100 000 0002',
-    email: 'karim@example.com',
-  ),
-  DemoDoctor(
-    id: 3,
-    name: DemoText(en: 'Dr. Hisham Adel', ar: 'د. هشام عادل'),
-    specialty: DoctorSpecialty.preterm,
-    hospital: DemoText(en: 'Newborn Care Center', ar: 'مركز رعاية الوليد'),
-    experienceYears: 15,
-    availability: DoctorAvailability.today,
-    bio: DemoText(
-      en:
-          'Consultant in preterm care with a focus on respiratory support '
-          'and long-term developmental follow-up.',
-      ar:
-          'استشاري رعاية المبتسرين مع تركيز على دعم التنفس والمتابعة '
-          'التطورية طويلة المدى.',
-    ),
-    qualifications: <DemoText>[
-      DemoText(en: 'MD, Neonatology', ar: 'دكتوراه في طب حديثي الولادة'),
-      DemoText(en: 'NICU consultant', ar: 'استشاري رعاية مركزة للأطفال'),
-      DemoText(
-        en: 'Developmental follow-up diploma',
-        ar: 'دبلوم المتابعة التطورية',
-      ),
-    ],
-    phone: '+20 100 000 0003',
-    email: 'hisham@example.com',
-  ),
-  DemoDoctor(
-    id: 4,
-    name: DemoText(en: 'Dr. Mona Samir', ar: 'د. منى سمير'),
-    specialty: DoctorSpecialty.neonatology,
-    hospital: DemoText(en: 'Al Nour Hospital', ar: 'مستشفى النور'),
-    experienceYears: 6,
-    availability: DoctorAvailability.today,
-    bio: DemoText(
-      en:
-          'Neonatologist helping families with jaundice checks, feeding '
-          'routines and early newborn care questions.',
-      ar:
-          'طبيبة حديثي الولادة تساعد الأسر في متابعة الصفراء وروتين '
-          'التغذية وأسئلة الرعاية المبكرة.',
-    ),
-    qualifications: <DemoText>[
-      DemoText(en: 'MD, Pediatrics', ar: 'دكتوراه في طب الأطفال'),
-      DemoText(
-        en: 'Neonatal nutrition training',
-        ar: 'تدريب تغذية حديثي الولادة',
-      ),
-    ],
-    phone: '+20 100 000 0004',
-    email: 'mona@example.com',
-  ),
-  DemoDoctor(
-    id: 5,
-    name: DemoText(en: 'Dr. Yasser Fathy', ar: 'د. ياسر فتحي'),
-    specialty: DoctorSpecialty.pediatrics,
-    hospital: DemoText(en: 'Al Amal Nurseries', ar: 'حضّانات الأمل'),
-    experienceYears: 9,
-    availability: DoctorAvailability.tomorrow,
-    bio: DemoText(
-      en:
-          'Pediatrician with an interest in newborn skin care, colic and '
-          'practical support for first-time parents.',
-      ar:
-          'طبيب أطفال مهتم برعاية بشرة المولود والمغص والدعم العملي '
-          'للأهل لأول مرة.',
-    ),
-    qualifications: <DemoText>[
-      DemoText(en: 'MD, Pediatrics', ar: 'دكتوراه في طب الأطفال'),
-      DemoText(
-        en: 'Allergy and skin care training',
-        ar: 'تدريب الحساسية ورعاية البشرة',
-      ),
-    ],
-    phone: '+20 100 000 0005',
-    email: 'yasser@example.com',
-  ),
-  DemoDoctor(
-    id: 6,
-    name: DemoText(en: 'Dr. Noha Ibrahim', ar: 'د. نهى إبراهيم'),
-    specialty: DoctorSpecialty.preterm,
-    hospital: DemoText(en: 'Newborn Care Center', ar: 'مركز رعاية الوليد'),
-    experienceYears: 12,
-    availability: DoctorAvailability.unavailable,
-    bio: DemoText(
-      en:
-          'Preterm care consultant supporting feeding transitions and '
-          'neurodevelopmental assessments after discharge.',
-      ar:
-          'استشارية رعاية مبتسرين تدعم الانتقال إلى التغذية الفموية '
-          'وتقييمات النمو العصبي بعد الخروج.',
-    ),
-    qualifications: <DemoText>[
-      DemoText(en: 'MD, Neonatology', ar: 'دكتوراه في طب حديثي الولادة'),
-      DemoText(en: 'Neurodevelopment fellowship', ar: 'زمالة النمو العصبي'),
-    ],
-    phone: '+20 100 000 0006',
-    email: 'noha@example.com',
-  ),
-];
+/// Parses the many shapes a backend qualification payload can take.
+///
+/// Accepted inputs (including nested combinations of them):
+/// - `[{"en": "...", "ar": "..."}, ...]`
+/// - `["MD, Pediatrics", "Fellowship in Neonatology"]`
+/// - a JSON string that encodes either of the lists above
+/// - a single plain string split on newlines, semicolons or bullets
+/// - `null`
+///
+/// Each result preserves both languages so the UI can localise accurately.
+List<DemoText> parseQualifications(dynamic raw) {
+  final result = <DemoText>[];
+  final seen = <String>{};
+
+  void add(DemoText text) {
+    final en = text.en.trim();
+    final ar = text.ar.trim();
+    if (en.isEmpty && ar.isEmpty) return;
+
+    final key = '$en\u0000$ar';
+    if (!seen.add(key)) return;
+
+    result.add(DemoText(en: en.isNotEmpty ? en : ar, ar: ar.isNotEmpty ? ar : en));
+  }
+
+  void visit(dynamic value) {
+    if (value == null) return;
+
+    if (value is Map) {
+      final map = <String, dynamic>{};
+      value.forEach((dynamic key, dynamic item) {
+        map[key.toString()] = item;
+      });
+
+      if (map.containsKey('en') || map.containsKey('ar')) {
+        add(
+          DemoText(
+            en: _asText(map['en']),
+            ar: _asText(map['ar']),
+          ),
+        );
+      } else {
+        map.values.forEach(visit);
+      }
+      return;
+    }
+
+    if (value is List) {
+      for (final item in value) {
+        visit(item);
+      }
+      return;
+    }
+
+    final text = value.toString().trim();
+    if (text.isEmpty) return;
+
+    if (text.startsWith('[') || text.startsWith('{')) {
+      try {
+        final decoded = jsonDecode(text);
+        if (decoded is List || decoded is Map) {
+          visit(decoded);
+          return;
+        }
+      } on FormatException {
+        // Not valid JSON after all; treat as plain text below.
+      }
+    }
+
+    for (final part in text.split(RegExp(r'\r\n|\r|\n|;|•'))) {
+      final item = part.trim();
+      if (item.isNotEmpty) {
+        add(DemoText(en: item, ar: item));
+      }
+    }
+  }
+
+  visit(raw);
+  return List<DemoText>.unmodifiable(result);
+}
+
+String _asText(dynamic value) {
+  if (value is String) return value;
+  if (value is num) return value.toString();
+  return '';
+}

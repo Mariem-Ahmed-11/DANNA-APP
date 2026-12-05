@@ -1,8 +1,9 @@
+import 'package:danna_app/core/providers/core_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/demo_store.dart';
+import '../data/store_repository.dart';
 
-/// One line in the in-memory demo cart.
 class CartLine {
   const CartLine({required this.productId, required this.quantity});
 
@@ -13,8 +14,6 @@ class CartLine {
       CartLine(productId: productId, quantity: quantity ?? this.quantity);
 }
 
-/// In-memory cart for the demo store. Nothing is persisted or sent to a
-/// backend; it exists only so the design preview behaves like a real shop.
 class CartNotifier extends Notifier<List<CartLine>> {
   @override
   List<CartLine> build() => const <CartLine>[];
@@ -50,18 +49,6 @@ class CartNotifier extends Notifier<List<CartLine>> {
     state = updated;
   }
 
-  void setQuantity(int productId, int quantity) {
-    if (quantity <= 0) {
-      remove(productId);
-      return;
-    }
-    final index = state.indexWhere((line) => line.productId == productId);
-    if (index == -1) return;
-    final updated = <CartLine>[...state];
-    updated[index] = updated[index].copyWith(quantity: quantity);
-    state = updated;
-  }
-
   void remove(int productId) {
     state = state
         .where((line) => line.productId != productId)
@@ -75,89 +62,33 @@ final cartProvider = NotifierProvider<CartNotifier, List<CartLine>>(
   CartNotifier.new,
 );
 
+final storeRepositoryProvider = Provider<StoreRepository>((ref) {
+  return StoreRepository(ref.watch(apiClientProvider));
+});
+
+final storeCatalogProvider = FutureProvider<List<DemoProduct>>((ref) async {
+  final page = await ref.watch(storeRepositoryProvider).products();
+  return page.items;
+});
+
+final ordersProvider = FutureProvider<List<DemoOrder>>((ref) async {
+  final page = await ref.watch(storeRepositoryProvider).orders();
+  return page.items;
+});
+
 int cartQuantity(List<CartLine> lines) =>
     lines.fold<int>(0, (total, line) => total + line.quantity);
 
-int cartSubtotal(List<CartLine> lines) => lines.fold<int>(0, (total, line) {
-  final product = demoProductById(line.productId);
-  return total + (product?.price ?? 0) * line.quantity;
-});
-
-/// A saved demo order. Kept in memory for the current session only.
-class DemoOrderItem {
-  const DemoOrderItem({
-    required this.productId,
-    required this.quantity,
-    required this.unitPrice,
-  });
-
-  final int productId;
-  final int quantity;
-  final int unitPrice;
-
-  int get lineTotal => unitPrice * quantity;
-}
-
-class DemoOrder {
-  const DemoOrder({
-    required this.reference,
-    required this.placedAt,
-    required this.items,
-    required this.total,
-    required this.customerName,
-    required this.phone,
-    required this.address,
-    required this.notes,
-  });
-
-  final String reference;
-  final DateTime placedAt;
-  final List<DemoOrderItem> items;
-  final int total;
-  final String customerName;
-  final String phone;
-  final String address;
-  final String notes;
-
-  int get quantity => items.fold<int>(0, (sum, item) => sum + item.quantity);
-}
-
-class OrdersNotifier extends Notifier<List<DemoOrder>> {
-  @override
-  List<DemoOrder> build() => const <DemoOrder>[];
-
-  DemoOrder placeOrder({
-    required List<CartLine> lines,
-    required String customerName,
-    required String phone,
-    required String address,
-    String notes = '',
-  }) {
-    final items = <DemoOrderItem>[
-      for (final line in lines)
-        if (demoProductById(line.productId) != null)
-          DemoOrderItem(
-            productId: line.productId,
-            quantity: line.quantity,
-            unitPrice: demoProductById(line.productId)!.price,
-          ),
-    ];
-    final total = items.fold<int>(0, (sum, item) => sum + item.lineTotal);
-    final order = DemoOrder(
-      reference: 'DN-${1001 + state.length}',
-      placedAt: DateTime.now(),
-      items: List<DemoOrderItem>.unmodifiable(items),
-      total: total,
-      customerName: customerName,
-      phone: phone,
-      address: address,
-      notes: notes,
-    );
-    state = <DemoOrder>[order, ...state];
-    return order;
+DemoProduct? productById(List<DemoProduct> products, int id) {
+  for (final product in products) {
+    if (product.id == id) return product;
   }
+  return null;
 }
 
-final ordersProvider = NotifierProvider<OrdersNotifier, List<DemoOrder>>(
-  OrdersNotifier.new,
-);
+double cartSubtotal(List<CartLine> lines, List<DemoProduct> products) {
+  return lines.fold<double>(0, (total, line) {
+    final product = productById(products, line.productId);
+    return total + (product?.price ?? 0) * line.quantity;
+  });
+}

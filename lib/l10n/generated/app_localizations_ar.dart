@@ -158,6 +158,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sessionExpired => 'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.';
 
   @override
+  String get pressBackAgainToExit => 'اضغط رجوع مرة أخرى للخروج';
+
+  @override
   String get onboardingTitle1 => 'لاقي الحضّانة المناسبة';
 
   @override
@@ -1637,12 +1640,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get communityTitle => 'المجتمع';
 
   @override
-  String get communityDemoSubtitle =>
-      'معاينة مجتمع تجريبية — المنشورات محتوى تجريبي.';
+  String get communityDemoSubtitle => 'المجتمع';
 
   @override
   String get communityDemoNote =>
-      'هذا مجتمع تجريبي. تُحفظ المنشورات والتعليقات على هذا الجهاز خلال الجلسة.';
+      'تتم مشاركة المنشورات مع المرضى المسجلين الآخرين.';
 
   @override
   String get communityWritePost => 'شاركي سؤالاً أو تجربة';
@@ -1657,11 +1659,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get communityComposerTopic => 'الموضوع';
 
   @override
-  String get communityComposerNote =>
-      'للعرض فقط. تُحفظ المنشورات خلال الجلسة ولا تُرسل إلى خادم.';
+  String get communityComposerNote => 'تُنشر المنشورات في مجتمع DANNA.';
 
   @override
-  String get communityPublish => 'نشر منشور تجريبي';
+  String get communityPublish => 'نشر المنشور';
 
   @override
   String get communityCancel => 'إلغاء';
@@ -1756,7 +1757,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get communityShareDemo => 'المشاركة إجراء تجريبي في هذه المعاينة.';
 
   @override
-  String get communityPostPublished => 'تم نشر منشور تجريبي';
+  String get communityPostPublished => 'تم نشر المنشور';
 
   @override
   String get homeCardHospitalsBody =>

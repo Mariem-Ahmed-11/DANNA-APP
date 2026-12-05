@@ -392,6 +392,12 @@ abstract class AppLocalizations {
   /// **'Your session expired. Please sign in again.'**
   String get sessionExpired;
 
+  /// No description provided for @pressBackAgainToExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Press back again to exit'**
+  String get pressBackAgainToExit;
+
   /// No description provided for @onboardingTitle1.
   ///
   /// In en, this message translates to:
@@ -3143,13 +3149,13 @@ abstract class AppLocalizations {
   /// No description provided for @communityDemoSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Demo community preview — posts are sample content.'**
+  /// **'Community'**
   String get communityDemoSubtitle;
 
   /// No description provided for @communityDemoNote.
   ///
   /// In en, this message translates to:
-  /// **'This is a demo community. Posts and comments stay on this device for this session.'**
+  /// **'Community posts are shared with other registered patients.'**
   String get communityDemoNote;
 
   /// No description provided for @communityWritePost.
@@ -3179,13 +3185,13 @@ abstract class AppLocalizations {
   /// No description provided for @communityComposerNote.
   ///
   /// In en, this message translates to:
-  /// **'Demo only. Posts are saved for this session and are not sent to a server.'**
+  /// **'Posts are published to the DANNA community.'**
   String get communityComposerNote;
 
   /// No description provided for @communityPublish.
   ///
   /// In en, this message translates to:
-  /// **'Publish demo post'**
+  /// **'Publish post'**
   String get communityPublish;
 
   /// No description provided for @communityCancel.
@@ -3371,7 +3377,7 @@ abstract class AppLocalizations {
   /// No description provided for @communityPostPublished.
   ///
   /// In en, this message translates to:
-  /// **'Demo post published'**
+  /// **'Post published'**
   String get communityPostPublished;
 
   /// No description provided for @homeCardHospitalsBody.

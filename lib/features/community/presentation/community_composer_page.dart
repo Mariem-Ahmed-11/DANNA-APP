@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/network/api_error_text.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_buttons.dart';
@@ -28,39 +29,57 @@ class _CommunityComposerPageState extends ConsumerState<CommunityComposerPage> {
   late CommunityTopic _topic =
       widget.initialTopic ?? CommunityTopic.newbornCare;
   bool _showError = false;
-
+  bool _publishing = false;
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
 
-  void _publish() {
+  Future<void> _publish() async {
     final text = _controller.text.trim();
-    if (text.isEmpty) {
-      setState(() => _showError = true);
+    if (text.isEmpty || _publishing) {
+      if (text.isEmpty) setState(() => _showError = true);
       return;
     }
-    ref
-        .read(communityProvider.notifier)
-        .addPost(
-          topic: _topic,
-          body: CommunityText(en: text, ar: text),
+
+    setState(() => _publishing = true);
+    try {
+      await ref
+          .read(communityProvider.notifier)
+          .addPost(
+            topic: _topic,
+            body: CommunityText(en: text, ar: text),
+          );
+
+      if (!mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).communityPostPublished),
+          ),
         );
 
-    final messenger = ScaffoldMessenger.of(context);
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context).communityPostPublished),
-        ),
-      );
-
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go('/community');
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go('/community');
+      }
+    } on Object catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              localizedApiError(error, AppLocalizations.of(context)),
+            ),
+          ),
+        );
+    } finally {
+      if (mounted) setState(() => _publishing = false);
     }
   }
 
@@ -136,8 +155,6 @@ class _CommunityComposerPageState extends ConsumerState<CommunityComposerPage> {
                               ),
                         ),
                       ],
-                      const SizedBox(height: AppSpacing.lg),
-                      CommunityDemoNotice(text: l10n.communityComposerNote),
                     ],
                   ),
                 ),
@@ -169,7 +186,8 @@ class _CommunityComposerPageState extends ConsumerState<CommunityComposerPage> {
                     child: PrimaryButton(
                       label: l10n.communityPublish,
                       icon: Icons.send_rounded,
-                      onPressed: _publish,
+                      loading: _publishing,
+                      onPressed: _publishing ? null : _publish,
                     ),
                   ),
                 ),
